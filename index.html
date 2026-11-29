@@ -3686,7 +3686,7 @@ function festGround(g,T,F0,E0,T2,speck,solid0){const X=T.x0,Y=T.y0,W2=T.w,H2=T.h
     for(let i=0;i<raw.length;i+=2){const n=raw.charCodeAt(i),v=raw.charCodeAt(i+1);if(v){const o=(v-1)*6,cr=parseInt(A.pal.substr(o,2),16),cg=parseInt(A.pal.substr(o+2,2),16),cb=parseInt(A.pal.substr(o+4,2),16);for(let k=0;k<n;k++){const j=(p+k)*4;d[j]=cr;d[j+1]=cg;d[j+2]=cb;d[j+3]=255;}}p+=n;}
     /* owner: the traced art's left leaf edge was a straight crop line - grow it out in rounded lobes by repeating the art's own leaf pixels (no extra layer) */
     {const isG=j=>d[j+3]>0&&d[j+1]>d[j]+15&&d[j+1]>d[j+2]+15;let ph=0;for(let y=0;y<A.h;y++){let x0=-1;for(let x=0;x<A.w;x++)if(d[(y*A.w+x)*4+3]>0){x0=x;break;}
-      if(x0<8||!isG((y*A.w+x0)*4)){ph=0;continue;}ph+=Math.PI/(9+4*Math.sin(y*0.11));const ext=Math.floor(5.2*Math.sqrt(Math.max(0,Math.sin(ph))));
+      if(x0<8||!isG((y*A.w+x0)*4)){ph=0;continue;}ph+=Math.PI/(9+4*Math.sin(y*0.11));const ext=Math.min(y<178?1:9,Math.floor(5.2*Math.sqrt(Math.max(0,Math.sin(ph)))));/* owner: top two lobes trimmed */
       for(let k=1;k<=ext;k++){const src=(y*A.w+x0+((k-1)%4))*4,dst=(y*A.w+x0-k)*4;if(!isG(src))break;d[dst]=d[src];d[dst+1]=d[src+1];d[dst+2]=d[src+2];d[dst+3]=255;}
       if(ext>0){const o=(y*A.w+x0-ext)*4;d[o]=0x20;d[o+1]=0x5c;d[o+2]=0x25;}}
       /* one-pixel clean-up: drop lone pixels sticking out past their neighbours above and below, so the edge fades cleanly */
