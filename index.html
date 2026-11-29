@@ -3198,7 +3198,7 @@ function spawnTripAmbience0(){const fixedN=(x,y,P,o)=>{const n=Object.assign({x,
     for(const q of[[440,520],[600,522],[520,664],[290,650],[1000,620],[720,640],[150,420],[640,300],[420,740],[960,730]])fixedN(F2.x0+q[0],F2.y0+q[1],festRaver(1300+k++),{});}
   {const S=TRIPS.slc;for(let i=0;i<7;i++)fixedN(S.x0+76+i*24,S.y0+336+(i%2)*6,REG_NPC.slc(20+i),{fan:true});}
   {const F3=TRIPS.fest;const djP=(i,c)=>Object.assign({},npcCfg(720+i),{id:'dj'+i,hat:i===1?'backwards':null,hatC:c,hatD:shade(c,-0.3),hatH:shade(c,0.3),eyewear:'shades',top:'tee',shirt:'#14101a',shirtD:'#0a0810',print:'logo',printC:c});
-    fixedN(F3.x0+520,F3.y0+164,Object.assign({},MECH_P,{id:'labmech_dj'}),{dj:'#ff3d9a',name:'Mr MiB'});fixedN(F3.x0+62,F3.y0+474,djP(1,'#c46bff'),{dj:'#c46bff',djV:true,bear:true,name:'Bearboi'});fixedN(F3.x0+830,F3.y0+290,djP(2,'#4fc3f7'),{dj:'#4fc3f7',dolphin:true,name:'EE\'ER'});}
+    fixedN(F3.x0+520,F3.y0+164,Object.assign({},MECH_P,{id:'labmech_dj'}),{dj:'#ff3d9a',name:'Mr MiB'});fixedN(F3.x0+62,F3.y0+474,djP(1,'#c46bff'),{dj:'#c46bff',djV:true,bear:true,name:'Bearboi'});fixedN(F3.x0+632,F3.y0+672,Object.assign({},npcCfg(912),{id:'festmedic',top:'tee',shirt:'#3ab8a8',shirtD:'#2a8a7e',print:null,legs:'baggy',pants:'#3ab8a8',pantsD:'#2a8a7e',pantsH:'#5ad0c0',hat:null,shoeA:'#f4f4f0',shoeB:'#f4f4f0'}),{medic:true,name:'Medic'});fixedN(F3.x0+830,F3.y0+290,djP(2,'#4fc3f7'),{dj:'#4fc3f7',dolphin:true,name:'EE\'ER'});}
   {const C=TRIPS.cruces;[[200,480],[480,480],[200,600],[480,600],[250,540],[440,540]].forEach((q,i)=>fixedN(C.x0+q[0],C.y0+q[1],nmCfg(80+i),{}));}
   {const P=TRIPS.premiere;for(let i=0;i<16;i++){const side=i<8,j=i%8,col=j%4,row=Math.floor(j/4);const px=(side?236:470)+col*24+(row%2)*8;fixedN(P.x0+px,P.y0+186+row*26,REG_NPC.premiere(20+i),{fan:true});}for(let i=0;i<3;i++)fixedN(P.x0+[256,320,520][i],P.y0+232,npcCfg(320+i),{});}
   {const Q=TRIPS.psych;for(let i=0;i<8;i++){const C=Object.assign({},npcCfg(340+i),{id:'spirit'+i,skin:['#c46bff','#4fc3f7','#7dff6a','#ff3d9a'][i%4],skinD:'#6a2a8a'});const a=i/8*TAU;fixedN(Q.x0+400+Math.cos(a)*62,Q.y0+870+Math.sin(a)*27,Object.assign(C,{voidBeing:true,vseed:i}),{fan:true,voidBeing:true,vseed:i});}}}
@@ -3741,7 +3741,7 @@ function festGround(g,T,F0,E0,T2,speck,solid0){const X=T.x0,Y=T.y0,W2=T.w,H2=T.h
   neonFlower(410,362,'#ff3d9a',28);neonFlower(356,366,'#ffc23d',34);neonFlower(340,428,'#4fc3f7',26);neonFlower(400,428,'#7dff6a',30);
   neonFlower(110,640,'#ff3d9a',26);neonFlower(250,420,'#ffc23d',28);
   shroom(570,712,1.3,'#ff3d9a');shroom(596,734,1,'#c46bff');shroom(556,742,0.8,'#4fc3f7');shroom(240,600,1.1,'#ffc23d');
-  disco(620,440);/* owner: the two light totems flank the sidewalk below Blossom plaza */totem(488,436,0,1);totem(552,436,3,1);totem(690,660,4);
+  disco(620,440);/* owner: the two light totems flank the sidewalk below Blossom plaza */totem(488,436,0,1);totem(552,436,3,1);occ(682,616,16,48);/* keep tree layout from the removed totem */
   
   dome(262,236,28);
   /* ---- crystal pond with a sidewalk loop ---- */
@@ -3777,13 +3777,13 @@ function festGround(g,T,F0,E0,T2,speck,solid0){const X=T.x0,Y=T.y0,W2=T.w,H2=T.h
     occ(196,416,212,214);}
   /* ---- market street: vendors + food trucks along the main path ---- */
   {const cols=['#ff3d9a','#4fc3f7','#f4efe4','#ffc23d','#c46bff','#7dff6a','#ff7a3a','#3ac8a8'];let n=0;
-    const tent=(x,y)=>{const c=cols[n%cols.length];S(x,y,32,22,{low:1});f(x+2,y+3,32,22,'rgba(0,0,0,0.22)');poly([[x,y+8],[x+16,y],[x+32,y+8],[x+32,y+22],[x,y+22]],shade(c,-0.15));poly([[x,y+8],[x+16,y],[x+32,y+8]],c);f(x+2,y+14,28,6,'#8a5a2e');for(let k=0;k<4;k++)f(x+5+k*6,y+15,3,3,NEON[(n+k)%5]);n++;};
+    const tent=(x,y)=>{if(x===546&&y===592){n++;return;}/* owner: teal tent removed */const c=cols[n%cols.length];S(x,y,32,22,{low:1});f(x+2,y+3,32,22,'rgba(0,0,0,0.22)');poly([[x,y+8],[x+16,y],[x+32,y+8],[x+32,y+22],[x,y+22]],shade(c,-0.15));poly([[x,y+8],[x+16,y],[x+32,y+8]],c);f(x+2,y+14,28,6,'#8a5a2e');for(let k=0;k<4;k++)f(x+5+k*6,y+15,3,3,NEON[(n+k)%5]);n++;};
     for(const y of[446,478,560,592]){tent(462,y);tent(546,y);}
     const truck=(x,y,c,name)=>{f(x+2,y+3,76,34,'rgba(0,0,0,0.22)');blk(x,y,76,32,c);f(x+56,y+4,16,12,'#8ad0f2');f(x+6,y+6,46,13,'#f4efe4');{const ix=x+29,iy=y+12;if(name==='TACOS'){g.fillStyle='#e8b04a';g.beginPath();g.arc(X+ix,Y+iy+3,8,Math.PI,TAU);g.fill();f(ix-6,iy-1,12,2,'#5aa83a');f(ix-4,iy-3,3,2,'#c0392b');f(ix+1,iy-3,3,2,'#ffd23d');}
       else if(name==='ELOTE'){e(ix,iy,9,3.5,'#ffd23d');for(let k=-7;k<8;k+=3)f(ix+k,iy-2,1,4,'#e8b020');f(ix+8,iy-1,6,2,'#8a5a2e');f(ix-10,iy-2,3,4,'#5aa83a');}
       else if(name==='BOBA'){f(ix-4,iy-5,8,10,'#e8c8a8');f(ix-4,iy-5,8,2,'#ff8ab0');for(let k=0;k<4;k++)e(ix-2+k*1.5,iy+3,1,1,'#3a2418');f(ix+1,iy-9,1,5,'#ff3d9a');}
       else{g.fillStyle='#e8a03a';g.beginPath();g.moveTo(X+ix-8,Y+iy-5);g.lineTo(X+ix+8,Y+iy-5);g.lineTo(X+ix,Y+iy+6);g.fill();f(ix-8,iy-6,16,2,'#c8803a');e(ix-2,iy-2,1.5,1.5,'#c0392b');e(ix+3,iy-3,1.5,1.5,'#c0392b');e(ix,iy+1,1.2,1.2,'#c0392b');}}for(let k=0;k<7;k++)f(x+4+k*8,y+32,8,5,k%2?'#f4efe4':shade(c,-0.2));e(x+12,y+33,5,3,'#14101a');e(x+64,y+33,5,3,'#14101a');};
-    truck(374,466,'#e8a03a','TACOS');truck(374,570,'#3a8a4a','ELOTE');truck(590,466,'#ff8ab0','BOBA');truck(590,570,'#3a8ad8','PIZZA');
+    truck(374,466,'#e8a03a','TACOS');truck(374,570,'#3a8a4a','ELOTE');truck(590,466,'#ff8ab0','BOBA');truck(606,570,'#3a8ad8','PIZZA');
     occ(370,440,300,184);}
   /* letters installation */
   {const s='BLOOM';for(let i=0;i<5;i++){const lx=388+i*20,ly=660;S(lx-1,ly+12,16,4);f(lx-1,ly-1,18,18,'#14101a');f(lx,ly,16,16,NEON[i]);for(let pp=0;pp<5;pp++){const aa=pp/5*TAU;e(lx+8+Math.cos(aa)*3.5,ly+8+Math.sin(aa)*3.5,2.6,2.6,'#ffffff');}e(lx+8,ly+8,2,2,'#14101a');glow(lx+8,ly+8,16,NEON[i],0.4);}occ(380,650,104,32);}
@@ -3803,7 +3803,13 @@ function festGround(g,T,F0,E0,T2,speck,solid0){const X=T.x0,Y=T.y0,W2=T.w,H2=T.h
   {for(let i=0;i<4;i++){const bx=700+i*18,by=120;blk(bx,by,14,20,'#3a8ad8');f(bx+2,by+2,10,3,'#8ad0ff');}occ(696,100,80,44);
     for(let i=0;i<4;i++){const bx=20+i*18,by=110;blk(bx,by,14,20,'#3a8ad8');f(bx+2,by+2,10,3,'#8ad0ff');}occ(16,104,76,30);
     blk(688,280,22,16,'#2a6ad8');e(699,286,4,4,'#8ad0ff');occ(684,276,30,24);occ(322,246,30,24);
-    blk(612,676,40,26,'#f4efe4');f(626,682,12,3,'#e8323a');f(630,678,4,11,'#e8323a');occ(608,660,48,46);
+    /* owner: bigger first-aid tent you can walk under, with a medic */
+    {const L=598,R=666,T0=640,B0=690;for(const[px,py]of[[L,T0],[R,T0],[L,B0],[R,B0]])S(px-1,py-1,3,3);f(L,B0-1,R-L,3,'rgba(0,0,0,0.18)');
+     const W=R-L+8,H=64,sp=spr(W,H,q=>{const cx=W/2;q.fillStyle='#5a5a64';for(const px of[4,W-4])q.fillRect(px-1,H-40,2,40);
+       q.fillStyle='#14101a';q.fillRect(1,2,W-2,30);q.fillStyle='#f4efe4';q.fillRect(2,3,W-4,28);q.fillStyle='#ffffff';q.fillRect(2,3,W-4,3);q.fillStyle='#d8d2c4';q.fillRect(2,26,W-4,5);
+       for(let k=0;k<W-4;k+=8){q.fillStyle='#e8323a';q.beginPath();q.arc(6+k,31,4,0,Math.PI);q.fill();}
+       q.fillStyle='#e8323a';q.fillRect(cx-9,13,18,6);q.fillRect(cx-3,7,6,18);});
+     palms.push({x:X+(L+R)/2,y:Y+B0,s:sp,ox:W/2,oy:H});occ(608,660,48,46);}
     
     blk(30,620,16,22,'#2a8a4a');f(33,624,10,7,'#9affc8');occ(26,616,24,30);}
   /* ---- welcome gate + fence ---- */
@@ -3911,7 +3917,7 @@ function devilLookDraw(g,x,y,face){const H='#3a2418',HL='#6a4a32',R=(a,b,w,h,c)=
 function festDevil(g,inV,tm){const n=FEST_TRENCH.dev;if(!n||!n.alive||n.hidden||!inV(n.x,n.y,40))return;devilLookDraw(g,Math.round(n.x),Math.round(n.y),n.face||1);}
 function festPerf(g,inV,tm){const T=TRIPS.fest;if(!T)return;festTrench(g,inV);
   if(tm-FEST_RV_T>2||tm<FEST_RV_T){FEST_RV_T=tm;FEST_RAVERS.length=0;const NOT=new Set(['Ticket Guy','Security','Jesus','The Devil','Man in the Trench Coat','Josh','Nick Papa','Food Truck Cook','Shady Vendor','Open Mic Comic','Trixie']);
-    for(const n of npcs){if(!n.P)continue;if(!n.P.rave&&!n.raved&&n.x>T.x0&&n.x<T.x0+T.w&&n.y>T.y0&&n.y<T.y0+T.h&&!n.cast&&!n.dj&&!n.perfType&&!n.storyTarget&&!n.nickPapa&&!n.trix&&!n.fsGary&&!NOT.has(n.name)){n.raved=true;const h=Math.round(n.x*7+n.y*13);n.P=festRaver(2000+(h%997));}if(n.P.rave)FEST_RAVERS.push(n);}}
+    for(const n of npcs){if(!n.P)continue;if(!n.P.rave&&!n.raved&&n.x>T.x0&&n.x<T.x0+T.w&&n.y>T.y0&&n.y<T.y0+T.h&&!n.cast&&!n.dj&&!n.perfType&&!n.storyTarget&&!n.nickPapa&&!n.trix&&!n.fsGary&&!n.medic&&!NOT.has(n.name)){n.raved=true;const h=Math.round(n.x*7+n.y*13);n.P=festRaver(2000+(h%997));}if(n.P.rave)FEST_RAVERS.push(n);}}
   for(const n of FEST_RAVERS){if(n.alive&&!n.hidden&&inV(n.x,n.y,50))festRaveAcc(g,n,tm);}
   {const G=FEST_GATE,n=G.tix,p=player;if(n&&p&&p.alive){const dt2=Math.min(0.1,Math.max(0,tm-(G.t||tm)));G.t=tm;G.cd-=dt2;const d=Math.hypot(p.x-n.x,p.y-n.y);if(d<46&&G.cd<=0){const k=(typeof storyRun!=='undefined'&&storyRun&&storyRun.k)||selChar;npcSay(n.x,n.y-40,k==='dre'?'HEY DRE!':"HEY, DRE'S FRIENDS!",'#ffd23d');G.cd=6;}if(d>80&&G.cd>1)G.cd=1;}}const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h);};
   for(let i=0;i<FEST_PERF_N.length;i++){const n=FEST_PERF_N[i];if(!n||!n.alive||n.hidden)continue;const k=n.perfType,x=n.x,y=n.y;if(!inV(x,y,60))continue;const ph=tm+i*1.7;festCostume(g,n,tm);
@@ -6280,7 +6286,7 @@ function rHash(s){let h=2166136261;s=String(s);for(let i=0;i<s.length;i++){h^=s.
 function isGirlP(P){return !!P&&(P.fem===true||(P.fem!==false&&!!P.lips&&!P.facial&&!P.beard_on));}
 const CHAT_NO=new Set(['Security','Ticket Taker','Band','Josh','Nick Papa','Coach','Skate MC','Tattoo Artist','Client','Jesus','Doll Guy','Wide Eyes','Headliner','Opener','Open Mic Comic']);
 const NPC_MUTE=true;function npcSay(...a){if(!NPC_MUTE)floatText(...a);}
-function chatOK(n){if(!n||!n.P||!n.alive||!n.given||n.offer&&!n.given)return false;if(n.wes||n.clerk||n.sqNpc||n.cast||n.story||n.storyTarget||n.josh||n.argue||n.cegg||n.dmt||n.festTalk||n.chris||n.vendor||n.coach||n.jamMC||n.marco||n.dj||n.perfType||n.perf||n.band||n.comic||n.voidBeing||n.nickPapa||n.trix||n.tatArt||n.tatClient||n.cobra||n.jeo||n.kidFoe||n.lie||n.gamComic||n.perfB||n.trainer)return false;
+function chatOK(n){if(!n||!n.P||!n.alive||!n.given||n.offer&&!n.given)return false;if(n.medic||n.wes||n.clerk||n.sqNpc||n.cast||n.story||n.storyTarget||n.josh||n.argue||n.cegg||n.dmt||n.festTalk||n.chris||n.vendor||n.coach||n.jamMC||n.marco||n.dj||n.perfType||n.perf||n.band||n.comic||n.voidBeing||n.nickPapa||n.trix||n.tatArt||n.tatClient||n.cobra||n.jeo||n.kidFoe||n.lie||n.gamComic||n.perfB||n.trainer)return false;
   if(CHAT_NO.has(n.name))return false;const id=String(n.P.id||'');return /^(tc|fd|r[a-z]+_|npc|fb\d|ice|spirit|weird|zoey)/.test(id)||n.civ||n.fan;}
 function chatMeta(n){if(n.chat)return n.chat;const _c=chatMeta0(n);try{if(!ndbOf(n)&&CUST_LINES[_c.name])_c.lines=CUST_LINES[_c.name].slice();}catch(e){}return _c;}
 function chatMeta0(n){if(n.chat)return n.chat;if(n.zoey){n.chat=Object.assign({girl:true,tk:'preppyF',li:0},JSON.parse(JSON.stringify(ZOEY_CHAT)));return n.chat;}const P=n.P,h=rHash(P.id||n.x);const girl=isGirlP(P);const T=tripOf(n);
@@ -8568,7 +8574,7 @@ function crewTalk(n){if(n.cast==='lucas'&&!store.get('tsr_lucasAlly',0)&&(typeof
 const JAMFB={x:158,y:2004};const CRFB={x:1000,y:4766};/* a second fingerboard lying in the Las Cruces skatepark */
 function startSkateJamCruces(){if(window.FB&&FB.start)FB.start({theme:'cruces'});else toast('Fingerboard is still loading.');}
 function townActs(cand,p){const S=gameMode==='story';cand(D(p.x,p.y,JAMFB.x,JAMFB.y),24,'FINGERBOARD',startSkateJam,JAMFB);cand(D(p.x,p.y,CRFB.x,CRFB.y),24,'FINGERBOARD',startSkateJamCruces,CRFB);{const q={x:CHESS.x,y:CHESS.y+16};cand(D(p.x,p.y,q.x,q.y)-10,26,'PLAY',bgMenu,q);}
-  for(const n of npcs){if(!n.alive||!n.fixed)continue;const d=D(p.x,p.y,n.x,n.y);if(n.argue)cand(d,26,'TALK',()=>argueTalk(n),n);else if(n.cegg)cand(d,26,'TALK',()=>ceggTalk(n),n);else if(n.josh)cand(d,26,'TALK',()=>joshTalk(n),n);else if(n.dmt)cand(d,28,'TALK',()=>dmtTalk(n),n);else if(n.festTalk&&!NPC_MUTE)cand(d,26,'TALK',()=>{n.face=player.x<n.x?-1:1;toast(n.name.toUpperCase()+': '+pick(n.festTalk));},n);else if(n.chris)cand(d,26,'TALK',()=>chrisTalk(n),n);else if(S&&n.vendor==='ice')cand(d,30,'ICE CREAM',iceMenu,n);else if(S&&n.vendor==='tix')cand(d,28,'TICKETS',ticketMenu,n);else if(S&&n.coach)cand(d,28,'FOOTBALL',startFootball,n);else if(S&&n.jamMC)cand(d,28,'FINGERBOARD',startSkateJam,n);}
+  for(const n of npcs){if(!n.alive||!n.fixed)continue;const d=D(p.x,p.y,n.x,n.y);if(n.argue)cand(d,26,'TALK',()=>argueTalk(n),n);else if(n.cegg)cand(d,26,'TALK',()=>ceggTalk(n),n);else if(n.josh)cand(d,26,'TALK',()=>joshTalk(n),n);else if(n.dmt)cand(d,28,'TALK',()=>dmtTalk(n),n);else if(n.medic)cand(d,26,'TALK',()=>{n.face=player.x<n.x?-1:1;player.hp=100;toast('MEDIC: You\'re all patched up. Drink some water!');},n);else if(n.festTalk&&!NPC_MUTE)cand(d,26,'TALK',()=>{n.face=player.x<n.x?-1:1;toast(n.name.toUpperCase()+': '+pick(n.festTalk));},n);else if(n.chris)cand(d,26,'TALK',()=>chrisTalk(n),n);else if(S&&n.vendor==='ice')cand(d,30,'ICE CREAM',iceMenu,n);else if(S&&n.vendor==='tix')cand(d,28,'TICKETS',ticketMenu,n);else if(S&&n.coach)cand(d,28,'FOOTBALL',startFootball,n);else if(S&&n.jamMC)cand(d,28,'FINGERBOARD',startSkateJam,n);}
   if(!S)return;
   cand(D(p.x,p.y,BEAST.x-30,BEAST.y),22,'ORDER',beastMenu,{x:BEAST.x-30,y:BEAST.y});
   cand(D(p.x,p.y,BEAST.x+34,BEAST.y),22,'WASH DISHES',()=>startJob('beast'),{x:BEAST.x+34,y:BEAST.y});
