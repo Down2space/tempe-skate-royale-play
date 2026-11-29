@@ -3714,12 +3714,10 @@ function festGround(g,T,F0,E0,T2,speck,solid0){const X=T.x0,Y=T.y0,W2=T.w,H2=T.h
      g.lineJoin='miter';g.beginPath();g.rect(X+L,Y+Tp,R-L,Bt-Tp);g.strokeStyle='#3a3a40';g.lineWidth=2.5;g.stroke();
      S(L-1,Tp-1,R-L+2,3,{low:1});S(L-1,Bt-1,R-L+2,3,{low:1});S(L-1,Tp-1,3,Bt-Tp+2,{low:1});S(R-1,Tp-1,3,Bt-Tp+2,{low:1});}
     
-    for(let y=sy0+10;y<sy0+sh-10;y+=2){const xx=150+Math.sin((y-sy0)/30)*6;f(xx,y,1,2,'#3a3a42');if(y%14===0)f(xx,y-1,3,3,NEON[(y/14)%5]);}
     occ(0,sy0-70,214,sh+130);}
   const rainIcon=(cx,cy)=>{glow(cx,cy,32,'#8ad0ff',0.6);e(cx-8,cy,9,7,'#e8f4ff');e(cx+6,cy-2,11,9,'#ffffff');e(cx+14,cy+2,7,6,'#e8f4ff');f(cx-16,cy+2,36,6,'#e8f4ff');for(let k=0;k<5;k++){f(cx-12+k*7,cy+11+(k%2)*4,2,5,'#4fc3f7');}};
   stage(830,236,180,'#3a8aff','#1a3a7a',()=>{},'RAINFALL STAGE',0,false);
   
-  for(const sy of[220,262]){for(let x=380;x<662;x+=2){const yy=sy+Math.sin((x-380)/40)*7;f(x,yy,2,1,'#3a3a42');if(x%14===0)f(x-1,yy+1,3,3,NEON[(x/14)%5]);}}
   /* ---- the blossom ---- */
   {const cx=520,cy=366;glow(cx,cy-4,96,'#ff7ad8',0.55);S(cx-24,cy-12,48,26);
     for(let k=0;k<9;k++){const a=Math.PI+k/8*Math.PI;g.save();g.translate(X+cx+Math.cos(a)*20,Y+cy+Math.sin(a)*10);g.rotate(a+Math.PI/2);g.fillStyle=k%2?'#d84aa8':'#ff7ad8';g.beginPath();g.ellipse(0,-12,8,20,0,0,TAU);g.fill();g.fillStyle='#ffb4e8';g.beginPath();g.ellipse(0,-14,3.5,12,0,0,TAU);g.fill();g.restore();}
@@ -3798,7 +3796,7 @@ function festGround(g,T,F0,E0,T2,speck,solid0){const X=T.x0,Y=T.y0,W2=T.w,H2=T.h
   /* ---- services ---- */
   {for(let i=0;i<4;i++){const bx=700+i*18,by=120;blk(bx,by,14,20,'#3a8ad8');f(bx+2,by+2,10,3,'#8ad0ff');}occ(696,100,80,44);
     for(let i=0;i<4;i++){const bx=20+i*18,by=110;blk(bx,by,14,20,'#3a8ad8');f(bx+2,by+2,10,3,'#8ad0ff');}occ(16,104,76,30);
-    blk(688,280,22,16,'#2a6ad8');e(699,286,4,4,'#8ad0ff');occ(684,276,30,24);occ(322,246,30,24);
+    occ(684,276,30,24);/* owner: blue box removed (occ kept so trees stay put) */occ(322,246,30,24);
     /* owner: bigger first-aid tent you can walk under, with a medic */
     {const L=598,R=666,T0=640,B0=690;for(const[px,py]of[[L,T0],[R,T0],[L,B0],[R,B0]])S(px-1,py-1,3,3);f(L,B0-1,R-L,3,'rgba(0,0,0,0.18)');
      /* floor: grey rubber mat with a seam grid */f(L+1,T0+4,R-L-2,B0-T0-4,'#14101a');f(L+2,T0+5,R-L-4,B0-T0-6,'#8a8e96');for(let k=L+10;k<R-4;k+=10)f(k,T0+5,1,B0-T0-6,'#7a7e86');for(let k=T0+14;k<B0-2;k+=10)f(L+2,k,R-L-4,1,'#7a7e86');f(L+2,T0+5,R-L-4,1,'#a4a8b0');
@@ -3841,13 +3839,7 @@ function festGround(g,T,F0,E0,T2,speck,solid0){const X=T.x0,Y=T.y0,W2=T.w,H2=T.h
     occ(0,800,W2,200);}
   /* ---- lamp posts along every path + string lights between them ---- */
   {const pts=[];for(const P of FEST_PATHS){if(P.length<3)continue;let acc=0,side=1;for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let d=(60-acc)%60;d<L;d+=60){const t=d/L,x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t,nx=-(b[1]-a[1])/L,ny=(b[0]-a[0])/L;const lx=x+nx*20*side,ly=y+ny*20*side;side=-side;if(festOcc(lx,ly,2)||ly>790||ly<96)continue;pts.push([lx,ly]);}acc=(acc+L)%60;}}
-    for(const[lx,ly]of pts){glow(lx+3,ly-10,26,'#ffd27a',0.28);}
-    /* string lights + lamp posts are sprites too, so you walk under the strings and behind the posts */
-    for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];if(Math.hypot(b[0]-a[0],b[1]-a[1])>90)continue;const x0=Math.min(a[0],b[0])-2,y0=Math.min(a[1],b[1])-16,W=Math.abs(b[0]-a[0])+5,H=Math.abs(b[1]-a[1])+12;
-      const sp=spr(W,H,q=>{for(let k=0;k<=20;k++){const t=k/20,x=a[0]+(b[0]-a[0])*t-x0,y=a[1]-14+(b[1]-a[1])*t+Math.sin(t*Math.PI)*6-y0;q.fillStyle='#3a3a42';q.fillRect(x,y,1,1);if(k%4===2){q.fillStyle=NEON[(i+k)%5];q.fillRect(x-1,y,3,3);}}});
-      const sy=Math.max(a[1],b[1])+2;palms.push({x:X+x0,y:Y+sy,s:sp,ox:0,oy:sy-y0});}
-    const lp=spr(10,18,q=>{const x=2,y=16;q.fillStyle='#5a5a64';q.fillRect(x,y-14,1,14);q.fillStyle='#3a3a42';q.fillRect(x+1,y-14,1,14);q.fillStyle='#5a5a64';q.fillRect(x,y-15,5,1);q.fillStyle='#e8e2c8';q.fillRect(x+3,y-15,3,2);});
-    for(const[lx,ly]of pts){g.fillStyle='rgba(0,0,0,0.25)';g.fillRect(X+lx-1,Y+ly,4,2);lamps.push({x:X+lx,y:Y+ly});palms.push({x:X+lx,y:Y+ly+0.5,s:lp,ox:2,oy:16.5});}}
+    /* owner: no lamp posts or string lights at Bloom Fest */}
 }
 function festDude(i,role){const P=Object.assign({},townNpc(i),{id:'fd'+i,pack:null,emblem:null,collarC:null,tie:null,hat:null});if(role)Object.assign(P,{crop:false,skirt:null,fishnet:false,navel:false});
   if(role==='security')return Object.assign(P,{id:'sec'+i,hat:null,hairStyle:['buzz','short','buzz'][i%3],facial:null,top:'longsleeve',shirt:'#16161c',shirtD:'#0a0a0e',tie:'#0b0b0e',collarC:'#f4f4f4',print:null,sunV:null,legs:'skinny',cargo:false,overalls:false,pants:'#16161c',pantsD:'#0a0a0e',pantsH:'#26262e',shoeA:'#0a0a0e',shoeB:'#0a0a0e',sole:'#202024',eyewear:'shades',neck:null,build:1.15,bands:null,tattoo:null,earring:false});/* owner: Bloom Fest security are the Men in Black */
@@ -4347,7 +4339,7 @@ window.__probTrip=probTrip;window.__dmtTrip=dmtTrip;window.__CHARS=CHARS;
 const NEON_C=['#ff3d9a','#4fc3f7','#ffc23d','#7dff6a','#c46bff'];
 function festDecor(plant,bush,agave,prickly){const T=TRIPS.fest,X=T.x0,Y=T.y0,r=rng0(8181);
   const ok=(x,y,m)=>!festOcc(x,y,m)&&!festNearPath(x,y,24)&&x>12&&x<T.w-12&&y>96&&y<790;
-  const NOZ=[[700,60,962,200],[700,560,1040,782]];/* owner: cleared tree zones (behind Rainfall Stage, around the Comedy Tent) */const NO=[[323,210],[272,276],[276,306],[259,316],[258,299],[560,654],[568,666],[586,648],[640,739],[679,701],[563,657],[968,691],[988,695],[990,698]];for(let i=0;i<1400;i++){const x=16+r()*(T.w-32),y=98+r()*690;if(!ok(x,y,14))continue;const k=r();if(NO.some(q=>Math.abs(q[0]-x)<3&&Math.abs(q[1]-y)<3))continue;if(NOZ.some(z=>x>z[0]&&x<z[2]&&y>z[1]&&y<z[3])){r();continue;}
+  const NOZ=[[700,60,962,200],[700,560,1040,782]];/* owner: cleared tree zones (behind Rainfall Stage, around the Comedy Tent) */const NO=[[323,210],[272,276],[276,306],[259,316],[258,299],[560,654],[568,666],[586,648],[640,739],[679,701],[563,657],[968,691],[988,695],[990,698],[663,316]];for(let i=0;i<1400;i++){const x=16+r()*(T.w-32),y=98+r()*690;if(!ok(x,y,14))continue;const k=r();if(NO.some(q=>Math.abs(q[0]-x)<3&&Math.abs(q[1]-y)<3))continue;if(NOZ.some(z=>x>z[0]&&x<z[2]&&y>z[1]&&y<z[3])){r();continue;}
     if(k<0.32)plant('mq',X+x,Y+y);else if(k<0.44)plant('ol',X+x,Y+y);else if(k<0.56)plant('jac',X+x,Y+y);else if(k<0.62)plant('palm',X+x,Y+y);else if(k<0.66)plant('alien',X+x,Y+y);else r();}
   /* owner-placed trees */for(const[x,y]of[[839,121],[884,148],[948,141],[786,168],[903,181],[900,617],[978,631],[845,776],[982,744]])plant('mq',X+x,Y+y);}
 
@@ -4820,7 +4812,7 @@ function spawnTripPeople0(){const T=TRIPS;const mkN=(x,y,P,o)=>{const n=Object.a
   /* fest */
   civs(T.fest,[[200,250],[300,300],[470,300],[520,330],[150,380],[620,470],[700,180],[240,460]]);
   {const q=freeNear(T.fest.x0+300,T.fest.y0+524);mkN(q.x,q.y,JOSH_P,{fixed:true,name:'Josh',josh:'fest'});}
-  vendor(T.fest,242,442,'PARTY FAVORS',Object.assign({},npcCfg(520),{id:'shady',hat:'beanie',hatC:'#3a1a4a',eyewear:'shades',shirt:'#3a1a4a',shirtD:'#1a0a2a',print:null}));vendor(T.fest,640,350,'FEST FOOD');
+  /* owner: no Party Favors or Fest Food clerks at Bloom Fest */
   quest(T.fest,226,236,weird(600,0),'Glitter Gary');quest(T.fest,480,262,weird(600,1),'Moonbeam');quest(T.fest,160,410,weird(600,2),'Totem Tom');
   /* cruces */
   civs(T.cruces,[[100,450],[280,450],[660,450],[910,450],[1120,450],[690,700],[360,700],[910,700],[1140,660],[620,620],[120,980]]);vendor(T.cruces,724,776,'CHILE STAND');
