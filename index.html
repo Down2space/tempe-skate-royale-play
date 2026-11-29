@@ -3777,7 +3777,7 @@ function festGround(g,T,F0,E0,T2,speck,solid0){const X=T.x0,Y=T.y0,W2=T.w,H2=T.h
     occ(196,416,212,214);}
   /* ---- market street: vendors + food trucks along the main path ---- */
   {const cols=['#ff3d9a','#4fc3f7','#f4efe4','#ffc23d','#c46bff','#7dff6a','#ff7a3a','#3ac8a8'];let n=0;
-    const tent=(x,y)=>{if(x===546&&y===592){n++;return;}/* owner: teal tent removed */const c=cols[n%cols.length];S(x,y,32,22,{low:1});f(x+2,y+3,32,22,'rgba(0,0,0,0.22)');poly([[x,y+8],[x+16,y],[x+32,y+8],[x+32,y+22],[x,y+22]],shade(c,-0.15));poly([[x,y+8],[x+16,y],[x+32,y+8]],c);f(x+2,y+14,28,6,'#8a5a2e');for(let k=0;k<4;k++)f(x+5+k*6,y+15,3,3,NEON[(n+k)%5]);n++;};
+    const tent=(x,y)=>{if((x===546&&y===592)||(x===462&&y===446)||(x===546&&y===446)||(x===462&&y===592)){n++;return;}/* owner: removed tents */const c=cols[n%cols.length];S(x,y,32,22,{low:1});f(x+2,y+3,32,22,'rgba(0,0,0,0.22)');poly([[x,y+8],[x+16,y],[x+32,y+8],[x+32,y+22],[x,y+22]],shade(c,-0.15));poly([[x,y+8],[x+16,y],[x+32,y+8]],c);f(x+2,y+14,28,6,'#8a5a2e');for(let k=0;k<4;k++)f(x+5+k*6,y+15,3,3,NEON[(n+k)%5]);n++;};
     for(const y of[446,478,560,592]){tent(462,y);tent(546,y);}
     const truck=(x,y,c,name)=>{f(x+2,y+3,76,34,'rgba(0,0,0,0.22)');blk(x,y,76,32,c);f(x+56,y+4,16,12,'#8ad0f2');f(x+6,y+6,46,13,'#f4efe4');{const ix=x+29,iy=y+12;if(name==='TACOS'){g.fillStyle='#e8b04a';g.beginPath();g.arc(X+ix,Y+iy+3,8,Math.PI,TAU);g.fill();f(ix-6,iy-1,12,2,'#5aa83a');f(ix-4,iy-3,3,2,'#c0392b');f(ix+1,iy-3,3,2,'#ffd23d');}
       else if(name==='ELOTE'){e(ix,iy,9,3.5,'#ffd23d');for(let k=-7;k<8;k+=3)f(ix+k,iy-2,1,4,'#e8b020');f(ix+8,iy-1,6,2,'#8a5a2e');f(ix-10,iy-2,3,4,'#5aa83a');}
