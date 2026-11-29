@@ -3688,7 +3688,10 @@ function festGround(g,T,F0,E0,T2,speck,solid0){const X=T.x0,Y=T.y0,W2=T.w,H2=T.h
     {const isG=j=>d[j+3]>0&&d[j+1]>d[j]+15&&d[j+1]>d[j+2]+15;let ph=0;for(let y=0;y<A.h;y++){let x0=-1;for(let x=0;x<A.w;x++)if(d[(y*A.w+x)*4+3]>0){x0=x;break;}
       if(x0<8||!isG((y*A.w+x0)*4)){ph=0;continue;}ph+=Math.PI/(9+4*Math.sin(y*0.11));const ext=Math.floor(5.2*Math.sqrt(Math.max(0,Math.sin(ph))));
       for(let k=1;k<=ext;k++){const src=(y*A.w+x0+((k-1)%4))*4,dst=(y*A.w+x0-k)*4;if(!isG(src))break;d[dst]=d[src];d[dst+1]=d[src+1];d[dst+2]=d[src+2];d[dst+3]=255;}
-      if(ext>0){const o=(y*A.w+x0-ext)*4;d[o]=0x20;d[o+1]=0x5c;d[o+2]=0x25;}}}
+      if(ext>0){const o=(y*A.w+x0-ext)*4;d[o]=0x20;d[o+1]=0x5c;d[o+2]=0x25;}}
+      /* one-pixel clean-up: drop lone pixels sticking out past their neighbours above and below, so the edge fades cleanly */
+      const L=new Int16Array(A.h).fill(-1);for(let y=0;y<A.h;y++)for(let x=0;x<A.w;x++)if(d[(y*A.w+x)*4+3]>0){L[y]=x;break;}
+      for(let y=1;y<A.h-1;y++){const x=L[y];if(x<0||L[y-1]<0||L[y+1]<0)continue;if(x<L[y-1]&&x<L[y+1]){const o=(y*A.w+x)*4;d[o+3]=0;const n=o+4;if(d[n+3]>0){d[n]=0x20;d[n+1]=0x5c;d[n+2]=0x25;}}}}
     cx.putImageData(id,0,0);WFCV=c;FEST_WF_CV=c;FEST_WF_MASK=new Uint8Array(A.w*A.h);for(let i=0;i<A.w*A.h;i++)FEST_WF_MASK[i]=d[i*4+3]>0?1:0;{const hb=FEST_WF_BASE-A.y;g.drawImage(c,0,hb,A.w,A.h-hb,X+A.x,Y+FEST_WF_BASE,A.w,A.h-hb);}
     for(const[x,y,w]of A.sol)S(x,y,w,4);FEST_WADE_CELLS=new Set();for(const[x,y,w]of A.wat)for(let k=0;k<w;k+=4)FEST_WADE_CELLS.add((x+k)+','+y);S(980,352,32,12);S(968,FEST_ROOM.y+10,12,26);S(1018,FEST_ROOM.y+FEST_ROOM.h-26,22,14);{const R=FEST_ROOM;S(R.x,R.y,1026-R.x,4);S(1036,R.y,R.x+R.w-1036,4);S(R.x,R.y,4,R.h);S(R.x+R.w-4,R.y,4,R.h);S(R.x,R.y+R.h-4,R.dx-R.x,4);S(R.dx+R.dw,R.y+R.h-4,R.x+R.w-R.dx-R.dw,4);}occ(940,80,100,360);}
   /* river stage deck over the water */
