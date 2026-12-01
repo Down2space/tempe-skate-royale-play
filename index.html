@@ -3785,14 +3785,14 @@ function festGround(g,T,F0,E0,T2,speck,solid0){const X=T.x0,Y=T.y0,W2=T.w,H2=T.h
         else{/* hippie trippy tie-dye */g.save();g.beginPath();g.rect(X+rx+1,Y+ry+1,rw-2,rh-2);g.clip();const rb=['#ff3d9a','#ff8a2a','#ffe23d','#5ae85a','#3ac8ff','#8a5aff','#ff5ad8'];const mx=rx+rw/2,my=ry+rh/2;
           for(let i=14;i>=0;i--){e(mx+Math.sin(i*0.9)*1.5,my+Math.cos(i*0.9)*1,(i+1)*2.6,(i+1)*1.9,rb[i%7]);}for(let a=0;a<12;a++){const an=a/12*TAU;for(let rr=4;rr<30;rr+=2){const px=mx+Math.cos(an+rr*0.12)*rr,py=my+Math.sin(an+rr*0.12)*rr*0.72;f(px,py,1,1,'rgba(255,255,255,0.45)');}}e(mx,my,2.5,2,'#14101a');e(mx,my,1.5,1.2,'#ffe23d');g.restore();}}
       /* L-shaped vendor table (owner sketch: green): back run + the side away from the sidewalk; merchant stands inside the L */
-      {const tc='#f4efe4',sk=(x0,y0,w)=>{for(let k=0;k<w;k+=4){f(x0+k,y0,2,4,c);f(x0+k+2,y0,Math.min(2,w-k-2),4,tc);}};
-        const bx=lft?L+5:L+10,bw=TW-15,by=T0+5,bd=7,sx=lft?L+5:R-15,sw=10,sy=by,sd=B0-5-sy-4;
+      {/* owner: black tablecloth; L scooted inward with a shorter back run so two people fit behind it on the outer side */const tc='#26222c',ol='#08060a',sk=(x0,y0,w)=>{f(x0,y0,w,4,'#1a1720');for(let k=1;k<w;k+=3)f(x0+k,y0,1,4,'#0e0c12');};
+        const bw=27,sw=10,bx=lft?L+12:R-12-bw,by=T0+5,bd=7,sx=lft?L+12:R-12-sw,sy=by,sd=B0-5-sy-4;
         S(bx,by,bw,bd+3);S(sx,sy,sw,sd+3);
-        f(bx,by,bw,bd+5,'#14101a');f(sx,sy,sw,sd+5,'#14101a');
-        f(bx+1,by+1,bw-2,bd-1,tc);f(sx+1,sy+1,sw-2,sd-1,tc);f(bx+1,by+1,bw-2,1,'#ffffff');f(sx+1,sy+1,sw-2,1,'#ffffff');
+        f(bx,by,bw,bd+5,ol);f(sx,sy,sw,sd+5,ol);
+        f(bx+1,by+1,bw-2,bd-1,tc);f(sx+1,sy+1,sw-2,sd-1,tc);f(bx+1,by+1,bw-2,1,'#3e3846');f(sx+1,sy+1,sw-2,1,'#3e3846');
         sk(lft?sx+sw:bx+1,by+bd,lft?bx+bw-sx-sw-1:sx-bx-1);sk(sx+1,sy+sd,sw-2);
-        for(let k=0;k<3;k++){const gy=sy+5+k*6,gx=sx+3;f(gx+1,gy+1,4,3,'rgba(0,0,0,0.2)');f(gx,gy,4,4,'#14101a');f(gx+1,gy+1,2,2,NEON[(nn+k)%5]);f(gx+1,gy+1,2,1,shade(NEON[(nn+k)%5],0.35));}
-        for(let k=0;k<4;k++){const gx=(lft?bx+14:bx+3)+k*7,gy=by+2;f(gx,gy,4,4,'#14101a');f(gx+1,gy+1,2,2,NEON[(nn+k+2)%5]);}}
+        for(let k=0;k<3;k++){const gy=sy+5+k*6,gx=sx+3;f(gx+1,gy+1,4,3,'rgba(0,0,0,0.3)');f(gx,gy,4,4,ol);f(gx+1,gy+1,2,2,NEON[(nn+k)%5]);f(gx+1,gy+1,2,1,shade(NEON[(nn+k)%5],0.35));}
+        for(let k=0;k<3;k++){const gx=(lft?bx+12:bx+3)+k*6,gy=by+2;f(gx,gy,4,4,ol);f(gx+1,gy+1,2,2,NEON[(nn+k+2)%5]);}}
       /* canopy (owner sketch: teal) held up by four poles (red): a square pyramid seen from above, lifted PH above the base */
       const W=TW+2,H=TH+PH+6,sp=spr(W,H,q=>{const rt=1,rb=rt+TH,ax=W/2,ay=rt+TH*0.46;
         q.fillStyle='#5a5a64';for(const px of[3,W-5])q.fillRect(px,rb,2,PH-1);
