@@ -3775,7 +3775,15 @@ function festGround(g,T,F0,E0,T2,speck,solid0){const X=T.x0,Y=T.y0,W2=T.w,H2=T.h
     const tent=(x,y)=>{if((x===546&&y===592)||(x===462&&y===446)||(x===546&&y===446)||(x===462&&y===592)){n++;return;}/* owner: removed tents */let c=cols[n%cols.length];if(c==='#f4efe4')c='#e8323a';const nn=n;n++;
       const TW=48,TH=36,L=x<520?520-26-TW:546,T0=y<520?500-TH:560,R=L+TW,B0=T0+TH,PH=18,lft=L<520;
       /* base: carpet on the ground (owner sketch: yellow) */for(const[px,py]of[[L+1,T0+1],[R-2,T0+1],[L+1,B0-2],[R-2,B0-2]])S(px-1,py-1,3,3);f(L,B0,TW,3,'rgba(0,0,0,0.18)');
-      f(L,T0,TW,TH,'#14101a');f(L+1,T0+1,TW-2,TH-2,shade(c,-0.45));f(L+3,T0+3,TW-6,TH-6,'#f4efe4');f(L+4,T0+4,TW-8,TH-8,shade(c,-0.3));
+      /* owner: a different old-school rug under each vendor, not matching the tent */{const rx=L+3,ry=T0+2,rw=TW-6,rh=TH-4,kind=nn%4;
+        for(let k=ry+1;k<ry+rh-1;k+=2){f(rx-2,k,2,1,'#e8dcc0');f(rx+rw,k,2,1,'#e8dcc0');}f(rx,ry,rw,rh,'#14101a');
+        if(kind===2){/* Persian: navy field, red border, medallion */f(rx+1,ry+1,rw-2,rh-2,'#8a1e2a');f(rx+3,ry+3,rw-6,rh-6,'#e0b860');f(rx+4,ry+4,rw-8,rh-8,'#1e2a5a');for(let k=rx+2;k<rx+rw-2;k+=3){f(k,ry+1,1,1,'#e0b860');f(k,ry+rh-2,1,1,'#e0b860');}
+          const mx=rx+rw/2,my=ry+rh/2;for(let d=7;d>=1;d-=2)for(let i=-d;i<=d;i++){f(mx+i,my-(d-Math.abs(i))*0.7,1,1,d%4===3?'#8a1e2a':'#e0b860');f(mx+i,my+(d-Math.abs(i))*0.7,1,1,d%4===3?'#8a1e2a':'#e0b860');}e(mx,my,2,1.5,'#c84a3a');for(const[cx2,cy2]of[[rx+7,ry+7],[rx+rw-8,ry+7],[rx+7,ry+rh-8],[rx+rw-8,ry+rh-8]]){f(cx2,cy2,2,2,'#e0b860');f(cx2-1,cy2+0.5,4,1,'#8a1e2a');}}
+        else if(kind===3){/* braided rag rug: rings of earth tones */const cols2=['#5a3a2a','#2a6a7a','#c89a4a','#7a4a6a','#4a6a3a','#d8c8a8'];f(rx+1,ry+1,rw-2,rh-2,'#5a3a2a');for(let i=0;i<9;i++){const ix=rx+1+i*2,iy=ry+1+i*2,iw=rw-2-i*4,ih=rh-2-i*4;if(iw<2||ih<2)break;f(ix,iy,iw,ih,cols2[i%6]);for(let k=ix+1;k<ix+iw-1;k+=3)f(k,iy,1,1,shade(cols2[i%6],-0.25));}}
+        else if(kind===0){/* Southwest blanket rug: rust, cream, black, turquoise diamonds */f(rx+1,ry+1,rw-2,rh-2,'#f0e2c4');for(const yy of[ry+3,ry+rh-5])f(rx+1,yy,rw-2,2,'#b0482a');for(const yy of[ry+6,ry+rh-8])f(rx+1,yy,rw-2,1,'#14101a');
+          for(let cx2=rx+7;cx2<rx+rw-4;cx2+=11){const cy2=ry+rh/2;for(let d=6;d>=0;d--){const col=d>4?'#14101a':d>2?'#b0482a':'#2ab0a8';for(let i=-d;i<=d;i++){f(cx2+i,cy2-(d-Math.abs(i)),1,1,col);f(cx2+i,cy2+(d-Math.abs(i)),1,1,col);}}}}
+        else{/* hippie trippy tie-dye */g.save();g.beginPath();g.rect(X+rx+1,Y+ry+1,rw-2,rh-2);g.clip();const rb=['#ff3d9a','#ff8a2a','#ffe23d','#5ae85a','#3ac8ff','#8a5aff','#ff5ad8'];const mx=rx+rw/2,my=ry+rh/2;
+          for(let i=14;i>=0;i--){e(mx+Math.sin(i*0.9)*1.5,my+Math.cos(i*0.9)*1,(i+1)*2.6,(i+1)*1.9,rb[i%7]);}for(let a=0;a<12;a++){const an=a/12*TAU;for(let rr=4;rr<30;rr+=2){const px=mx+Math.cos(an+rr*0.12)*rr,py=my+Math.sin(an+rr*0.12)*rr*0.72;f(px,py,1,1,'rgba(255,255,255,0.45)');}}e(mx,my,2.5,2,'#14101a');e(mx,my,1.5,1.2,'#ffe23d');g.restore();}}
       /* L-shaped vendor table (owner sketch: green): back run + the side away from the sidewalk; merchant stands inside the L */
       {const tc='#f4efe4',sk=(x0,y0,w)=>{for(let k=0;k<w;k+=4){f(x0+k,y0,2,4,c);f(x0+k+2,y0,Math.min(2,w-k-2),4,tc);}};
         const bx=lft?L+5:L+10,bw=TW-15,by=T0+5,bd=7,sx=lft?L+5:R-15,sw=10,sy=by,sd=B0-5-sy-4;
