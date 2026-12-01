@@ -3724,7 +3724,7 @@ function festGround(g,T,F0,E0,T2,speck,solid0){const X=T.x0,Y=T.y0,W2=T.w,H2=T.h
     for(let k=0;k<5;k++){const a=Math.PI*1.1+k/4*Math.PI*0.8;g.save();g.translate(X+cx+Math.cos(a)*7,Y+cy+Math.sin(a)*4);g.rotate(a+Math.PI/2);g.fillStyle='#ffd0f0';g.beginPath();g.ellipse(0,-10,5,15,0,0,TAU);g.fill();g.restore();}
     e(cx,cy+6,28,7,'#2a8a4a');e(cx,cy+4,24,5,'#3aa85a');e(cx,cy-3,5,4,'#ffe68a');occ(434,312,172,124);}
   /* ---- art installations along the paths ---- */
-  const neonFlower=(x,y,c,h)=>{if(festNearPath(x,y,20))return;h=h||30;S(x-3,y-3,6,6);f(x-1,y-h,2,h,'#2a6a3a');f(x-6,y-h*0.5,5,2,'#3a8a4a');glow(x,y-h,18,c,0.6);for(let p=0;p<6;p++){const b=p/6*TAU;e(x+Math.cos(b)*6,y-h+Math.sin(b)*6,3.6,3.6,c);}e(x,y-h,2.5,2.5,'#ffffff');occ(x-10,y-h-10,20,h+14);};
+  const neonFlower=(x,y,c,h,noOcc)=>{if(festNearPath(x,y,20))return;h=h||30;S(x-3,y-3,6,6);f(x-1,y-h,2,h,'#2a6a3a');f(x-6,y-h*0.5,5,2,'#3a8a4a');glow(x,y-h,18,c,0.6);for(let p=0;p<6;p++){const b=p/6*TAU;e(x+Math.cos(b)*6,y-h+Math.sin(b)*6,3.6,3.6,c);}e(x,y-h,2.5,2.5,'#ffffff');if(!noOcc)occ(x-10,y-h-10,20,h+14);};const flowerOcc=(x,y,h)=>{if(!festNearPath(x,y,20))occ(x-10,y-h-10,20,h+14);};
   const shroom=(x,y,s,c)=>{if(festNearPath(x,y,20))return;S(x-4*s,y-4,8*s,6);glow(x,y-14*s,22*s,c,0.55);f(x-3*s,y-12*s,6*s,12*s,'#f4efe4');e(x,y-13*s,12*s,7*s,shade(c,-0.2));e(x,y-14*s,11*s,6*s,c);for(let k=0;k<5;k++)e(x-8*s+k*4*s,y-15*s+(k%2)*3,1.6*s,1.6*s,'#ffffff');occ(x-14*s,y-24*s,28*s,26*s);};
   const spr=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w*2;c.height=h*2;const q=c.getContext('2d');q.scale(2,2);fn(q);c.hd=2;return c;};
   /* rainbow arches are depth-sorted sprites: walk under them, behind/in front of their posts */
@@ -3736,8 +3736,9 @@ function festGround(g,T,F0,E0,T2,speck,solid0){const X=T.x0,Y=T.y0,W2=T.w,H2=T.h
   const crystal=(x,y,h,c)=>{S(x-4,y-4,8,6);glow(x,y-h/2,h*0.8,c,0.5);poly([[x-5,y],[x-4,y-h*0.7],[x,y-h],[x+4,y-h*0.7],[x+5,y]],shade(c,-0.25));poly([[x,y],[x,y-h],[x+4,y-h*0.7],[x+5,y]],c);f(x-1,y-h*0.8,1,h*0.5,'#ffffff');};
   const dome=(cx,cy,R)=>{S(cx-R+6,cy-10,R*2-12,18);e(cx,cy+4,R+3,R*0.5,'rgba(0,0,0,0.25)');g.strokeStyle='#4fc3f7';g.lineWidth=1.5;for(let k=0;k<4;k++){g.beginPath();g.ellipse(X+cx,Y+cy,R,R*(0.25+k*0.22),0,Math.PI,TAU);g.stroke();}for(let k=0;k<=6;k++){const a=Math.PI+k/6*Math.PI;g.beginPath();g.moveTo(X+cx,Y+cy-R*0.9);g.lineTo(X+cx+Math.cos(a)*R,Y+cy);g.stroke();}f(cx-R,cy,R*2,2,'#4fc3f7');glow(cx,cy-8,R+6,'#9af0ff',0.5);occ(cx-R-4,cy-R-4,R*2+8,R+16);};
   archOver(520,746,56);archOver(520,688,56);archOver(520,630,56);
-  neonFlower(410,362,'#ff3d9a',28);neonFlower(356,366,'#ffc23d',34);neonFlower(340,428,'#4fc3f7',26);neonFlower(400,428,'#7dff6a',30);
-  neonFlower(110,640,'#ff3d9a',26);neonFlower(250,420,'#ffc23d',28);
+  /* owner: flowers only at the eight marked spots along the Sunset path, evenly spaced (old spots keep their tree-layout footprint) */
+  flowerOcc(410,362,28);flowerOcc(356,366,34);flowerOcc(340,428,26);flowerOcc(400,428,30);flowerOcc(110,640,26);flowerOcc(250,420,28);
+  {const FX=[249,302,355,408];[['#c46bff',30],['#4fc3f7',26],['#ffc23d',34],['#ff3d9a',28]].forEach((q,i)=>neonFlower(FX[i],357,q[0],q[1],1));[['#ffc23d',28],['#ff3d9a',30],['#4fc3f7',26],['#7dff6a',30]].forEach((q,i)=>neonFlower(FX[i],426,q[0],q[1],1));}
   shroom(570,712,1.3,'#ff3d9a');shroom(596,734,1,'#c46bff');shroom(556,742,0.8,'#4fc3f7');shroom(240,600,1.1,'#ffc23d');
   disco(620,440);/* owner: the two light totems flank the sidewalk below Blossom plaza */totem(488,436,0,1);totem(552,436,3,1);occ(682,616,16,48);/* keep tree layout from the removed totem */
   
@@ -3758,7 +3759,7 @@ function festGround(g,T,F0,E0,T2,speck,solid0){const X=T.x0,Y=T.y0,W2=T.w,H2=T.h
     /* creek mouth: redraw the traced creek over the sidewalk ring (clipped below the deck, outside the pond water) */
     {g.save();g.beginPath();g.rect(X+876,Y+409,170,90);g.ellipse(X+PX,Y+PY,RX-1,RY-1,0,0,TAU);g.clip('evenodd');g.drawImage(WFCV,X+FEST_WF_ART.x,Y+FEST_WF_ART.y);g.restore();}
     const ring=(a,o)=>[PX+Math.cos(a)*(RX+13+o),PY+Math.sin(a)*(RY+12+o)];
-    [[3.6,0],[4.1,2],[5.62,4],[5.85,1],[0.45,3],[0.95,0],[2.2,2],[2.7,4]].forEach((q,i)=>{const p=ring(q[0],22);const k=i%4;if(k===0){if(i===4){if(!festNearPath(p[0],p[1],20))occ(p[0]-8,p[1]-44,16,48);}/* owner: pond totem removed, tree layout kept */else if(i)totem(p[0],p[1],q[1]);}else if(k===1)neonFlower(p[0],p[1],NEON[q[1]],28);else if(k===2)shroom(p[0],p[1],1,NEON[q[1]]);else crystal(p[0],p[1],26,NEON[q[1]]);});
+    [[3.6,0],[4.1,2],[5.62,4],[5.85,1],[0.45,3],[0.95,0],[2.2,2],[2.7,4]].forEach((q,i)=>{const p=ring(q[0],22);const k=i%4;if(k===0){if(i===4){if(!festNearPath(p[0],p[1],20))occ(p[0]-8,p[1]-44,16,48);}/* owner: pond totem removed, tree layout kept */else if(i)totem(p[0],p[1],q[1]);}else if(k===1)flowerOcc(p[0],p[1],28);/* owner: pond flowers removed */else if(k===2)shroom(p[0],p[1],1,NEON[q[1]]);else crystal(p[0],p[1],26,NEON[q[1]]);});
     /* owner: pond lamps removed */
   /* owner: no light posts at Bloom Fest */
     crystal(848,522,26,'#ff3d9a');crystal(866,516,34,'#4fc3f7');crystal(882,526,22,'#c46bff');crystal(836,532,16,'#7dff6a');crystal(876,536,14,'#ffc23d');
@@ -3832,7 +3833,7 @@ function festGround(g,T,F0,E0,T2,speck,solid0){const X=T.x0,Y=T.y0,W2=T.w,H2=T.h
     occ(8,644,206,146);occ(200,680,150,110);occ(340,736,116,54);}
   /* ---- services ---- */
   {for(let i=0;i<4;i++){const bx=700+i*18,by=120;blk(bx,by,14,20,'#3a8ad8');f(bx+2,by+2,10,3,'#8ad0ff');}occ(696,100,80,44);
-    for(let i=0;i<4;i++){const bx=20+i*18,by=110;blk(bx,by,14,20,'#3a8ad8');f(bx+2,by+2,10,3,'#8ad0ff');}occ(16,104,76,30);
+    /* owner: top-left blue boxes removed */occ(16,104,76,30);
     occ(684,276,30,24);/* owner: blue box removed (occ kept so trees stay put) */occ(322,246,30,24);
     /* owner: bigger first-aid tent you can walk under, with a medic */
     {const L=598,R=666,T0=640,B0=690;for(const[px,py]of[[L,T0],[R,T0],[L,B0],[R,B0]])S(px-1,py-1,3,3);f(L,B0-1,R-L,3,'rgba(0,0,0,0.18)');
@@ -4381,9 +4382,9 @@ window.__probTrip=probTrip;window.__dmtTrip=dmtTrip;window.__CHARS=CHARS;
 const NEON_C=['#ff3d9a','#4fc3f7','#ffc23d','#7dff6a','#c46bff'];
 function festDecor(plant,bush,agave,prickly){const T=TRIPS.fest,X=T.x0,Y=T.y0,r=rng0(8181);
   const ok=(x,y,m)=>!festOcc(x,y,m)&&!festNearPath(x,y,24)&&x>12&&x<T.w-12&&y>96&&y<790;
-  const NOZ=[[700,60,962,200],[700,560,1040,782]];/* owner: cleared tree zones (behind Rainfall Stage, around the Comedy Tent) */const NO=[[323,210],[272,276],[276,306],[259,316],[258,299],[560,654],[568,666],[586,648],[640,739],[679,701],[563,657],[968,691],[988,695],[990,698],[663,316],[400,703],[673,721]];for(let i=0;i<1400;i++){const x=16+r()*(T.w-32),y=98+r()*690;if(!ok(x,y,14))continue;const k=r();if(NO.some(q=>Math.abs(q[0]-x)<3&&Math.abs(q[1]-y)<3))continue;if(NOZ.some(z=>x>z[0]&&x<z[2]&&y>z[1]&&y<z[3])){r();continue;}
+  const NOZ=[[700,60,962,200],[700,560,1040,782]];/* owner: cleared tree zones (behind Rainfall Stage, around the Comedy Tent) */const NO=[[323,210],[272,276],[276,306],[259,316],[258,299],[560,654],[568,666],[586,648],[640,739],[679,701],[563,657],[968,691],[988,695],[990,698],[663,316],[400,703],[673,721],/* owner X'd */[29,164],[34,183],[22,208],[260,155],[250,171],[296,188],[318,137],[335,167],[325,232],[248,289],[297,294],[247,323],[273,325],[282,364],[685,350],[24,198],[253,148],[279,329],[328,139]];for(let i=0;i<1400;i++){const x=16+r()*(T.w-32),y=98+r()*690;if(!ok(x,y,14))continue;const k=r();if(NO.some(q=>Math.abs(q[0]-x)<3&&Math.abs(q[1]-y)<3))continue;if(NOZ.some(z=>x>z[0]&&x<z[2]&&y>z[1]&&y<z[3])){r();continue;}
     if(k<0.32)plant('mq',X+x,Y+y);else if(k<0.44)plant('ol',X+x,Y+y);else if(k<0.56)plant('jac',X+x,Y+y);else if(k<0.62)plant('palm',X+x,Y+y);else if(k<0.66)plant('alien',X+x,Y+y);else r();}
-  /* owner-placed trees */for(const[x,y]of[[839,121],[884,148],[948,141],[786,168],[903,181],[900,617],[978,631],[845,776],[996,744],[708,746]])plant('mq',X+x,Y+y);plant('ol',X+318,Y+668);}
+  /* owner-placed trees */for(const[x,y]of[[900,617],[978,631],[845,776],[996,744],[708,746]])plant('mq',X+x,Y+y);plant('ol',X+318,Y+668);}
 
 let FSA=1;function festSails(g,inV){const T=TRIPS.fest;if(!inV(T.x0+300,T.y0+460,160))return;const f=camFocus();let under=false;
   for(const q of FEST_SAILS){const xs=[q[0][0],q[1][0],q[2][0]],ys=[q[0][1],q[1][1],q[2][1]];if(f&&f.x>T.x0+Math.min(...xs)&&f.x<T.x0+Math.max(...xs)&&f.y>T.y0+Math.min(...ys)&&f.y<T.y0+Math.max(...ys)+10)under=true;}
