@@ -3775,7 +3775,7 @@ function festGround(g,T,F0,E0,T2,speck,solid0){const X=T.x0,Y=T.y0,W2=T.w,H2=T.h
     const tent=(x,y)=>{if((x===546&&y===592)||(x===462&&y===446)||(x===546&&y===446)||(x===462&&y===592)){n++;return;}/* owner: removed tents */let c=cols[n%cols.length];if(c==='#f4efe4')c='#e8323a';const nn=n;n++;
       const TW=48,TH=48,L=x<520?520-26-TW:546,T0=y<520?500-TH:560,R=L+TW,B0=T0+TH;
       for(const[px,py]of[[L+3,T0+3],[R-3,T0+3],[L+3,B0-1],[R-3,B0-1]])S(px-1,py-1,3,3);f(L,B0-1,TW,3,'rgba(0,0,0,0.18)');
-      /* floor: plank deck */f(L+1,T0+4,TW-2,TH-4,'#14101a');f(L+2,T0+5,TW-4,TH-6,'#b08a5a');for(let k=T0+9;k<B0-2;k+=5)f(L+2,k,TW-4,1,'#9a7448');f(L+2,T0+5,TW-4,1,'#c8a270');
+      /* floor: carpet tucked under the roof, between the poles */{const fx=L+1,fy=B0-32,fw=TW-2,fh=32;f(fx,fy,fw,fh,'#14101a');f(fx+1,fy+1,fw-2,fh-2,shade(c,-0.45));f(fx+3,fy+3,fw-6,fh-6,'#f4efe4');f(fx+4,fy+4,fw-8,fh-8,shade(c,-0.3));for(let k=fx+8;k<fx+fw-8;k+=6)f(k,fy+fh-5,2,1,'#f4efe4');}
       /* vendor counter with a striped skirt and goods on top */{const ty=B0-24;S(L+6,ty,TW-12,9);f(L+6,ty+9,TW-12,2,'rgba(0,0,0,0.25)');f(L+6,ty,TW-12,9,'#14101a');f(L+7,ty+1,TW-14,3,'#f4efe4');for(let k=0;k<TW-14;k+=4)f(L+7+k,ty+4,2,4,c);for(let k=0;k<TW-14;k+=4)f(L+9+k,ty+4,2,4,'#f4efe4');
         for(let k=0;k<5;k++){const gx=L+9+k*7;f(gx,ty-3,5,4,'#14101a');f(gx+1,ty-2,3,3,NEON[(nn+k)%5]);f(gx+1,ty-2,3,1,'#ffffff');}}
       const W=TW+6,H=60,sp=spr(W,H,q=>{q.fillStyle='#5a5a64';for(const px of[3,W-3])q.fillRect(px-1,H-36,2,36);
