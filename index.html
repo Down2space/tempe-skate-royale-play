@@ -2828,7 +2828,7 @@ function buildMap(){
   try{treePits(g);}catch(e){console.error(e);}
   /* owner: HQ / Cowtown lot east entrance onto Ash: no light-gray curb stubs at the sidewalk ends, clean asphalt (only grey pixels are repainted) */
   for(const[sx,sy,sw,sh]of[[692,948,8,2],[692,976,8,2]]){const id=g.getImageData(sx,sy,sw,sh),d=id.data;for(let i=0;i<d.length;i+=4){const mx=Math.max(d[i],d[i+1],d[i+2]),mn=Math.min(d[i],d[i+1],d[i+2]);if(mx>120&&mx-mn<16){d[i]=71;d[i+1]=69;d[i+2]=77;}}g.putImageData(id,sx,sy);}
-  miniBase=mk(W/2,HA/2);const mg=miniBase.getContext('2d');mg.__smoothOK=true;mg.imageSmoothingEnabled=true;try{mg.imageSmoothingQuality='high';}catch(e){}mg.drawImage(ground,0,0,W/2,HA/2);festWfMini(mg);for(const b of buildings){mg.drawImage(b.roofC,b.x/2,b.y/2,b.roofC.width/2,b.roofC.height/2);}
+  miniBase=mk(W/2,HA/2);const mg=miniBase.getContext('2d');mg.__smoothOK=true;mg.imageSmoothingEnabled=true;try{mg.imageSmoothingQuality='high';}catch(e){}mg.drawImage(ground,0,0,W/2,HA/2);festWfMini(mg);/* owner: ferris wheel shows on the map */try{if(TRIPS.fest&&typeof festWheel==='function'){mg.save();mg.scale(0.5,0.5);festWheel(mg,()=>true,0);mg.restore();}}catch(e){}for(const b of buildings){mg.drawImage(b.roofC,b.x/2,b.y/2,b.roofC.width/2,b.roofC.height/2);}
   for(const p of palms){const k=2*(p.s.hd||1);mg.drawImage(p.s,(p.x-p.ox)/2,(p.y-p.oy)/2,p.s.width/k,p.s.height/k);}
 }
 
