@@ -3771,7 +3771,18 @@ function festGround(g,T,F0,E0,T2,speck,solid0){const X=T.x0,Y=T.y0,W2=T.w,H2=T.h
     occ(196,416,212,214);}
   /* ---- market street: vendors + food trucks along the main path ---- */
   {const cols=['#ff3d9a','#4fc3f7','#f4efe4','#ffc23d','#c46bff','#7dff6a','#ff7a3a','#3ac8a8'];let n=0;
-    const tent=(x,y)=>{if((x===546&&y===592)||(x===462&&y===446)||(x===546&&y===446)||(x===462&&y===592)){n++;return;}/* owner: removed tents */const c=cols[n%cols.length];/* owner: four market tents bigger, same size, mirrored around the sidewalk */const K=1.375,tw=44,th=30;x=x<520?520-26-tw:546;y=y<520?500-th:560;S(x,y,tw,th,{low:1});f(x+2,y+3,tw,th,'rgba(0,0,0,0.22)');poly([[x,y+8*K],[x+tw/2,y],[x+tw,y+8*K],[x+tw,y+th],[x,y+th]],shade(c,-0.15));poly([[x,y+8*K],[x+tw/2,y],[x+tw,y+8*K]],c);f(x+2*K,y+14*K,28*K,6*K,'#8a5a2e');for(let k=0;k<4;k++)f(x+5*K+k*6*K,y+15*K,3*K,3*K,NEON[(n+k)%5]);n++;};
+    /* owner: four big open vendor canopies you can see inside (like the first-aid tent), same size, mirrored around the sidewalk */
+    const tent=(x,y)=>{if((x===546&&y===592)||(x===462&&y===446)||(x===546&&y===446)||(x===462&&y===592)){n++;return;}/* owner: removed tents */let c=cols[n%cols.length];if(c==='#f4efe4')c='#e8323a';const nn=n;n++;
+      const TW=48,TH=48,L=x<520?520-26-TW:546,T0=y<520?500-TH:560,R=L+TW,B0=T0+TH;
+      for(const[px,py]of[[L+3,T0+3],[R-3,T0+3],[L+3,B0-1],[R-3,B0-1]])S(px-1,py-1,3,3);f(L,B0-1,TW,3,'rgba(0,0,0,0.18)');
+      /* floor: plank deck */f(L+1,T0+4,TW-2,TH-4,'#14101a');f(L+2,T0+5,TW-4,TH-6,'#b08a5a');for(let k=T0+9;k<B0-2;k+=5)f(L+2,k,TW-4,1,'#9a7448');f(L+2,T0+5,TW-4,1,'#c8a270');
+      /* vendor counter with a striped skirt and goods on top */{const ty=B0-24;S(L+6,ty,TW-12,9);f(L+6,ty+9,TW-12,2,'rgba(0,0,0,0.25)');f(L+6,ty,TW-12,9,'#14101a');f(L+7,ty+1,TW-14,3,'#f4efe4');for(let k=0;k<TW-14;k+=4)f(L+7+k,ty+4,2,4,c);for(let k=0;k<TW-14;k+=4)f(L+9+k,ty+4,2,4,'#f4efe4');
+        for(let k=0;k<5;k++){const gx=L+9+k*7;f(gx,ty-3,5,4,'#14101a');f(gx+1,ty-2,3,3,NEON[(nn+k)%5]);f(gx+1,ty-2,3,1,'#ffffff');}}
+      const W=TW+6,H=60,sp=spr(W,H,q=>{q.fillStyle='#5a5a64';for(const px of[3,W-3])q.fillRect(px-1,H-36,2,36);
+        q.fillStyle='#14101a';q.beginPath();q.moveTo(1,26);q.lineTo(W/2,1);q.lineTo(W-1,26);q.closePath();q.fill();
+        for(let k=0;k<8;k++){q.fillStyle=k%2?'#f4efe4':c;q.beginPath();q.moveTo(W/2,3);q.lineTo(2+(W-4)*k/8,25);q.lineTo(2+(W-4)*(k+1)/8,25);q.closePath();q.fill();}
+        q.fillStyle='#14101a';q.fillRect(1,25,W-2,6);for(let k=0;k<8;k++){q.fillStyle=k%2?'#f4efe4':c;q.fillRect(2+(W-4)*k/8,26,(W-4)/8+0.5,4);q.beginPath();q.arc(2+(W-4)*(k+0.5)/8,30,(W-4)/16,0,Math.PI);q.fill();}});
+      palms.push({x:X+(L+R)/2,y:Y+B0,s:sp,ox:W/2,oy:H});};
     for(const y of[446,478,560,592]){tent(462,y);tent(546,y);}
     const truck=(x,y,c,name)=>{f(x+2,y+3,76,34,'rgba(0,0,0,0.22)');blk(x,y,76,32,c);f(x+56,y+4,16,12,'#8ad0f2');f(x+6,y+6,46,13,'#f4efe4');{const ix=x+29,iy=y+12;if(name==='TACOS'){g.fillStyle='#e8b04a';g.beginPath();g.arc(X+ix,Y+iy+3,8,Math.PI,TAU);g.fill();f(ix-6,iy-1,12,2,'#5aa83a');f(ix-4,iy-3,3,2,'#c0392b');f(ix+1,iy-3,3,2,'#ffd23d');}
       else if(name==='ELOTE'){e(ix,iy,9,3.5,'#ffd23d');for(let k=-7;k<8;k+=3)f(ix+k,iy-2,1,4,'#e8b020');f(ix+8,iy-1,6,2,'#8a5a2e');f(ix-10,iy-2,3,4,'#5aa83a');}
