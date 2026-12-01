@@ -3773,22 +3773,28 @@ function festGround(g,T,F0,E0,T2,speck,solid0){const X=T.x0,Y=T.y0,W2=T.w,H2=T.h
   {const cols=['#ff3d9a','#4fc3f7','#f4efe4','#ffc23d','#c46bff','#7dff6a','#ff7a3a','#3ac8a8'];let n=0;
     /* owner: four big open vendor canopies you can see inside (like the first-aid tent), same size, mirrored around the sidewalk */
     const tent=(x,y)=>{if((x===546&&y===592)||(x===462&&y===446)||(x===546&&y===446)||(x===462&&y===592)){n++;return;}/* owner: removed tents */let c=cols[n%cols.length];if(c==='#f4efe4')c='#e8323a';const nn=n;n++;
-      const TW=48,TH=48,L=x<520?520-26-TW:546,T0=y<520?500-TH:560,R=L+TW,B0=T0+TH;
-      for(const[px,py]of[[L+3,T0+3],[R-3,T0+3],[L+3,B0-1],[R-3,B0-1]])S(px-1,py-1,3,3);f(L,B0-1,TW,3,'rgba(0,0,0,0.18)');
-      /* floor: carpet tucked under the roof, between the poles */{const fx=L+1,fy=B0-32,fw=TW-2,fh=32;f(fx,fy,fw,fh,'#14101a');f(fx+1,fy+1,fw-2,fh-2,shade(c,-0.45));f(fx+3,fy+3,fw-6,fh-6,'#f4efe4');f(fx+4,fy+4,fw-8,fh-8,shade(c,-0.3));for(let k=fx+8;k<fx+fw-8;k+=6)f(k,fy+fh-5,2,1,'#f4efe4');}
-      /* vendor table in 3/4 view: cloth-covered top you see from above, striped skirt on the front, goods sitting on top */{const tx=L+6,tw=TW-12,ty=B0-25,td=9,tf=6;S(tx,ty+2,tw,td+tf-2);f(tx,ty+td+tf,tw,2,'rgba(0,0,0,0.25)');f(tx,ty,tw,td+tf,'#14101a');f(tx+1,ty+1,tw-2,td-1,'#f4efe4');f(tx+1,ty+1,tw-2,1,'#ffffff');f(tx+1,ty+td-1,tw-2,1,'#d8d2c4');
-        for(let k=0;k<tw-2;k+=4){f(tx+1+k,ty+td,2,tf-1,c);f(tx+3+k,ty+td,2,tf-1,'#f4efe4');}
-        for(let k=0;k<5;k++){const gx=tx+3+k*7,gy=ty+2+(k%2);f(gx+1,gy+1,5,4,'rgba(0,0,0,0.2)');f(gx,gy,5,4,'#14101a');f(gx+1,gy+1,3,2,NEON[(nn+k)%5]);f(gx+1,gy+1,3,1,shade(NEON[(nn+k)%5],0.35));}}
-      const W=TW+6,H=60,sp=spr(W,H,q=>{q.fillStyle='#5a5a64';for(const px of[3,W-3])q.fillRect(px-1,H-36,2,36);
-        /* canopy in 3/4 view: short back slope, two side slopes, big front slope, all meeting at the peak */
-        const ax=W/2,ay=9,bl=7,br=W-7,by=3,fl=1,fr=W-1,fy=26,tri=(p,col)=>{q.fillStyle=col;q.beginPath();q.moveTo(p[0][0],p[0][1]);for(const v of p.slice(1))q.lineTo(v[0],v[1]);q.closePath();q.fill();};
-        tri([[bl-1,by-1],[br+1,by-1],[fr+1,fy+1],[fl-1,fy+1]],'#14101a');
-        tri([[bl,by],[br,by],[ax,ay]],shade(c,-0.35));
-        for(let k=0;k<3;k++){const y0=by+(fy-by)*k/3,y1=by+(fy-by)*(k+1)/3,x0=bl+(fl-bl)*k/3,x1=bl+(fl-bl)*(k+1)/3;tri([[ax,ay],[x0,y0],[x1,y1]],k%2?shade('#f4efe4',-0.18):shade(c,-0.18));const X0=br+(fr-br)*k/3,X1=br+(fr-br)*(k+1)/3;tri([[ax,ay],[X0,y0],[X1,y1]],k%2?shade('#f4efe4',-0.18):shade(c,-0.18));}
-        for(let k=0;k<8;k++)tri([[ax,ay],[fl+(fr-fl)*k/8,fy],[fl+(fr-fl)*(k+1)/8,fy]],k%2?'#f4efe4':c);
-        q.fillStyle='rgba(255,255,255,0.35)';q.fillRect(ax-1,ay-1,2,2);
-        q.fillStyle='#14101a';q.fillRect(1,25,W-2,6);for(let k=0;k<8;k++){q.fillStyle=k%2?'#f4efe4':c;q.fillRect(2+(W-4)*k/8,26,(W-4)/8+0.5,4);q.beginPath();q.arc(2+(W-4)*(k+0.5)/8,30,(W-4)/16,0,Math.PI);q.fill();}});
-      palms.push({x:X+(L+R)/2,y:Y+B0,s:sp,ox:W/2,oy:H});};
+      const TW=48,TH=36,L=x<520?520-26-TW:546,T0=y<520?500-TH:560,R=L+TW,B0=T0+TH,PH=18,lft=L<520;
+      /* base: carpet on the ground (owner sketch: yellow) */for(const[px,py]of[[L+1,T0+1],[R-2,T0+1],[L+1,B0-2],[R-2,B0-2]])S(px-1,py-1,3,3);f(L,B0,TW,3,'rgba(0,0,0,0.18)');
+      f(L,T0,TW,TH,'#14101a');f(L+1,T0+1,TW-2,TH-2,shade(c,-0.45));f(L+3,T0+3,TW-6,TH-6,'#f4efe4');f(L+4,T0+4,TW-8,TH-8,shade(c,-0.3));
+      /* L-shaped vendor table (owner sketch: green): back run + the side away from the sidewalk; merchant stands inside the L */
+      {const tc='#f4efe4',sk=(x0,y0,w)=>{for(let k=0;k<w;k+=4){f(x0+k,y0,2,4,c);f(x0+k+2,y0,Math.min(2,w-k-2),4,tc);}};
+        const bx=lft?L+5:L+10,bw=TW-15,by=T0+5,bd=7,sx=lft?L+5:R-15,sw=10,sy=by,sd=B0-5-sy-4;
+        S(bx,by,bw,bd+3);S(sx,sy,sw,sd+3);
+        f(bx,by,bw,bd+5,'#14101a');f(sx,sy,sw,sd+5,'#14101a');
+        f(bx+1,by+1,bw-2,bd-1,tc);f(sx+1,sy+1,sw-2,sd-1,tc);f(bx+1,by+1,bw-2,1,'#ffffff');f(sx+1,sy+1,sw-2,1,'#ffffff');
+        sk(lft?sx+sw:bx+1,by+bd,lft?bx+bw-sx-sw-1:sx-bx-1);sk(sx+1,sy+sd,sw-2);
+        for(let k=0;k<3;k++){const gy=sy+5+k*6,gx=sx+3;f(gx+1,gy+1,4,3,'rgba(0,0,0,0.2)');f(gx,gy,4,4,'#14101a');f(gx+1,gy+1,2,2,NEON[(nn+k)%5]);f(gx+1,gy+1,2,1,shade(NEON[(nn+k)%5],0.35));}
+        for(let k=0;k<4;k++){const gx=(lft?bx+14:bx+3)+k*7,gy=by+2;f(gx,gy,4,4,'#14101a');f(gx+1,gy+1,2,2,NEON[(nn+k+2)%5]);}}
+      /* canopy (owner sketch: teal) held up by four poles (red): a square pyramid seen from above, lifted PH above the base */
+      const W=TW+2,H=TH+PH+6,sp=spr(W,H,q=>{const rt=1,rb=rt+TH,ax=W/2,ay=rt+TH*0.46;
+        q.fillStyle='#5a5a64';for(const px of[1,W-2])q.fillRect(px,rb,2,H-rb);
+        const tri=(p,col)=>{q.fillStyle=col;q.beginPath();q.moveTo(p[0][0],p[0][1]);for(const v of p.slice(1))q.lineTo(v[0],v[1]);q.closePath();q.fill();};
+        q.fillStyle='#14101a';q.fillRect(0,rt-1,W,TH+2);
+        const face=(A,B,n2,sh)=>{for(let k=0;k<n2;k++){const t0=k/n2,t1=(k+1)/n2;tri([[ax,ay],[A[0]+(B[0]-A[0])*t0,A[1]+(B[1]-A[1])*t0],[A[0]+(B[0]-A[0])*t1,A[1]+(B[1]-A[1])*t1]],shade(k%2?'#f4efe4':c,sh));}};
+        face([1,rt],[W-1,rt],6,-0.3);face([1,rt],[1,rb],6,-0.15);face([W-1,rt],[W-1,rb],6,-0.15);face([1,rb],[W-1,rb],6,0);
+        q.strokeStyle='rgba(20,16,26,0.55)';q.lineWidth=1;q.beginPath();for(const[cx2,cy2]of[[1,rt],[W-1,rt],[1,rb],[W-1,rb]]){q.moveTo(cx2,cy2);q.lineTo(ax,ay);}q.stroke();q.fillStyle='#f4efe4';q.fillRect(ax-1,ay-1,2,2);
+        q.fillStyle='#14101a';q.fillRect(0,rb,W,4);for(let k=0;k<6;k++){q.fillStyle=k%2?'#f4efe4':c;q.fillRect(1+(W-2)*k/6,rb,(W-2)/6+0.5,3);q.beginPath();q.arc(1+(W-2)*(k+0.5)/6,rb+3,(W-2)/12-0.3,0,Math.PI);q.fill();}});
+      palms.push({x:X+(L+R)/2,y:Y+B0,s:sp,ox:W/2,oy:H-6+1});};
     for(const y of[446,478,560,592]){tent(462,y);tent(546,y);}
     const truck=(x,y,c,name)=>{f(x+2,y+3,76,34,'rgba(0,0,0,0.22)');blk(x,y,76,32,c);f(x+56,y+4,16,12,'#8ad0f2');f(x+6,y+6,46,13,'#f4efe4');{const ix=x+29,iy=y+12;if(name==='TACOS'){g.fillStyle='#e8b04a';g.beginPath();g.arc(X+ix,Y+iy+3,8,Math.PI,TAU);g.fill();f(ix-6,iy-1,12,2,'#5aa83a');f(ix-4,iy-3,3,2,'#c0392b');f(ix+1,iy-3,3,2,'#ffd23d');}
       else if(name==='ELOTE'){e(ix,iy,9,3.5,'#ffd23d');for(let k=-7;k<8;k+=3)f(ix+k,iy-2,1,4,'#e8b020');f(ix+8,iy-1,6,2,'#8a5a2e');f(ix-10,iy-2,3,4,'#5aa83a');}
