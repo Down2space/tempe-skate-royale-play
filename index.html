@@ -3198,9 +3198,9 @@ function spawnTripAmbience0(){const fixedN=(x,y,P,o)=>{const n=Object.assign({x,
     for(const q of[[440,520],[600,522],[520,664],[290,650],[1000,620],[720,640],[150,420],[640,300],[420,740],[960,730]])fixedN(F2.x0+q[0],F2.y0+q[1],festRaver(1300+k++),{});
     /* owner: ferris wheel hangout crowd — loungers on blankets, a line for the wheel, a little dance circle */
     {let h=1700;const N=(x,y,o)=>fixedN(F2.x0+x,F2.y0+y,festRaver(h++),o);
-      N(46,265,{lie:true,face:1,name:'Lounger'});N(72,266,{sit:true,blanket:true,name:'Lounger'});N(50,299,{lie:true,face:-1,name:'Lounger'});N(78,300,{sit:true,blanket:true,name:'Lounger'});
+      N(242,278,{lie:true,face:1,name:'Lounger'});N(268,279,{sit:true,blanket:true,name:'Lounger'});N(254,174,{lie:true,face:1,name:'Lounger'});N(282,175,{sit:true,blanket:true,name:'Lounger'});
       for(const[x,y]of[[116,276],[104,283],[92,290]])N(x,y,{face:1,name:'In Line'});
-      for(const[x,y]of[[216,282],[238,274],[260,284],[224,304],[250,308],[276,298]])N(x,y,{fan:true});}}
+      for(const[x,y]of[[302,214],[316,232],[300,250],[290,292],[308,284],[316,302]])N(x,y,{fan:true});}}
   {const S=TRIPS.slc;for(let i=0;i<7;i++)fixedN(S.x0+76+i*24,S.y0+336+(i%2)*6,REG_NPC.slc(20+i),{fan:true});}
   {const F3=TRIPS.fest;const djP=(i,c)=>Object.assign({},npcCfg(720+i),{id:'dj'+i,hat:i===1?'backwards':null,hatC:c,hatD:shade(c,-0.3),hatH:shade(c,0.3),eyewear:'shades',top:'tee',shirt:'#14101a',shirtD:'#0a0810',print:'logo',printC:c});
     fixedN(F3.x0+520,F3.y0+164,Object.assign({},MECH_P,{id:'labmech_dj'}),{dj:'#ff3d9a',name:'Mr MiB'});fixedN(F3.x0+62,F3.y0+474,djP(1,'#c46bff'),{dj:'#c46bff',djV:true,bear:true,name:'Bearboi'});fixedN(F3.x0+618,F3.y0+686,Object.assign({},npcCfg(912),{id:'festmedic',top:'tee',shirt:'#3ab8a8',shirtD:'#2a8a7e',print:null,legs:'baggy',pants:'#3ab8a8',pantsD:'#2a8a7e',pantsH:'#5ad0c0',hat:null,shoeA:'#f4f4f0',shoeB:'#f4f4f0'}),{medic:true,chair:true,name:'Medic'});fixedN(F3.x0+830,F3.y0+290,djP(2,'#4fc3f7'),{dj:'#4fc3f7',dolphin:true,name:'EE\'ER'});}
@@ -3770,7 +3770,7 @@ function festGround(g,T,F0,E0,T2,speck,solid0){const X=T.x0,Y=T.y0,W2=T.w,H2=T.h
     crystal(848,522,26,'#ff3d9a');crystal(866,516,34,'#4fc3f7');crystal(882,526,22,'#c46bff');crystal(836,532,16,'#7dff6a');crystal(876,536,14,'#ffc23d');
     }
   /* owner: hangout blankets on the lawn by the ferris wheel */
-  for(const[bx,by,bw,bh,c1,c2]of[[30,257,52,15,'#c8323a','#f4efe4'],[34,291,54,15,'#3a6ad8','#ffc23d']]){f(bx+2,by+2,bw,bh,'rgba(0,0,0,0.22)');f(bx,by,bw,bh,c1);for(let k=4;k<bw;k+=8)f(bx+k,by,2,bh,c2);for(let k=4;k<bh;k+=6)f(bx,by+k,bw,1,c2);for(let k=0;k<bw;k+=3){f(bx+k,by-1,1,1,c2);f(bx+k,by+bh,1,1,c2);}}
+  for(const[bx,by,bw,bh,c1,c2]of[[226,270,52,15,'#c8323a','#f4efe4'],[238,166,54,15,'#3a6ad8','#ffc23d']]){f(bx+2,by+2,bw,bh,'rgba(0,0,0,0.22)');f(bx,by,bw,bh,c1);for(let k=4;k<bw;k+=8)f(bx+k,by,2,bh,c2);for(let k=4;k<bh;k+=6)f(bx,by+k,bw,1,c2);for(let k=0;k<bw;k+=3){f(bx+k,by-1,1,1,c2);f(bx+k,by+bh,1,1,c2);}}
   /* ---- ferris wheel ---- */
   {const cx=150,cy=176,R=72;/* bigger wheel: the loading platform under it is walkable, only the leg feet block */f(cx-50,cy+R+16,100,10,'rgba(0,0,0,0.2)');blk(cx-52,cy+R+18,14,8,'#5a5a62');blk(cx+38,cy+R+18,14,8,'#5a5a62');glow(cx,cy,R+12,'#c46bff',0.3);S(cx-52,cy+R+18,14,8);S(cx+38,cy+R+18,14,8);occ(cx-R-10,cy-R-10,R*2+20,R*2+44);}
   /* ---- chill zone with a pond ---- */
@@ -4397,7 +4397,7 @@ function festDecor(plant,bush,agave,prickly,gd){const T=TRIPS.fest,X=T.x0,Y=T.y0
     const tree=(ty,tx,ty2,i,behind)=>{const pool=POOL[ty];if(!pool||!pool.length)return;const sp=pool[(i*3+tx)%pool.length],k=sp.hd||1;if(gd){gd.fillStyle='rgba(0,0,0,0.2)';gd.beginPath();gd.ellipse(X+tx,Y+ty2+1,ty==='palm'?6:9,3,0,0,TAU);gd.fill();}addSolid(X+tx-2,Y+ty2-2,4,3);
       if(behind){if(gd)gd.drawImage(sp,X+tx-SIG[ty][0],Y+ty2-SIG[ty][1],sp.width/k,sp.height/k);}else palms.push({x:X+tx,y:Y+ty2,s:sp,ox:SIG[ty][0],oy:SIG[ty][1]});};
     [['oak',145,121]].forEach((q,i)=>tree(q[0],q[1],q[2],i,true));
-    [['pv',279,96],['ol',195,96],['mq',79,103],['oak',24,132],['mq',304,133],['mq',254,135],['oak',312,175],['palm',48,185],['oak',251,192],['pv',318,211],['palm',35,239],['ol',318,267],['ol',315,301]].forEach((q,i)=>tree(q[0],q[1],q[2],i,false));}
+    [['ol',49,96],['pv',294,96],['pv',190,97],['mq',89,105],['oak',245,114],['mq',22,136],['mq',308,137],['pv',264,155],['oak',38,204],['ol',23,244],['mq',48,308]].forEach((q,i)=>tree(q[0],q[1],q[2],i,false));}
   }
 
 let FSA=1;function festSails(g,inV){const T=TRIPS.fest;if(!inV(T.x0+300,T.y0+460,160))return;const f=camFocus();let under=false;
