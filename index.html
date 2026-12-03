@@ -3596,7 +3596,7 @@ function tripTexture(g){for(const k in TRIPS){const T=TRIPS[k];const id=g.getIma
 function tripDecor(g,plant,bush,agave,prickly){const r=rng0(9091);const at=(id,x,y)=>[TRIPS[id].x0+x,TRIPS[id].y0+y];const P=(type,id,x,y)=>{if(id==='slc'){x-=216;if(x<6||x>TRIPS.slc.w-6)return;}const q=at(id,x,y);plant(type,q[0],q[1]);};
   const F=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.floor(x),Math.floor(y),Math.ceil(w),Math.ceil(h));};const E=(x,y,rx,ry,c)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,rx,ry,0,0,TAU);g.fill();};
   tripRoadFx(g);
-  festDecor(plant,bush,agave,prickly);
+  festDecor(plant,bush,agave,prickly,g);
   /* CRUCES / OLD MESILLA: street trees, plaza trees, pecans, desert garden */
   mesillaDecor(g,plant,bush,agave,prickly,F,E,r);
   /* PREMIERE: street trees in grates, newspaper boxes, planters */
@@ -3764,21 +3764,6 @@ function festGround(g,T,F0,E0,T2,speck,solid0){const X=T.x0,Y=T.y0,W2=T.w,H2=T.h
   /* owner: no light posts at Bloom Fest */
     crystal(848,522,26,'#ff3d9a');crystal(866,516,34,'#4fc3f7');crystal(882,526,22,'#c46bff');crystal(836,532,16,'#7dff6a');crystal(876,536,14,'#ffc23d');
     }
-  /* owner: trippy little forest around the ferris wheel — trail in from the Sunset side, out toward the Main Stage; nothing overlaps the wheel or each other */
-  {const TRS=[[[150,322],[150,300],[151,280],[150,266]],[[151,280],[176,284],[230,288],[290,283],[342,276]]];g.lineCap='round';g.lineJoin='round';
-    const tl=(w,c)=>{g.strokeStyle=c;g.lineWidth=w;for(const TR of TRS){g.beginPath();g.moveTo(X+TR[0][0],Y+TR[0][1]);for(const p of TR.slice(1))g.lineTo(X+p[0],Y+p[1]);g.stroke();}};tl(16,'#4a3a2a');tl(13,'#8a6a48');tl(9,'#9a7a54');
-    for(const TR of TRS)for(let i=0;i<TR.length-1;i++){const a=TR[i],b=TR[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let d=6;d<L;d+=9){const t=d/L,x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t;f(x-1,y-1,2,2,NEON[(i*3+Math.round(d/9))%5]);}}
-    const TC=[['#ff3d9a','#c46bff','#4fc3f7'],['#7dff6a','#3ac8a8','#ffe23d'],['#c46bff','#ff7ad8','#ffc23d']];
-    [[68,130],[26,136],[242,148],[278,160],[314,172],[38,190],[314,232],[50,286]].forEach(([tx,ty],i)=>{S(tx-2,ty-2,4,3);const P=TC[i%3],kind=i%3,W2=36,H2=52,sp=spr(W2,H2,q=>{const cx=W2/2,by=H2-3,E2=(x,y,rx,ry,c)=>{q.fillStyle=c;q.beginPath();q.ellipse(x,y,rx,ry,0,0,TAU);q.fill();};
-      E2(cx,by+1,10,3,'rgba(0,0,0,0.25)');
-      if(kind===2){/* giant glow mushroom */q.fillStyle='#14101a';q.fillRect(cx-4,by-24,8,25);q.fillStyle='#f4e8d0';q.fillRect(cx-3,by-24,6,24);q.fillStyle='#d8c8b0';q.fillRect(cx+1,by-24,2,24);E2(cx,by-26,17,11,'#14101a');E2(cx,by-27,16,10,P[0]);E2(cx-4,by-30,8,4,P[1]);for(const[dx,dy]of[[-9,-26],[6,-31],[10,-24],[-2,-33],[-12,-30]])E2(cx+dx,by+dy,1.8,1.4,'#ffffff');q.fillStyle=P[2];q.fillRect(cx-14,by-20,28,2);}
-      else{/* twisty trunk */q.strokeStyle='#14101a';q.lineWidth=5;q.beginPath();q.moveTo(cx,by);q.bezierCurveTo(cx-6,by-10,cx+6,by-18,cx,by-26);q.stroke();q.strokeStyle=kind?'#3a6a8a':'#6a3a8a';q.lineWidth=3;q.stroke();
-        if(kind===0){/* swirl canopy */for(const[dx,dy,rr,c]of[[-8,-30,9,P[0]],[8,-30,9,P[1]],[0,-40,10,P[2]],[0,-31,8,P[1]]]){E2(cx+dx,by+dy,rr+1,rr+1,'#14101a');E2(cx+dx,by+dy,rr,rr,c);}q.strokeStyle='rgba(255,255,255,0.75)';q.lineWidth=1;q.beginPath();for(let t=0;t<14;t+=0.3){const rr=t*0.6,x=cx+Math.cos(t)*rr,y=by-36+Math.sin(t)*rr*0.8;t?q.lineTo(x,y):q.moveTo(x,y);}q.stroke();}
-        else{/* stacked rainbow topiary */[[13,-28,P[0]],[11,-36,P[1]],[8,-43,P[2]],[5,-48,'#ffffff']].forEach(([rr,dy,c])=>{E2(cx,by+dy,rr+1,rr*0.6+1,'#14101a');E2(cx,by+dy,rr,rr*0.6,c);E2(cx-rr*0.4,by+dy-rr*0.2,rr*0.35,rr*0.2,'rgba(255,255,255,0.45)');});}
-        for(let k=0;k<6;k++){q.fillStyle=k%2?'#ffffff':'#ffe23d';q.fillRect(cx-12+((k*7)%24),by-44+((k*11)%18),1,1);}}});
-      glow(tx,ty-26,26,P[0],0.25);palms.push({x:X+tx,y:Y+ty,s:sp,ox:W2/2,oy:H2-3});});
-    [[272,105],[197,105],[102,105],[302,105],[327,115],[62,165],[12,170],[252,185],[287,185],[62,195],[12,200],[72,230],[27,235],[322,255],[82,265],[217,270],[17,280],[82,295],[282,295],[52,310],[12,310],[217,310]].forEach(([mx,my],i)=>{const c=NEON[(i*2)%5],c2=NEON[(i*2+3)%5],h=6+(i%3)*2;glow(mx,my-h,10,c,0.35);e(mx,my+1,4,1.5,'rgba(0,0,0,0.25)');f(mx-1,my-h,2,h,'#f4e8d0');e(mx,my-h,5,3,'#14101a');e(mx,my-h-0.5,4.4,2.6,c);f(mx-2,my-h-2,1,1,'#ffffff');f(mx+2,my-h-1,1,1,c2);if(i%2){f(mx+4,my-3,1,3,'#f4e8d0');e(mx+4.5,my-3,2.4,1.6,c2);}});
-  }
   /* ---- ferris wheel ---- */
   {const cx=150,cy=176,R=72;/* bigger wheel: the loading platform under it is walkable, only the leg feet block */f(cx-50,cy+R+16,100,10,'rgba(0,0,0,0.2)');blk(cx-52,cy+R+18,14,8,'#5a5a62');blk(cx+38,cy+R+18,14,8,'#5a5a62');glow(cx,cy,R+12,'#c46bff',0.3);S(cx-52,cy+R+18,14,8);S(cx+38,cy+R+18,14,8);occ(cx-R-10,cy-R-10,R*2+20,R*2+44);}
   /* ---- chill zone with a pond ---- */
@@ -4395,11 +4380,18 @@ function probTrip(){if(DMT_ON)return;DMT_ON=true;const cv=document.createElement
   requestAnimationFrame(frame);}
 window.__probTrip=probTrip;window.__dmtTrip=dmtTrip;window.__CHARS=CHARS;
 const NEON_C=['#ff3d9a','#4fc3f7','#ffc23d','#7dff6a','#c46bff'];
-function festDecor(plant,bush,agave,prickly){const T=TRIPS.fest,X=T.x0,Y=T.y0,r=rng0(8181);
+function festDecor(plant,bush,agave,prickly,gd){const T=TRIPS.fest,X=T.x0,Y=T.y0,r=rng0(8181);
   const ok=(x,y,m)=>!festOcc(x,y,m)&&!festNearPath(x,y,24)&&x>12&&x<T.w-12&&y>96&&y<790;
   const NOZ=[[700,60,962,200],[700,560,1040,782]];/* owner: cleared tree zones (behind Rainfall Stage, around the Comedy Tent) */const NO=[[323,210],[272,276],[276,306],[259,316],[258,299],[560,654],[568,666],[586,648],[640,739],[679,701],[563,657],[968,691],[988,695],[990,698],[663,316],[400,703],[673,721],/* owner X'd */[29,164],[34,183],[22,208],[260,155],[250,171],[296,188],[318,137],[335,167],[325,232],[248,289],[297,294],[247,323],[273,325],[282,364],[685,350],[24,198],[253,148],[279,329],[328,139]];for(let i=0;i<1400;i++){const x=16+r()*(T.w-32),y=98+r()*690;if(!ok(x,y,14))continue;const k=r();if(NO.some(q=>Math.abs(q[0]-x)<3&&Math.abs(q[1]-y)<3))continue;if(NOZ.some(z=>x>z[0]&&x<z[2]&&y>z[1]&&y<z[3])){r();continue;}
     if(k<0.32)plant('mq',X+x,Y+y);else if(k<0.44)plant('ol',X+x,Y+y);else if(k<0.56)plant('jac',X+x,Y+y);else if(k<0.62)plant('palm',X+x,Y+y);else if(k<0.66)plant('alien',X+x,Y+y);else r();}
-  /* owner-placed trees */for(const[x,y]of[[900,617],[978,631],[845,776],[996,744],[708,746]])plant('mq',X+x,Y+y);plant('ol',X+318,Y+668);}
+  /* owner-placed trees */for(const[x,y]of[[900,617],[978,631],[845,776],[996,744],[708,746]])plant('mq',X+x,Y+y);plant('ol',X+318,Y+668);
+  /* owner: normal trees with little lights in them around the ferris wheel (reuses the fest mesquite art, no random draws) */
+  {const MQ=[...new Set(palms.filter(q=>q.ox===22&&q.oy===34&&q.s.width===88).map(q=>q.s))];const LC=['#ffd25a','#fff0b0','#ffb84a'];
+    if(MQ.length)[[308,118],[260,154],[28,154],[308,170],[36,214],[32,290],[240,302],[312,306]].forEach(([tx,ty],i)=>{const src=MQ[i%MQ.length],c=document.createElement('canvas');c.width=src.width;c.height=src.height;c.hd=src.hd;const q=c.getContext('2d');q.drawImage(src,0,0);const k=src.hd||1;
+      const d=q.getImageData(0,0,c.width,c.height).data;let n=0;for(let t=0;t<600&&n<8;t++){const px=((t*37+i*11)%c.width),py=((t*53+i*7)%Math.round(c.height*0.7));const a=d[(py*c.width+px)*4+3],gg=d[(py*c.width+px)*4+1];if(a<250||gg<60)continue;if(t%3)continue;n++;q.fillStyle='rgba(255,200,110,0.3)';q.fillRect(px-k,py-k,3*k,3*k);q.fillStyle=LC[n%3];q.fillRect(px,py,k,k);}
+      if(gd){gd.fillStyle='rgba(0,0,0,0.2)';gd.beginPath();gd.ellipse(X+tx,Y+ty+1,9,3,0,0,TAU);gd.fill();const gr=gd.createRadialGradient(X+tx,Y+ty-14,1,X+tx,Y+ty-14,26);gr.addColorStop(0,'rgba(255,214,140,0.22)');gr.addColorStop(1,'rgba(255,214,140,0)');gd.fillStyle=gr;gd.fillRect(X+tx-26,Y+ty-40,52,52);}
+      addSolid(X+tx-2,Y+ty-2,4,3);palms.push({x:X+tx,y:Y+ty,s:c,ox:22,oy:34});});}
+  }
 
 let FSA=1;function festSails(g,inV){const T=TRIPS.fest;if(!inV(T.x0+300,T.y0+460,160))return;const f=camFocus();let under=false;
   for(const q of FEST_SAILS){const xs=[q[0][0],q[1][0],q[2][0]],ys=[q[0][1],q[1][1],q[2][1]];if(f&&f.x>T.x0+Math.min(...xs)&&f.x<T.x0+Math.max(...xs)&&f.y>T.y0+Math.min(...ys)&&f.y<T.y0+Math.max(...ys)+10)under=true;}
