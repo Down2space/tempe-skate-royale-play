@@ -3195,7 +3195,12 @@ function spawnTripAmbience0(){const fixedN=(x,y,P,o)=>{const n=Object.assign({x,
       if(k==='walk'||k==='stilt')o.festWalk={k,i:q[1],t:Math.random()*20};
       const x=k==='walk'?522:k==='stilt'?548:q[1],y=k==='walk'?866:k==='stilt'?600:q[2];FEST_PERF_N.push(fixedN(F2.x0+x,F2.y0+y,P,o));});
     for(let i=0;i<12;i++)fan(744+(i%6)*34,340+Math.floor(i/6)*30,k++);
-    for(const q of[[440,520],[600,522],[520,664],[290,650],[1000,620],[720,640],[150,420],[640,300],[420,740],[960,730]])fixedN(F2.x0+q[0],F2.y0+q[1],festRaver(1300+k++),{});}
+    for(const q of[[440,520],[600,522],[520,664],[290,650],[1000,620],[720,640],[150,420],[640,300],[420,740],[960,730]])fixedN(F2.x0+q[0],F2.y0+q[1],festRaver(1300+k++),{});
+    /* owner: ferris wheel hangout crowd — loungers on blankets, a line for the wheel, a little dance circle */
+    {let h=1700;const N=(x,y,o)=>fixedN(F2.x0+x,F2.y0+y,festRaver(h++),o);
+      N(46,265,{lie:true,face:1,name:'Lounger'});N(72,266,{sit:true,blanket:true,name:'Lounger'});N(50,299,{lie:true,face:-1,name:'Lounger'});N(78,300,{sit:true,blanket:true,name:'Lounger'});
+      for(const[x,y]of[[116,276],[104,283],[92,290]])N(x,y,{face:1,name:'In Line'});
+      for(const[x,y]of[[216,282],[238,274],[260,284],[224,304],[250,308],[276,298]])N(x,y,{fan:true});}}
   {const S=TRIPS.slc;for(let i=0;i<7;i++)fixedN(S.x0+76+i*24,S.y0+336+(i%2)*6,REG_NPC.slc(20+i),{fan:true});}
   {const F3=TRIPS.fest;const djP=(i,c)=>Object.assign({},npcCfg(720+i),{id:'dj'+i,hat:i===1?'backwards':null,hatC:c,hatD:shade(c,-0.3),hatH:shade(c,0.3),eyewear:'shades',top:'tee',shirt:'#14101a',shirtD:'#0a0810',print:'logo',printC:c});
     fixedN(F3.x0+520,F3.y0+164,Object.assign({},MECH_P,{id:'labmech_dj'}),{dj:'#ff3d9a',name:'Mr MiB'});fixedN(F3.x0+62,F3.y0+474,djP(1,'#c46bff'),{dj:'#c46bff',djV:true,bear:true,name:'Bearboi'});fixedN(F3.x0+618,F3.y0+686,Object.assign({},npcCfg(912),{id:'festmedic',top:'tee',shirt:'#3ab8a8',shirtD:'#2a8a7e',print:null,legs:'baggy',pants:'#3ab8a8',pantsD:'#2a8a7e',pantsH:'#5ad0c0',hat:null,shoeA:'#f4f4f0',shoeB:'#f4f4f0'}),{medic:true,chair:true,name:'Medic'});fixedN(F3.x0+830,F3.y0+290,djP(2,'#4fc3f7'),{dj:'#4fc3f7',dolphin:true,name:'EE\'ER'});}
@@ -3764,6 +3769,8 @@ function festGround(g,T,F0,E0,T2,speck,solid0){const X=T.x0,Y=T.y0,W2=T.w,H2=T.h
   /* owner: no light posts at Bloom Fest */
     crystal(848,522,26,'#ff3d9a');crystal(866,516,34,'#4fc3f7');crystal(882,526,22,'#c46bff');crystal(836,532,16,'#7dff6a');crystal(876,536,14,'#ffc23d');
     }
+  /* owner: hangout blankets on the lawn by the ferris wheel */
+  for(const[bx,by,bw,bh,c1,c2]of[[30,257,52,15,'#c8323a','#f4efe4'],[34,291,54,15,'#3a6ad8','#ffc23d']]){f(bx+2,by+2,bw,bh,'rgba(0,0,0,0.22)');f(bx,by,bw,bh,c1);for(let k=4;k<bw;k+=8)f(bx+k,by,2,bh,c2);for(let k=4;k<bh;k+=6)f(bx,by+k,bw,1,c2);for(let k=0;k<bw;k+=3){f(bx+k,by-1,1,1,c2);f(bx+k,by+bh,1,1,c2);}}
   /* ---- ferris wheel ---- */
   {const cx=150,cy=176,R=72;/* bigger wheel: the loading platform under it is walkable, only the leg feet block */f(cx-50,cy+R+16,100,10,'rgba(0,0,0,0.2)');blk(cx-52,cy+R+18,14,8,'#5a5a62');blk(cx+38,cy+R+18,14,8,'#5a5a62');glow(cx,cy,R+12,'#c46bff',0.3);S(cx-52,cy+R+18,14,8);S(cx+38,cy+R+18,14,8);occ(cx-R-10,cy-R-10,R*2+20,R*2+44);}
   /* ---- chill zone with a pond ---- */
@@ -4385,12 +4392,13 @@ function festDecor(plant,bush,agave,prickly,gd){const T=TRIPS.fest,X=T.x0,Y=T.y0
   const NOZ=[[700,60,962,200],[700,560,1040,782]];/* owner: cleared tree zones (behind Rainfall Stage, around the Comedy Tent) */const NO=[[323,210],[272,276],[276,306],[259,316],[258,299],[560,654],[568,666],[586,648],[640,739],[679,701],[563,657],[968,691],[988,695],[990,698],[663,316],[400,703],[673,721],/* owner X'd */[29,164],[34,183],[22,208],[260,155],[250,171],[296,188],[318,137],[335,167],[325,232],[248,289],[297,294],[247,323],[273,325],[282,364],[685,350],[24,198],[253,148],[279,329],[328,139]];for(let i=0;i<1400;i++){const x=16+r()*(T.w-32),y=98+r()*690;if(!ok(x,y,14))continue;const k=r();if(NO.some(q=>Math.abs(q[0]-x)<3&&Math.abs(q[1]-y)<3))continue;if(NOZ.some(z=>x>z[0]&&x<z[2]&&y>z[1]&&y<z[3])){r();continue;}
     if(k<0.32)plant('mq',X+x,Y+y);else if(k<0.44)plant('ol',X+x,Y+y);else if(k<0.56)plant('jac',X+x,Y+y);else if(k<0.62)plant('palm',X+x,Y+y);else if(k<0.66)plant('alien',X+x,Y+y);else r();}
   /* owner-placed trees */for(const[x,y]of[[900,617],[978,631],[845,776],[996,744],[708,746]])plant('mq',X+x,Y+y);plant('ol',X+318,Y+668);
-  /* owner: normal trees with little lights in them around the ferris wheel (reuses the fest mesquite art, no random draws) */
-  {const MQ=[...new Set(palms.filter(q=>q.ox===22&&q.oy===34&&q.s.width===88).map(q=>q.s))];const LC=['#ffd25a','#fff0b0','#ffb84a'];
-    if(MQ.length)[[308,118],[260,154],[28,154],[308,170],[36,214],[32,290],[240,302],[312,306]].forEach(([tx,ty],i)=>{const src=MQ[i%MQ.length],c=document.createElement('canvas');c.width=src.width;c.height=src.height;c.hd=src.hd;const q=c.getContext('2d');q.drawImage(src,0,0);const k=src.hd||1;
-      const d=q.getImageData(0,0,c.width,c.height).data;let n=0;for(let t=0;t<600&&n<8;t++){const px=((t*37+i*11)%c.width),py=((t*53+i*7)%Math.round(c.height*0.7));const a=d[(py*c.width+px)*4+3],gg=d[(py*c.width+px)*4+1];if(a<250||gg<60)continue;if(t%3)continue;n++;q.fillStyle='rgba(255,200,110,0.3)';q.fillRect(px-k,py-k,3*k,3*k);q.fillStyle=LC[n%3];q.fillRect(px,py,k,k);}
-      if(gd){gd.fillStyle='rgba(0,0,0,0.2)';gd.beginPath();gd.ellipse(X+tx,Y+ty+1,9,3,0,0,TAU);gd.fill();const gr=gd.createRadialGradient(X+tx,Y+ty-14,1,X+tx,Y+ty-14,26);gr.addColorStop(0,'rgba(255,214,140,0.22)');gr.addColorStop(1,'rgba(255,214,140,0)');gd.fillStyle=gr;gd.fillRect(X+tx-26,Y+ty-40,52,52);}
-      addSolid(X+tx-2,Y+ty-2,4,3);palms.push({x:X+tx,y:Y+ty,s:c,ox:22,oy:34});});}
+  /* owner: ferris wheel hangout — mixed normal trees, each lit with its own color of little lights (reuses existing tree art, no random draws) */
+  {const SIG={mq:[22,34,88],ol:[18,33,72],pv:[20,34,80],oak:[22,38,88]},POOL={};for(const k in SIG){const[ox,oy,w]=SIG[k];POOL[k]=[...new Set(palms.filter(q=>q.ox===ox&&q.oy===oy&&q.s.width===w).map(q=>q.s))];}
+    const LC=['#ff3d9a','#4fc3f7','#ffc23d','#7dff6a','#c46bff','#ff8a2a','#ffffff','#3ae8d8'];
+    [['ol',222,116],['ol',74,120],['oak',30,122],['oak',314,122],['oak',264,124],['mq',48,160],['pv',260,162],['mq',310,178],['mq',38,200],['pv',318,232],['ol',28,238],['pv',318,282]].forEach(([ty,tx,ty2],i)=>{const pool=POOL[ty];if(!pool||!pool.length)return;const src=pool[i%pool.length],c=document.createElement('canvas');c.width=src.width;c.height=src.height;c.hd=src.hd;const q=c.getContext('2d');q.drawImage(src,0,0);const k=src.hd||1,lc=LC[i%LC.length];
+      const d=q.getImageData(0,0,c.width,c.height).data;let n=0;for(let t=0;t<900&&n<9;t++){const px=((t*37+i*11)%c.width),py=((t*53+i*7)%Math.round(c.height*0.72));const o=(py*c.width+px)*4;if(d[o+3]<250||t%3)continue;n++;q.globalAlpha=0.35;q.fillStyle=lc;q.fillRect(px-k,py-k,3*k,3*k);q.globalAlpha=1;q.fillStyle=n%3?lc:'#ffffff';q.fillRect(px,py,k,k);}
+      if(gd){gd.fillStyle='rgba(0,0,0,0.2)';gd.beginPath();gd.ellipse(X+tx,Y+ty2+1,9,3,0,0,TAU);gd.fill();const gr=gd.createRadialGradient(X+tx,Y+ty2-14,1,X+tx,Y+ty2-14,26);gr.addColorStop(0,lc+'38');gr.addColorStop(1,lc+'00');gd.fillStyle=gr;gd.fillRect(X+tx-26,Y+ty2-40,52,52);}
+      addSolid(X+tx-2,Y+ty2-2,4,3);palms.push({x:X+tx,y:Y+ty2,s:c,ox:SIG[ty][0],oy:SIG[ty][1]});});}
   }
 
 let FSA=1;function festSails(g,inV){const T=TRIPS.fest;if(!inV(T.x0+300,T.y0+460,160))return;const f=camFocus();let under=false;
