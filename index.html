@@ -3574,9 +3574,9 @@ function slcSummer(g,T,F,E,T2,speck,solid0,block,rail,kicker){const x=T.x0-SLC_D
   for(const lx of [300,440,600,720,860,1000])tripLamp(g,x+lx,y+396);for(const lx of [330,640,900])tripLamp(g,x+lx,y+484);for(const lx of [320,560,760])tripLamp(g,x+lx,y+780);g.restore();}
 function tripGround(g,id){const T=TRIPS[id],X=T.x0,Y=T.y0;const F=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.floor(X+x),Math.floor(Y+y),Math.ceil(w),Math.ceil(h));};const E=(x,y,rx,ry,c)=>{g.fillStyle=c;g.beginPath();g.ellipse(X+x,Y+y,rx,ry,0,0,TAU);g.fill();};const r=rng0(5150+id.length*31);
   if(id==='fest'){}
-  else if(id==='cruces'){for(let i=0;i<90;i++){g.globalAlpha=0.3;E(r()*1600,150+r()*1050,24+r()*40,10+r()*18,['#c89a64','#e0bc88','#d0a070'][i%3]);}g.globalAlpha=1;
+  else if(id==='cruces'){/* owner: keep the sand patches inside Cruces (they were spilling onto Bloom Fest as flare blobs) */g.save();g.beginPath();g.rect(X,Y,T.w,T.h);g.clip();for(let i=0;i<90;i++){g.globalAlpha=0.3;E(r()*1600,150+r()*1050,24+r()*40,10+r()*18,['#c89a64','#e0bc88','#d0a070'][i%3]);}g.globalAlpha=1;
     for(let i=0;i<300;i++){const x=r()*1600,y=150+r()*1050;F(x,y,1,1,r()<0.5?'#c49c68':'#e4c492');}
-    for(let i=0;i<220;i++){const x=r()*1600,y=150+r()*1050;F(x,y,1,2,'#9a8a4a');F(x+1,y-1,1,2,'#b8a85a');F(x-1,y,1,1,'#8a7a3a');}}
+    for(let i=0;i<220;i++){const x=r()*1600,y=150+r()*1050;F(x,y,1,2,'#9a8a4a');F(x+1,y-1,1,2,'#b8a85a');F(x-1,y,1,1,'#8a7a3a');}g.restore();}
   else if(id==='premiere'){F(0,0,760,520,'#8a8a90');for(let yy=0;yy<520;yy+=16)for(let xx=(yy/16%2)*8;xx<760;xx+=16){F(xx,yy,16,1,'#7a7a80');F(xx,yy,1,16,'#7a7a80');}for(let i=0;i<500;i++)F(r()*760,r()*520,1,1,r()<0.5?'#7e7e84':'#96969c');
     for(let i=0;i<10;i++){g.fillStyle='rgba(40,40,48,0.2)';g.beginPath();g.ellipse(X+r()*760,Y+r()*520,3+r()*5,2+r()*3,0,0,TAU);g.fill();}
     F(0,246,760,4,'#c8c8ce');F(0,300,760,4,'#c8c8ce');F(0,249,760,1,'#5a5a62');F(0,300,760,1,'#5a5a62');
@@ -3827,7 +3827,7 @@ function festGround(g,T,F0,E0,T2,speck,solid0){const X=T.x0,Y=T.y0,W2=T.w,H2=T.h
     for(let i=0;i<1800;i++)f(10+r()*440,648+r()*140,1,1,['#857d9e','#9a92b4','#a29abc','#7e7696'][(r()*4)|0]);
     for(let x=60;x<450;x+=56){g.fillStyle='#7a7292';g.fillRect(X+x,Y+648,1,140);}g.fillStyle='#7a7292';g.fillRect(X+10,Y+712,440,1);
     const stencil=(cx,cy,R,c,a)=>{g.globalAlpha=a;g.fillStyle=c;for(let k=0;k<6;k++){const an=k/6*TAU;g.beginPath();g.ellipse(X+cx+Math.cos(an)*R*0.55,Y+cy+Math.sin(an)*R*0.55*0.6,R*0.42,R*0.26,an,0,TAU);g.fill();}g.fillStyle='#ffe68a';g.beginPath();g.ellipse(X+cx,Y+cy,R*0.22,R*0.15,0,0,TAU);g.fill();g.globalAlpha=1;};
-    stencil(150,704,34,'#4fc3f7',0.28);stencil(300,756,28,'#ffc23d',0.28);stencil(40,700,18,'#7dff6a',0.25);
+    /* owner: flower stencil flares removed */
     for(let k=0;k<40;k++){g.globalAlpha=0.35;f(10+r()*440,650+r()*136,2,1,NEON[k%5]);}g.globalAlpha=1;
     g.restore();
     occ(8,644,206,146);occ(200,680,150,110);occ(340,736,116,54);}
@@ -9856,7 +9856,7 @@ function drawMapTo(cv,full){const dpr=Math.min(window.devicePixelRatio||1,3);con
   cv.style.width=cw+'px';cv.style.height=ch+'px';if(cv.width!==Math.floor(cw*dpr))cv.width=Math.floor(cw*dpr);if(cv.height!==Math.floor(ch*dpr))cv.height=Math.floor(ch*dpr);const g=cv.getContext('2d');
   const V=BIG?BIGV:{z:1,cx:W/2,cy:H/2};const s=cv.width/RG.w*V.z,x0=V.cx-RG.w/(2*V.z),y0=V.cy-RG.h/(2*V.z);const X=x=>(x-x0)*s,Y=y=>(y-y0)*s;const vw=RG.w/V.z,vh=RG.h/V.z;
   g.fillStyle='#000';g.fillRect(0,0,cv.width,cv.height);
-  if(ground){g.__smoothOK=true;g.imageSmoothingEnabled=s<0.95;try{g.imageSmoothingQuality='high';}catch(e){}g.drawImage(ground,x0,y0,vw,vh,0,0,cv.width,cv.height);if(FEST_WF_CV&&TRIPS.fest){const A=FEST_WF_ART,T=TRIPS.fest,hh=FEST_WF_BASE-A.y;g.drawImage(FEST_WF_CV,0,0,A.w,hh,X(T.x0+A.x),Y(T.y0+A.y),A.w*s,hh*s);}for(const b of buildings){if(b.hwHidden||(RG.main&&b.y>=H)||b.x>x0+vw||b.x+b.w<x0||b.y>y0+vh||b.y+b.h<y0||!b.roofC)continue;g.drawImage(b.roofC,X(b.x),Y(b.y),b.w*s,b.h*s);}
+  if(ground){g.__smoothOK=true;g.imageSmoothingEnabled=s<0.95;try{g.imageSmoothingQuality='high';}catch(e){}g.drawImage(ground,x0,y0,vw,vh,0,0,cv.width,cv.height);if(FEST_WF_CV&&TRIPS.fest){const A=FEST_WF_ART,T=TRIPS.fest,hh=FEST_WF_BASE-A.y;g.drawImage(FEST_WF_CV,0,0,A.w,hh,X(T.x0+A.x),Y(T.y0+A.y),A.w*s,hh*s);}if(TRIPS.fest&&typeof festWheel==='function'){/* owner: ferris wheel on the big map too */g.save();g.scale(s,s);g.translate(-x0,-y0);try{festWheel(g,()=>true,matchT||0);}catch(e){}g.restore();}for(const b of buildings){if(b.hwHidden||(RG.main&&b.y>=H)||b.x>x0+vw||b.x+b.w<x0||b.y>y0+vh||b.y+b.h<y0||!b.roofC)continue;g.drawImage(b.roofC,X(b.x),Y(b.y),b.w*s,b.h*s);}
     if(RG.main){g.save();g.scale(s,s);g.translate(-x0,-y0);concRoofBody(g);if(typeof WEEN!=='undefined'&&WEEN.on)weenRoofBody(g,true);hwMapHouses(g);entOnMap(g);g.restore();}
     for(const p of palms){if(p.x<x0-40||p.x>x0+vw+40||p.y<y0-40||p.y>y0+vh+60)continue;const k=(p.s.hd||1);g.drawImage(p.s,X(p.x-p.ox),Y(p.y-p.oy),p.s.width/k*s,p.s.height/k*s);}}
   else{g.imageSmoothingEnabled=true;g.drawImage(miniBase,x0/4,y0/4,vw/4,vh/4,0,0,cv.width,cv.height);}
