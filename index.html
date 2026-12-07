@@ -3200,7 +3200,7 @@ function spawnTripAmbience0(){const fixedN=(x,y,P,o)=>{const n=Object.assign({x,
     {let h=1700;const N=(x,y,o)=>fixedN(F2.x0+x,F2.y0+y,festRaver(h++),o);
       N(242,278,{lie:true,face:1,name:'Lounger'});N(268,279,{sit:true,blanket:true,name:'Lounger'});N(254,174,{lie:true,face:1,name:'Lounger'});N(282,175,{sit:true,blanket:true,name:'Lounger'});
       for(const[x,y]of[[116,276],[104,283],[92,290]])N(x,y,{face:1,name:'In Line'});
-      for(const[x,y]of[[302,214],[316,232],[300,250],[290,292],[308,284],[316,302]])N(x,y,{fan:true});}}
+      /* owner: the dancers moved off the lawn to other spots around the fest */for(const[x,y]of[[418,300],[614,302],[926,374],[940,350],[762,690],[768,724]])N(x,y,{fan:true});}}
   {const S=TRIPS.slc;for(let i=0;i<7;i++)fixedN(S.x0+76+i*24,S.y0+336+(i%2)*6,REG_NPC.slc(20+i),{fan:true});}
   {const F3=TRIPS.fest;const djP=(i,c)=>Object.assign({},npcCfg(720+i),{id:'dj'+i,hat:i===1?'backwards':null,hatC:c,hatD:shade(c,-0.3),hatH:shade(c,0.3),eyewear:'shades',top:'tee',shirt:'#14101a',shirtD:'#0a0810',print:'logo',printC:c});
     fixedN(F3.x0+520,F3.y0+164,Object.assign({},MECH_P,{id:'labmech_dj'}),{dj:'#ff3d9a',name:'Mr MiB'});fixedN(F3.x0+62,F3.y0+474,djP(1,'#c46bff'),{dj:'#c46bff',djV:true,bear:true,name:'Bearboi'});fixedN(F3.x0+618,F3.y0+686,Object.assign({},npcCfg(912),{id:'festmedic',top:'tee',shirt:'#3ab8a8',shirtD:'#2a8a7e',print:null,legs:'baggy',pants:'#3ab8a8',pantsD:'#2a8a7e',pantsH:'#5ad0c0',hat:null,shoeA:'#f4f4f0',shoeB:'#f4f4f0'}),{medic:true,chair:true,name:'Medic'});fixedN(F3.x0+830,F3.y0+290,djP(2,'#4fc3f7'),{dj:'#4fc3f7',dolphin:true,name:'EE\'ER'});}
@@ -3956,7 +3956,7 @@ function devilLookDraw(g,x,y,face){const H='#3a2418',HL='#6a4a32',R=(a,b,w,h,c)=
 
 function festDevil(g,inV,tm){const n=FEST_TRENCH.dev;if(!n||!n.alive||n.hidden||!inV(n.x,n.y,40))return;devilLookDraw(g,Math.round(n.x),Math.round(n.y),n.face||1);}
 function festPerf(g,inV,tm){const T=TRIPS.fest;if(!T)return;festTrench(g,inV);
-  if(tm-FEST_RV_T>2||tm<FEST_RV_T){FEST_RV_T=tm;FEST_RAVERS.length=0;const NOT=new Set(['Ticket Guy','Security','Jesus','The Devil','Man in the Trench Coat','Josh','Nick Papa','Food Truck Cook','Shady Vendor','Open Mic Comic','Trixie']);
+  if(tm-FEST_RV_T>2||tm<FEST_RV_T){FEST_RV_T=tm;FEST_RAVERS.length=0;const NOT=new Set(['Glitter Gary','Ticket Guy','Security','Jesus','The Devil','Man in the Trench Coat','Josh','Nick Papa','Food Truck Cook','Shady Vendor','Open Mic Comic','Trixie']);
     for(const n of npcs){if(!n.P)continue;if(!n.P.rave&&!n.raved&&n.x>T.x0&&n.x<T.x0+T.w&&n.y>T.y0&&n.y<T.y0+T.h&&!n.cast&&!n.dj&&!n.perfType&&!n.storyTarget&&!n.nickPapa&&!n.trix&&!n.fsGary&&!n.medic&&!NOT.has(n.name)){n.raved=true;const h=Math.round(n.x*7+n.y*13);n.P=festRaver(2000+(h%997));}if(n.P.rave)FEST_RAVERS.push(n);}}
   for(const n of FEST_RAVERS){if(n.alive&&!n.hidden&&inV(n.x,n.y,50))festRaveAcc(g,n,tm);}
   {const G=FEST_GATE,n=G.tix,p=player;if(n&&p&&p.alive){const dt2=Math.min(0.1,Math.max(0,tm-(G.t||tm)));G.t=tm;G.cd-=dt2;const d=Math.hypot(p.x-n.x,p.y-n.y);if(d<46&&G.cd<=0){const k=(typeof storyRun!=='undefined'&&storyRun&&storyRun.k)||selChar;npcSay(n.x,n.y-40,k==='dre'?'HEY DRE!':"HEY, DRE'S FRIENDS!",'#ffd23d');G.cd=6;}if(d>80&&G.cd>1)G.cd=1;}}const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h);};
@@ -4867,10 +4867,10 @@ function spawnTripPeople0(){const T=TRIPS;const mkN=(x,y,P,o)=>{const n=Object.a
   const vendor=(tp,px,py,shop,P)=>{const q=freeNear(tp.x0+px,tp.y0+py);mkN(q.x,q.y,P||regNpc(tp.id,500+npcs.length),{fixed:true,clerk:shop,shopB:{dn:{x:0,y:1}},name:SHOPS[shop].who});};
   const quest=(tp,px,py,P,name)=>{const q=freeNear(tp.x0+px,tp.y0+py);const n=mkN(q.x,q.y,P,{fixed:true,name,sqNpc:true});sqNew(n,tp.id);return n;};
   /* fest */
-  civs(T.fest,[[200,250],[300,300],[470,300],[520,330],[150,380],[620,470],[700,180],[240,460]]);
+  civs(T.fest,[[456,622],[470,300],[520,330],[150,380],[620,470],[700,180],[240,460]]);
   {const q=freeNear(T.fest.x0+300,T.fest.y0+524);mkN(q.x,q.y,JOSH_P,{fixed:true,name:'Josh',josh:'fest'});}
   /* owner: no Party Favors or Fest Food clerks at Bloom Fest */
-  quest(T.fest,226,236,weird(600,0),'Glitter Gary');quest(T.fest,480,262,weird(600,1),'Moonbeam');quest(T.fest,160,410,weird(600,2),'Totem Tom');
+  quest(T.fest,308,238,weird(600,0),'Glitter Gary');/* owner: the raver who used to share Gary's look now hangs by the porta potties */{const q=freeNear(T.fest.x0+736,T.fest.y0+156);mkN(q.x,q.y,festRaver(2662),{civ:true,raved:true});}quest(T.fest,480,262,weird(600,1),'Moonbeam');quest(T.fest,160,410,weird(600,2),'Totem Tom');
   /* cruces */
   civs(T.cruces,[[100,450],[280,450],[660,450],[910,450],[1120,450],[690,700],[360,700],[910,700],[1140,660],[620,620],[120,980]]);vendor(T.cruces,724,776,'CHILE STAND');
   quest(T.cruces,760,790,REG_NPC.cruces(1),'Abuela Rosa');quest(T.cruces,960,860,REG_NPC.cruces(4),'Park Local');
