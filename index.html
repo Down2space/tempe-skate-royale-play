@@ -3634,7 +3634,7 @@ const FEST_PATHS=[
   [[752,606],[730,656],[722,705],[792,705]],
   [[722,705],[728,742],[740,770],[640,772],[560,764],[520,758]]];
 const FEST_OCC=[];
-/* owner: pennant sails hang over the sidewalk, running from the Sunset side to the center of the food trucks */const FEST_SAILS=[[[196,514],[280,524],[238,574],'#c46bff'],[[266,522],[336,512],[295,578],'#4fc3f7'],[[308,518],[388,526],[352,568],'#ffc23d'],[[378,525],[440,517],[406,572],'#ff3d9a'],[[418,511],[506,520],[468,580],'#7dff6a'],[[476,523],[548,527],[507,566],'#ff8a2a'],[[536,516],[602,513],[571,576],'#c46bff'],[[576,526],[662,521],[626,570],'#4fc3f7'],[[646,513],[704,525],[671,578],'#ffc23d']];
+/* owner: pennant sails hang over the sidewalk, running from the Sunset side to the center of the food trucks */const FEST_SAILS=[[[222,517],[280,524],[247,571],'#c46bff'],[[266,522],[336,512],[295,578],'#4fc3f7'],[[308,518],[388,526],[352,568],'#ffc23d'],[[378,525],[440,517],[406,572],'#ff3d9a'],[[418,511],[506,520],[468,580],'#7dff6a'],[[476,523],[548,527],[507,566],'#ff8a2a'],[[536,516],[602,513],[571,576],'#c46bff'],[[576,526],[662,521],[626,570],'#4fc3f7'],[[646,513],[704,525],[671,578],'#ffc23d']];
 const FEST_PERF=[['walk',0,0],['walk',1,0],['walk',2,0],['fire',470,448],['fire',452,772],['hoop',378,452],['hoop',612,660],['stilt',544,0],['juggle',434,650],['bubble',360,610],['drum',236,650],['poi',690,312],['glow',634,718],['statue',722,592],['hoop',300,440],['fire',688,700]];
 function festNearPath(x,y,m){for(const P of FEST_PATHS)for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy;let t=((x-a[0])*dx+(y-a[1])*dy)/L;t=Math.max(0,Math.min(1,t));if(Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t)<m)return true;}return false;}
 let FEST_STG=[],FEST_STGT=0,FEST_GA=1;
@@ -4446,6 +4446,13 @@ function festDecor(plant,bush,agave,prickly,gd){const T=TRIPS.fest,X=T.x0,Y=T.y0
     for(const[ax,ay,k,mir]of[[610,345,0,0],[695,433,2,1],[737,441,0,1],[696,480,1,0],[682,353,1,1],[598,440,0,0]]){if(gd){gd.fillStyle='rgba(0,0,0,0.2)';gd.beginPath();gd.ellipse(X+ax,Y+ay+1,6,2,0,0,TAU);gd.fill();}addSolid(X+ax-2,Y+ay-2,4,3);palms.push({x:X+ax,y:Y+ay,s:(mir?FL:SP)[k],ox:src.ox/1.25,oy:src.oy/1.25});}}}
     [['ol',49,96],['pv',294,96],['pv',190,97],['mq',89,105],['oak',245,114],['mq',22,136],['mq',308,137],['pv',264,155],['oak',38,204],['ol',23,244],['mq',48,308]].forEach((q,i)=>tree(q[0],q[1],q[2],i,false));
     /* owner: same trees on the lawn by the Rainfall Stage and tucked behind the waterfall cliff */[['oak',916,125],['mq',982,130],['pv',1010,142],['ol',873,172],['oak',962,199],['pv',971,287]].forEach((q,i)=>tree(q[0],q[1],q[2],i+11,false));}
+  /* owner: more glowing mushrooms on the Chill Zone / pond / gate lawns, in little bunches of different sizes, kept clear of paths, trees and everything else (own rng, so nothing else moves) */
+  if(gd){const rr=rng0(5150),NE=['#ff3d9a','#4fc3f7','#ffc23d','#7dff6a','#c46bff','#ff8a3a'],placed=[];
+    const clear=(x,y,s)=>!festNearPath(x,y,12)&&!solids.some(r=>X+x>r.x-8*s&&X+x<r.x+r.w+8*s&&Y+y>r.y-8&&Y+y<r.y+r.h+8)&&!palms.some(q=>Math.abs(q.x-X-x)<24&&q.y-Y-y>-6&&q.y-Y-y<40)&&!placed.some(m=>Math.abs(m[0]-x)<8*(m[2]+s)&&Math.abs(m[1]-y)<5*(m[2]+s)+3);
+    const draw=(x,y,s,c)=>{const gx=X+x,gy=Y+y,gr=gd.createRadialGradient(gx,gy-14*s,1,gx,gy-14*s,22*s);gr.addColorStop(0,c);gr.addColorStop(1,'rgba(0,0,0,0)');gd.globalAlpha=0.5;gd.fillStyle=gr;gd.fillRect(gx-22*s,gy-36*s,44*s,44*s);gd.globalAlpha=1;
+      const E=(ex,ey,rx,ry,col)=>{gd.fillStyle=col;gd.beginPath();gd.ellipse(ex,ey,rx,ry,0,0,TAU);gd.fill();};gd.fillStyle='rgba(0,0,0,0.18)';gd.beginPath();gd.ellipse(gx,gy,6*s,2*s,0,0,TAU);gd.fill();
+      gd.fillStyle='#f4efe4';gd.fillRect(gx-3*s,gy-12*s,6*s,12*s);E(gx,gy-13*s,12*s,7*s,shade(c,-0.2));E(gx,gy-14*s,11*s,6*s,c);for(let k=0;k<5;k++)E(gx-8*s+k*4*s,gy-15*s+(k%2)*3*s,1.6*s,1.6*s,'#ffffff');addSolid(gx-3*s,gy-3,6*s,4);};
+    for(const[cx,cy,n]of[[240,466,4],[300,500,3],[330,462,2],[300,620,3],[398,628,2],[352,704,4],[420,712,3],[414,746,2],[452,640,2]]){const B=[];for(let i=0,t=0;i<n&&t<40;t++){const s=0.45+rr()*0.7,x=cx+(i?(rr()-0.5)*30:0),y=cy+(i?(rr()-0.5)*14:0);if(!clear(x,y,s))continue;placed.push([x,y,s]);B.push([x,y,s,NE[Math.floor(rr()*NE.length)]]);i++;}B.sort((a,b)=>a[1]-b[1]).forEach(m=>draw(m[0],m[1],m[2],m[3]));}}
   }
 
 let FSA=1;function festSails(g,inV){const T=TRIPS.fest;if(!inV(T.x0+450,T.y0+520,290))return;const f=camFocus();let under=false;
@@ -5390,7 +5397,7 @@ function makeMission(def){const m={def,prog:0,need:def.need,done:false,rmT:2.2};
 function newSkater(P,name,isPlayer){return{P,name,isPlayer,keys:{},ugFrom:null,x:0,y:0,z:0,vz:0,vx:0,vy:0,kvx:0,kvy:0,face:1,aim:0,hp:100,armor:0,armorMax:0,skating:false,grind:null,bailT:0,alive:true,
   weps:[null,null],cur:0,ammo:0,heals:{water:1,burrito:0},healing:null,fireCd:0,reloadT:0,anim:Math.random()*5,hitT:0,flashT:0,swingT:0,aimHold:0,carCd:0,dist:0,kills:0,pushing:false,airFrom:null,
   think:Math.random()*0.3,mode:'loot',goal:null,wp:null,enemy:null,react:0,aimErr:0,strafe:1,stuckT:0,sx:0,sy:0,unstick:0,uDir:0,aggro:null,aggroT:0,deadT:0,goalT:0};}
-function curWep(e){if(e.cur>0&&e.weps[e.cur-1]){const w=e.weps[e.cur-1];return{type:w.type,r:w.r,w,def:WEP[w.type]};}return{type:'fists',r:0,w:null,def:WEP.fists};}
+function curWep(e){if(e.cur>0&&e.weps[e.cur-1]){const w=e.weps[e.cur-1];return{type:w.type,r:w.r,rb:w.rb,w,def:WEP[w.type]};}return{type:'fists',r:0,w:null,def:WEP.fists};}
 
 function startMatch(){const __MR=Math.random;Math.random=crowdRng(20261029);try{startMatch0();}finally{Math.random=__MR;}try{for(const it of items){if((it.kind!=='trip'&&it.kind!=='shroom')||!nearDoor(it.x,it.y))continue;let q=null;for(let r=24;r<=160&&!q;r+=12)for(let k=0;k<12;k++){const a=k/12*TAU,X=it.x+Math.cos(a)*r,Y=it.y+Math.sin(a)*r;if(isFree(X,Y,3)&&!nearDoor(X,Y)){q={x:X,y:Y};break;}}if(q){it.x=q.x;it.y=q.y;}}}catch(e){}}
 function startMatch0(){if(typeof HWB!=='undefined'&&HWB.applied&&!(HALLOWEEN&&gameMode==='story'))hwMapRevert();if(NPC_ONLY.includes(selChar))selChar='dylan';FW.rk.length=0;FW.sp.length=0;FW.ss.length=0;FW.ov=null;
