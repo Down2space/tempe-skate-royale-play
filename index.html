@@ -3949,8 +3949,7 @@ function festCostume(g,n,tm){const c=n.costume;if(!c||(n.P&&n.P.festCost))return
 const FEST_RAVERS=[];let FEST_RV_T=-9;
 const FEST_PERF_N=[],FEST_TRENCH={n:null},FEST_GATE={tix:null,cd:0,t:0};
 function festTrench(g,inV){const n=FEST_TRENCH.n;if(!n||!n.alive||n.hidden||!inV(n.x,n.y,40))return;const x=Math.round(n.x),y=Math.round(n.y),R=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(a,b,w,h);};
-  R(x-6,y-18,12,11,'#14141a');R(x-6,y-18,12,1,'#2a2a34');R(x-2,y-18,4,6,'#f4f4f4');R(x-1,y-17,2,1,'#0b0b0e');R(x-0.5,y-16,1,6,'#0b0b0e');R(x-3,y-18,1,5,'#2a2a34');R(x+2,y-18,1,5,'#2a2a34');R(x-6,y-8,12,1,'#0b0b0e');R(x+3,y-15,2,1,'#f4f4f4');
-  R(x-5,y-27,10,1,'#14141a');R(x-4,y-33,1,6,'#14141a');R(x+3,y-33,1,6,'#14141a');R(x-5,y-35,3,3,'#14141a');R(x+2,y-35,3,3,'#14141a');R(x-4.5,y-34.5,2,2,'#b8ff6a');R(x+2.5,y-34.5,2,2,'#b8ff6a');}
+  R(x-6,y-18,12,11,'#14141a');R(x-6,y-18,12,1,'#2a2a34');R(x-2,y-18,4,6,'#f4f4f4');R(x-1,y-17,2,1,'#0b0b0e');R(x-0.5,y-16,1,6,'#0b0b0e');R(x-3,y-18,1,5,'#2a2a34');R(x+2,y-18,1,5,'#2a2a34');R(x-6,y-8,12,1,'#0b0b0e');R(x+3,y-15,2,1,'#f4f4f4');}
 function festWalkUpdate(n,dt){const T=TRIPS.fest,W=n.festWalk;W.t+=dt;let lx,ly;
   if(W.k==='walk'){const L=[[522,868],[480,884],[420,872],[340,868],[262,884]];const cyc=(W.t*0.05+W.i*0.37)%2,t=cyc<1?cyc:2-cyc;const fi=t*(L.length-1),s0=Math.min(L.length-2,Math.floor(fi)),u=fi-s0;lx=L[s0][0]+(L[s0+1][0]-L[s0][0])*u;ly=L[s0][1]+(L[s0+1][1]-L[s0][1])*u;
     if((t>0.985||t<0.015)&&!W.said){W.said=1;npcSay(n.x,n.y-34,cyc<1?'THIS LINE IS FOREVER':'OK, BACK IN LINE','#ffe6a0');}if(t>0.1&&t<0.9)W.said=0;}
