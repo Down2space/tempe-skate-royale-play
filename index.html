@@ -1315,10 +1315,12 @@ function helmSide(g,C,hc,hd,hh){const O='#14101a',FM='#d4d8de',FMD='#7a7e86';
 const SUN_FR=['#0b0b0e','#0b0b0e','#5a3418','#f4f4f4','#c8a040','#b8bcc4','#c8202a','#ff7ab8','#2a5ab8','#14101a'],SUN_LN=[['#0b0b0e','#3a3a48'],['#14281a','#3a6a44'],['#2a160a','#7a4a24'],['#0e2a6a','#4fa8ff'],['#6a0e3a','#ff6ab0'],['#6a3a06','#ffb83d'],['#26104a','#9a6aff'],['#2a2e36','#c8d4e0'],['#0b0b0e','#3a3a48']],SUN_SH=['way','way','avi','round','cat','shield','rect'];
 function sunVar(C){if(C.sunV!==undefined)return C.sunV;const fixed=(typeof CHARS!=='undefined'&&CHARS[C.id])||['pastor','devilpriest','goon','kat','jeo','marco','chris'].includes(C.id);if(fixed){C.sunV=null;return null;}const r=rHash(String(C.id||C.hair||'x')+'sun');let sh=SUN_SH[(r>>>3)%SUN_SH.length];if(C.eyewear==='wrap')sh='shield';const fr=sh==='avi'?(['#c8a040','#b8bcc4','#c8a040','#0b0b0e'][(r>>>11)%4]):SUN_FR[(r>>>11)%SUN_FR.length];C.sunV={sh,fr,ln:SUN_LN[(r>>>17)%SUN_LN.length]};return C.sunV;}
 function sunLensFill(g,V,y0,y1){const gr=g.createLinearGradient(0,y0,0,y1);gr.addColorStop(0,V.ln[1]);gr.addColorStop(0.4,V.ln[0]);gr.addColorStop(1,V.ln[0]);return gr;}
+/* rounded frame with a little cut-out at the bottom middle where the nose comes through */
+function sunNotch(g,x,y,w,h,r,nt){const x1=x+w,y1=y+h,cx=x+w/2;g.beginPath();g.moveTo(x+r,y);g.lineTo(x1-r,y);g.quadraticCurveTo(x1,y,x1,y+r);g.lineTo(x1,y1-r);g.quadraticCurveTo(x1,y1,x1-r,y1);g.lineTo(cx+2.1,y1);g.lineTo(cx+1,nt);g.lineTo(cx-1,nt);g.lineTo(cx-2.1,y1);g.lineTo(x+r,y1);g.quadraticCurveTo(x,y1,x,y1-r);g.lineTo(x,y+r);g.quadraticCurveTo(x,y,x+r,y);g.closePath();}
 function sunFront(g,C,V){const fr=V.fr,thin=V.sh==='avi'||V.sh==='round';const P=(pts)=>{g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)g.lineTo(pts[i][0],pts[i][1]);g.closePath();};
   const lens=s=>{const x=s<0?-5.7:5.7,m=s;if(V.sh==='round'){g.beginPath();g.arc(x,2.6,3.5,0,TAU);}else if(V.sh==='avi'){g.beginPath();g.moveTo(x-3.8*m,0.6);g.lineTo(x+3.6*m,0.6);g.quadraticCurveTo(x+4.2*m,4.2,x+0.6*m,5.4);g.quadraticCurveTo(x-3.6*m,5.6,x-3.8*m,0.6);g.closePath();}
     else if(V.sh==='cat'){P([[x-4.2*m,1],[x+3.6*m,-0.6],[x+4.8*m,-1.4],[x+3.2*m,4.4],[x-3.4*m,4.6]]);}else if(V.sh==='way'){P([[x-4.4*m,0.2],[x+4.2*m,-0.2],[x+3.4*m,4.6],[x-3.6*m,4.4]]);}else{rrect(g,x-4.2,0.4,8.4,4.4,1.6);}};
-  if(V.sh==='shield'){g.fillStyle=fr;rrect(g,-11.8,-0.8,23.6,6.6,2.8);g.fill();g.fillStyle=sunLensFill(g,V,0,5);rrect(g,-10.6,0.2,21.2,4.8,2.2);g.fill();g.fillStyle=fr;g.fillRect(-0.8,0.2,1.6,1.4);g.fillStyle='rgba(255,255,255,0.6)';g.fillRect(-8.6,0.8,4,0.9);return;}
+  if(V.sh==='shield'){g.fillStyle=fr;sunNotch(g,-11.8,-0.8,23.6,6.6,2.8,3);g.fill();g.fillStyle=sunLensFill(g,V,0,5);sunNotch(g,-10.6,0.2,21.2,4.8,2.2,3.8);g.fill();g.fillStyle=fr;g.fillRect(-0.8,0.2,1.6,1.4);g.fillStyle='rgba(255,255,255,0.6)';g.fillRect(-8.6,0.8,4,0.9);return;}
   g.lineJoin='round';for(const s of[-1,1]){lens(s);g.fillStyle=sunLensFill(g,V,-0.5,5);g.fill();g.strokeStyle=fr;g.lineWidth=thin?0.9:1.7;g.stroke();g.fillStyle='rgba(255,255,255,0.55)';g.fillRect(s<0?-8.4:3,1,2.4,0.9);}
   g.strokeStyle=fr;g.lineWidth=thin?0.8:1.4;g.beginPath();g.moveTo(-1.8,1.4);g.quadraticCurveTo(0,0.4,1.8,1.4);if(V.sh==='avi'){g.moveTo(-2,0.4);g.lineTo(2,0.4);}g.moveTo(-9.6,1);g.lineTo(-12,0.8);g.moveTo(9.6,1);g.lineTo(12,0.8);g.stroke();}
 function sunSide(g,C,V){const fr=V.fr,thin=V.sh==='avi'||V.sh==='round';g.lineJoin='round';
@@ -1755,7 +1757,7 @@ function headFront(g,C,back){const helm=C.hat==='helmet'||C.hat==='mech';
       else if(C.eyewear==='glasses'){g.strokeStyle='#2a2220';g.lineWidth=1.1;g.fillStyle='rgba(200,232,248,0.35)';g.beginPath();g.arc(-4.8,2.6,3.6,0,TAU);g.fill();g.stroke();g.beginPath();g.arc(4.8,2.6,3.6,0,TAU);g.fill();g.stroke();g.beginPath();g.moveTo(-1.2,2.2);g.lineTo(1.2,2.2);g.stroke();}
       else if((C.eyewear==='shades'||C.eyewear==='wrap')&&sunVar(C)){sunFront(g,C,sunVar(C));}
       else if(C.eyewear==='shades'||C.eyewear==='wrap'){const fr=C.eyewear==='wrap'?'#f4f4f4':'#0b0b0e',ln=C.eyewear==='wrap'?'#8ac8f0':'#0b0b0e';
-        g.fillStyle=fr;rrect(g,-11.5,-0.6,23,6.4,2.4);g.fill();g.fillStyle=ln;rrect(g,-10,0.4,8.6,4.4,2);g.fill();rrect(g,1.4,0.4,8.6,4.4,2);g.fill();g.fillStyle=C.eyewear==='wrap'?'#e8f6ff':'#6a7a8b';g.fillRect(-8.5,0.9,3,0.9);g.fillRect(3,0.9,3,0.9);}}}
+        g.fillStyle=fr;sunNotch(g,-11.5,-0.6,23,6.4,2.4,3.2);g.fill();g.fillStyle=ln;rrect(g,-10,0.4,8.6,4.4,2);g.fill();rrect(g,1.4,0.4,8.6,4.4,2);g.fill();g.fillStyle=C.eyewear==='wrap'?'#e8f6ff':'#6a7a8b';g.fillRect(-8.5,0.9,3,0.9);g.fillRect(3,0.9,3,0.9);}}}
   else{box(g,-9,6,18,8,C.skinD);}
   if(!helm){g.save();hatHairCut(g,C);hairFrontF(g,C,back);g.restore();}
   hatFront(g,C,back);gogFront(g,C,back);if(C.hwc){if(!back)hwcFace(g,C,false);hwcHat(g,C,false,back);}}
@@ -3949,7 +3951,8 @@ function festCostume(g,n,tm){const c=n.costume;if(!c||(n.P&&n.P.festCost))return
 const FEST_RAVERS=[];let FEST_RV_T=-9;
 const FEST_PERF_N=[],FEST_TRENCH={n:null},FEST_GATE={tix:null,cd:0,t:0};
 function festTrench(g,inV){const n=FEST_TRENCH.n;if(!n||!n.alive||n.hidden||!inV(n.x,n.y,40))return;const x=Math.round(n.x),y=Math.round(n.y),R=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(a,b,w,h);};
-  R(x-6,y-18,12,11,'#14141a');R(x-6,y-18,12,1,'#2a2a34');R(x-2,y-18,4,6,'#f4f4f4');R(x-1,y-17,2,1,'#0b0b0e');R(x-0.5,y-16,1,6,'#0b0b0e');R(x-3,y-18,1,5,'#2a2a34');R(x+2,y-18,1,5,'#2a2a34');R(x-6,y-8,12,1,'#0b0b0e');R(x+3,y-15,2,1,'#f4f4f4');}
+  /* owner: black trench coat over the suit */R(x-6,y-18,12,12,'#1a1a20');R(x-6,y-18,12,1,'#34343e');R(x-1,y-15,1,9,'#0b0b0e');R(x-6,y-9,12,1,'#0b0b0e');R(x-7,y-7,5,4,'#1a1a20');R(x+2,y-7,5,4,'#1a1a20');R(x-7,y-4,5,1,'#0b0b0e');R(x+2,y-4,5,1,'#0b0b0e');
+  R(x-2,y-18,4,3,'#f4f4f4');R(x-0.5,y-17,1,4,'#0b0b0e');R(x-3,y-18,1,4,'#34343e');R(x+2,y-18,1,4,'#34343e');}
 function festWalkUpdate(n,dt){const T=TRIPS.fest,W=n.festWalk;W.t+=dt;let lx,ly;
   if(W.k==='walk'){const L=[[522,868],[480,884],[420,872],[340,868],[262,884]];const cyc=(W.t*0.05+W.i*0.37)%2,t=cyc<1?cyc:2-cyc;const fi=t*(L.length-1),s0=Math.min(L.length-2,Math.floor(fi)),u=fi-s0;lx=L[s0][0]+(L[s0+1][0]-L[s0][0])*u;ly=L[s0][1]+(L[s0+1][1]-L[s0][1])*u;
     if((t>0.985||t<0.015)&&!W.said){W.said=1;npcSay(n.x,n.y-34,cyc<1?'THIS LINE IS FOREVER':'OK, BACK IN LINE','#ffe6a0');}if(t>0.1&&t<0.9)W.said=0;}
