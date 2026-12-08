@@ -3768,7 +3768,8 @@ function festGround(g,T,F0,E0,T2,speck,solid0){const X=T.x0,Y=T.y0,W2=T.w,H2=T.h
     /* owner: pond lamps removed */
   /* owner: no light posts at Bloom Fest */
     /* owner: crystal clusters scattered on the grass south of the pond, around the first aid tent and Comedy Tent — clear of everything, colors mixed */
-    for(const[cx,cy,h,m,s1,s2,v]of[[571,671,26,0,2,3,0],[571,624,22,2,4,0,1],[684,652,30,4,1,2,2],[693,610,24,1,3,4,0],[777,638,28,3,0,1,1],[1016,660,20,0,2,3,2],[1016,598,25,2,4,0,0]]){crystal(cx,cy,h,NEON[m]);if(v!==1)crystal(cx-7,cy+2,Math.round(h*0.5),NEON[s1]);if(v!==2)crystal(cx+7,cy+1,Math.round(h*0.42),NEON[s2]);}
+    /* owner: crystals scattered on the grass south of the pond — singles, pairs and little clusters, clear of everything, colors mixed */
+    for(const[cx,cy,h,c]of[[781,776,27,0],[691,647,28,3],[682,650,14,0],[699,649,18,2],[694,652,9,4],[570,658,24,1],[564,660,13,3],[784,659,33,4],[1010,672,24,2],[1001,675,12,4],[1018,674,16,1],[1013,677,8,3],[659,734,25,2],[668,736,14,4],[1022,601,28,3]])crystal(cx,cy,h,NEON[c]);
     crystal(848,522,26,'#ff3d9a');crystal(866,516,34,'#4fc3f7');crystal(882,526,22,'#c46bff');crystal(836,532,16,'#7dff6a');crystal(876,536,14,'#ffc23d');
     }
   /* owner: hangout blankets on the lawn by the ferris wheel */
