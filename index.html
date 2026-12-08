@@ -2831,7 +2831,7 @@ function buildMap(){
   try{treePits(g);}catch(e){console.error(e);}
   /* owner: HQ / Cowtown lot east entrance onto Ash: no light-gray curb stubs at the sidewalk ends, clean asphalt (only grey pixels are repainted) */
   for(const[sx,sy,sw,sh]of[[692,948,8,2],[692,976,8,2]]){const id=g.getImageData(sx,sy,sw,sh),d=id.data;for(let i=0;i<d.length;i+=4){const mx=Math.max(d[i],d[i+1],d[i+2]),mn=Math.min(d[i],d[i+1],d[i+2]);if(mx>120&&mx-mn<16){d[i]=71;d[i+1]=69;d[i+2]=77;}}g.putImageData(id,sx,sy);}
-  miniBase=mk(W/2,HA/2);const mg=miniBase.getContext('2d');mg.__smoothOK=true;mg.imageSmoothingEnabled=true;try{mg.imageSmoothingQuality='high';}catch(e){}mg.drawImage(ground,0,0,W/2,HA/2);festWfMini(mg);/* owner: ferris wheel shows on the map */try{if(TRIPS.fest&&typeof festWheel==='function'){mg.save();mg.scale(0.5,0.5);festWheel(mg,()=>true,0);mg.restore();}}catch(e){}for(const b of buildings){mg.drawImage(b.roofC,b.x/2,b.y/2,b.roofC.width/2,b.roofC.height/2);}
+  miniBase=mk(W/2,HA/2);const mg=miniBase.getContext('2d');mg.__smoothOK=true;mg.imageSmoothingEnabled=true;try{mg.imageSmoothingQuality='high';}catch(e){}mg.drawImage(ground,0,0,W/2,HA/2);festWfMini(mg);/* owner: stage backdrops still show on the map */if(TRIPS.fest)for(const q of FEST_STG)mg.drawImage(q.cv,(TRIPS.fest.x0+q.bx)/2,(TRIPS.fest.y0+q.by)/2,q.cv.width/2,q.cv.height/2);/* owner: ferris wheel shows on the map */try{if(TRIPS.fest&&typeof festWheel==='function'){mg.save();mg.scale(0.5,0.5);festWheel(mg,()=>true,0);mg.restore();}}catch(e){}for(const b of buildings){mg.drawImage(b.roofC,b.x/2,b.y/2,b.roofC.width/2,b.roofC.height/2);}
   for(const p of palms){const k=2*(p.s.hd||1);mg.drawImage(p.s,(p.x-p.ox)/2,(p.y-p.oy)/2,p.s.width/k,p.s.height/k);}
 }
 
@@ -3638,7 +3638,7 @@ const FEST_PERF=[['walk',0,0],['walk',1,0],['walk',2,0],['fire',470,448],['fire'
 function festNearPath(x,y,m){for(const P of FEST_PATHS)for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy;let t=((x-a[0])*dx+(y-a[1])*dy)/L;t=Math.max(0,Math.min(1,t));if(Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t)<m)return true;}return false;}
 let FEST_STG=[],FEST_STGT=0,FEST_GA=1;
 /* is the player behind this stage's backdrop? fade it out */
-function festStgTick(T,tm){const dt=Math.min(0.1,Math.max(0,tm-FEST_STGT));FEST_STGT=tm;const p=player;for(const q of FEST_STG){const hid=p&&p.alive!==false&&p.x>T.x0+q.x-16&&p.x<T.x0+q.x+q.w+16&&p.y>T.y0+q.top-(q.top<200?52:34)&&p.y<T.y0+q.top+8;q.a+=((hid?0.4:1)-q.a)*Math.min(1,dt*9);}}
+function festStgTick(T,tm){const dt=Math.min(0.1,Math.max(0,tm-FEST_STGT));FEST_STGT=tm;const p=player;for(const q of FEST_STG){const hid=p&&p.alive!==false&&p.x>T.x0+q.x-16&&p.x<T.x0+q.x+q.w+16&&p.y>T.y0+q.top-(q.top<200?52:34)&&p.y<T.y0+q.top+46;q.a+=((hid?0.4:1)-q.a)*Math.min(1,dt*9);}}
 function festStgA(i){const q=FEST_STG[i];return q?q.a:1;}
 function festOcc(x,y,m){for(const q of FEST_OCC)if(x>q[0]-m&&x<q[0]+q[2]+m&&y>q[1]-m&&y<q[1]+q[3]+m)return true;return false;}
 function festGround(g,T,F0,E0,T2,speck,solid0){const X=T.x0,Y=T.y0,W2=T.w,H2=T.h,r=rng0(4242);
@@ -3654,7 +3654,7 @@ function festGround(g,T,F0,E0,T2,speck,solid0){const X=T.x0,Y=T.y0,W2=T.w,H2=T.h
     if(lawn){e(cx,top+82+crowdH/2,w/2+30,crowdH/2+8,'#4a9a3a');e(cx,top+82+crowdH/2,w/2+22,crowdH/2,'#5aae48');for(let i=0;i<500;i++){const a=r()*TAU,d=Math.sqrt(r());f(cx+Math.cos(a)*d*(w/2+20),top+82+crowdH/2+Math.sin(a)*d*crowdH/2,1,2,r()<0.5?'#3e8a34':'#7ac85e');}}
     else{}
     glow(cx,top+90,w*0.7,led,0.28);
-    f(x-24,top-2,w+48,80,'rgba(0,0,0,0.25)');S(x,top+4,w,70);
+    f(x-24,top-2,w+48,80,'rgba(0,0,0,0.25)');S(x,top+44,w,30)/* owner: you can walk up behind the stage to the red line (the stage floor) */;
     f(x,top+4,w,70,'#14101a');f(x+26,top+10,w-52,36,shade(led,-0.45));for(let i=0;i<w-56;i+=6){f(x+28+i,top+12,4,32,shade(led,-0.1+((i/6)%3)*0.12));}
     for(let i=0;i<10;i++)f(x+30+r()*(w-64),top+14+r()*28,3,2,'#ffffff');glow(cx,top+28,w*0.4,led,0.45);
     f(x,top+48,w,26,'#2a2232');for(let xx=0;xx<w;xx+=14)f(x+xx,top+48,1,26,'#1e1826');f(x,top+72,w,2,led);
@@ -3902,6 +3902,7 @@ function festGround(g,T,F0,E0,T2,speck,solid0){const X=T.x0,Y=T.y0,W2=T.w,H2=T.h
   FEST_STG=STGC.map(q=>{const cv=document.createElement('canvas');cv.width=q.bw;cv.height=q.bh;const c2=cv.getContext('2d');c2.beginPath();for(const r2 of q.rects)c2.rect(r2[0]-q.bx,r2[1]-q.by,r2[2],r2[3]);c2.save();c2.clip();c2.drawImage(g.canvas,X+q.bx,Y+q.by,q.bw,q.bh,0,0,q.bw,q.bh);c2.restore();
     g.save();g.beginPath();for(const r2 of q.rects)g.rect(X+r2[0],Y+r2[1],r2[2],r2[3]);g.clip();g.clearRect(X+q.bx,Y+q.by,q.bw,q.bh);g.drawImage(q.under,X+q.bx,Y+q.by);g.restore();
     return{cv,x:q.x,w:q.w,top:q.top,bx:q.bx,by:q.by,a:1};});
+  /* owner: porta potties never fade with the stage: paint them back on the ground */for(const[bx,by]of[[716,100],[734,100],[752,100],[770,100],[788,100],[806,100],[806,124],[806,148],[806,172]]){const c='#3a8ad8';f(bx,by,14,20,c);f(bx,by,14,2,shade(c,0.25));f(bx,by+18,14,2,shade(c,-0.3));f(bx+2,by+2,10,3,'#8ad0ff');}
 }
 function festDude(i,role){const P=Object.assign({},townNpc(i),{id:'fd'+i,pack:null,emblem:null,collarC:null,tie:null,hat:null});if(role)Object.assign(P,{crop:false,skirt:null,fishnet:false,navel:false});
   if(role==='security')return Object.assign(P,{id:'sec'+i,hat:null,hairStyle:['buzz','short','buzz'][i%3],facial:null,top:'longsleeve',shirt:'#16161c',shirtD:'#0a0a0e',tie:'#0b0b0e',collarC:'#f4f4f4',print:null,sunV:null,legs:'skinny',cargo:false,overalls:false,pants:'#16161c',pantsD:'#0a0a0e',pantsH:'#26262e',shoeA:'#0a0a0e',shoeB:'#0a0a0e',sole:'#202024',eyewear:'shades',neck:null,build:1.15,bands:null,tattoo:null,earring:false});/* owner: Bloom Fest security are the Men in Black */
@@ -5700,10 +5701,11 @@ function hurt(t,amt,src,kx,ky,wname){if(!t.alive)return;if(t.inv>0)return;if(src
   if(t.hp<=0&&t.isPlayer&&gameMode==='story'){if(DCW.on)dcwStop('The kids got you. Recess wins.');t.hp=100;t.inv=2;t.bailT=0;t.skating=false;const s=storyStep();const L=storyLoc(s)||{x:1503,y:1250};const p=freeNear(L.x+rnd(-80,80),L.y+80);t.x=p.x;t.y=p.y;banner('WRECKED','Shake it off and try again',2);flashRed();return;}
   if(t.hp<=0)kill(t,src,wname);}
 function kill(t,src,wname){t.alive=false;t.hp=0;t.deadT=0;t.grind=null;t.z=0;t.skating=false;
-  for(const w of t.weps)if(w)dropItem(t.x+rnd(-10,10),t.y+rnd(-8,8),{kind:'wep',type:w.type,r:w.r,mag:w.mag});
+  /* owner: in story, knocked-out crew and ravers don't spill weapons, ammo and heals everywhere */const noLoot=gameMode==='story'&&!t.boss;
+  if(!noLoot){for(const w of t.weps)if(w)dropItem(t.x+rnd(-10,10),t.y+rnd(-8,8),{kind:'wep',type:w.type,r:w.r,mag:w.mag});
   if(t.ammo>0)dropItem(t.x+rnd(-8,8),t.y+rnd(-8,8),{kind:'ammo',amt:Math.min(60,t.ammo)});
   for(const k of['water','burrito'])for(let i=0;i<(t.heals[k]||0);i++)dropItem(t.x+rnd(-10,10),t.y+rnd(-10,10),{kind:'heal',type:k});
-  if(t.armorMax>=55)dropItem(t.x,t.y+6,{kind:'armor',tier:t.armorMax>=80?3:2});
+  if(t.armorMax>=55)dropItem(t.x,t.y+6,{kind:'armor',tier:t.armorMax>=80?3:2});}
   const alive=skaters.filter(s=>s.alive).length;
   const killer=src?src.name:(wname||'something');
   const msg=src&&src!==t?`${killer} ⟶ ${t.name}${wname?' ('+wname+')':''}`:`${t.name} was taken by ${wname||'Tempe'}`;
@@ -9634,7 +9636,7 @@ function render(){const g=ctx;g.setTransform(RSC,0,0,RSC,0,0);g.imageSmoothingEn
   const seeIn=B=>!B||B===inside||(B.alpha<1&&!(player&&player.roof));
   const list=[];
   for(const it of items)if(it.onRoof&&inV(it.x,it.y,40)){const rb=it.onRoof;list.push({y:rb.y+rb.h+0.6,k:11,o:{draw:g=>{g.save();g.translate(0,-FH);drawItem(g,it,tm);g.restore();}}});}/* rooftop pickups ride on the roof */
-  for(const s of skaters)if(inV(s.x,s.y,50)&&(s.alive||s.deadT<40)&&(s===player||seeIn(inBuilding(s.x,s.y))))list.push({y:s.car?s.car.y+s.car.h/2-5:s.roof?s.roof.y+s.roof.h+0.5:s.y-(s.alive?0:6),k:0,o:s});skAiList(list,inV);
+  for(const s of skaters)if(inV(s.x,s.y,50)&&(s.alive||s.deadT<(gameMode==='story'&&!s.boss?2.5:40))/* owner: in story, knocked-out bodies clear after a moment */&&(s===player||seeIn(inBuilding(s.x,s.y))))list.push({y:s.car?s.car.y+s.car.h/2-5:s.roof?s.roof.y+s.roof.h+0.5:s.y-(s.alive?0:6),k:0,o:s});skAiList(list,inV);
   for(const c of cats)if(inV(c.x,c.y,20)&&seeIn(inBuilding(c.x,c.y)))list.push({y:c.y+(c.z?16:0),k:1,o:c});
   for(const n of npcs)if(!n.hidden&&inV(n.x,n.y,40)&&(n.alive||n.deadT<60)&&seeIn(n.inB||inBuilding(n.x,n.y)))/* anyone indoors is only visible from inside that building */list.push({y:n.y-(n.alive?0:6),k:2,o:n});
   if(inV(COW.keeper.x,COW.keeper.y,30))list.push({y:COW.keeper.y,k:3,o:COW});
@@ -9988,7 +9990,7 @@ function drawMapTo(cv,full){const dpr=Math.min(window.devicePixelRatio||1,3);con
   cv.style.width=cw+'px';cv.style.height=ch+'px';if(cv.width!==Math.floor(cw*dpr))cv.width=Math.floor(cw*dpr);if(cv.height!==Math.floor(ch*dpr))cv.height=Math.floor(ch*dpr);const g=cv.getContext('2d');
   const V=BIG?BIGV:{z:1,cx:W/2,cy:H/2};const s=cv.width/RG.w*V.z,x0=V.cx-RG.w/(2*V.z),y0=V.cy-RG.h/(2*V.z);const X=x=>(x-x0)*s,Y=y=>(y-y0)*s;const vw=RG.w/V.z,vh=RG.h/V.z;
   g.fillStyle='#000';g.fillRect(0,0,cv.width,cv.height);
-  if(ground){g.__smoothOK=true;g.imageSmoothingEnabled=s<0.95;try{g.imageSmoothingQuality='high';}catch(e){}g.drawImage(ground,x0,y0,vw,vh,0,0,cv.width,cv.height);if(FEST_WF_CV&&TRIPS.fest){const A=FEST_WF_ART,T=TRIPS.fest,hh=FEST_WF_BASE-A.y;g.drawImage(FEST_WF_CV,0,0,A.w,hh,X(T.x0+A.x),Y(T.y0+A.y),A.w*s,hh*s);}if(TRIPS.fest&&typeof festWheel==='function'){/* owner: ferris wheel on the big map too */g.save();g.scale(s,s);g.translate(-x0,-y0);try{festWheel(g,()=>true,matchT||0);}catch(e){}g.restore();}for(const b of buildings){if(b.hwHidden||(RG.main&&b.y>=H)||b.x>x0+vw||b.x+b.w<x0||b.y>y0+vh||b.y+b.h<y0||!b.roofC)continue;g.drawImage(b.roofC,X(b.x),Y(b.y),b.w*s,b.h*s);}
+  if(ground){g.__smoothOK=true;g.imageSmoothingEnabled=s<0.95;try{g.imageSmoothingQuality='high';}catch(e){}g.drawImage(ground,x0,y0,vw,vh,0,0,cv.width,cv.height);if(FEST_WF_CV&&TRIPS.fest){const A=FEST_WF_ART,T=TRIPS.fest,hh=FEST_WF_BASE-A.y;g.drawImage(FEST_WF_CV,0,0,A.w,hh,X(T.x0+A.x),Y(T.y0+A.y),A.w*s,hh*s);}if(TRIPS.fest)for(const q of FEST_STG)g.drawImage(q.cv,X(TRIPS.fest.x0+q.bx),Y(TRIPS.fest.y0+q.by),q.cv.width*s,q.cv.height*s);if(TRIPS.fest&&typeof festWheel==='function'){/* owner: ferris wheel on the big map too */g.save();g.scale(s,s);g.translate(-x0,-y0);try{festWheel(g,()=>true,matchT||0);}catch(e){}g.restore();}for(const b of buildings){if(b.hwHidden||(RG.main&&b.y>=H)||b.x>x0+vw||b.x+b.w<x0||b.y>y0+vh||b.y+b.h<y0||!b.roofC)continue;g.drawImage(b.roofC,X(b.x),Y(b.y),b.w*s,b.h*s);}
     if(RG.main){g.save();g.scale(s,s);g.translate(-x0,-y0);concRoofBody(g);if(typeof WEEN!=='undefined'&&WEEN.on)weenRoofBody(g,true);hwMapHouses(g);entOnMap(g);g.restore();}
     for(const p of palms){if(p.x<x0-40||p.x>x0+vw+40||p.y<y0-40||p.y>y0+vh+60)continue;const k=(p.s.hd||1);g.drawImage(p.s,X(p.x-p.ox),Y(p.y-p.oy),p.s.width/k*s,p.s.height/k*s);}}
   else{g.imageSmoothingEnabled=true;g.drawImage(miniBase,x0/4,y0/4,vw/4,vh/4,0,0,cv.width,cv.height);}
