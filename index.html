@@ -3863,13 +3863,14 @@ function festGround(g,T,F0,E0,T2,speck,solid0){const X=T.x0,Y=T.y0,W2=T.w,H2=T.h
     {const mk=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w*2;c.height=h*2;const q=c.getContext('2d');q.scale(2,2);fn(q);c.hd=2;return c;};
      const R=(q,x,y,w,h,c)=>{q.fillStyle=c;q.fillRect(x,y,w,h);},El=(q,x,y,rx,ry,c)=>{q.fillStyle=c;q.beginPath();q.ellipse(x,y,rx,ry,0,0,TAU);q.fill();};
      const pil=mk(14,44,q=>{R(q,0,0,14,44,'#2a6a4a');R(q,0,0,14,2,shade('#2a6a4a',0.25));R(q,0,42,14,2,shade('#2a6a4a',-0.3));for(let k=0;k<5;k++)El(q,7,4+k*8,4,3,NEON[k]);});
-     for(const sx of[gx-52,gx+38])palms.push({x:X+sx+7,y:Y+gy+4,s:pil,ox:7,oy:44});
      const arch=mk(124,60,q=>{const ox=gx-62,oy=gy-100,L=(x,y)=>[x-ox,y-oy];
        const gr=q.createRadialGradient(62,30,1,62,30,30);gr.addColorStop(0,'#ff7ab8');gr.addColorStop(1,'rgba(0,0,0,0)');q.globalAlpha=0.55;q.fillStyle=gr;q.fillRect(32,0,60,60);q.globalAlpha=1;
        R(q,4,46,116,14,'#14101a');R(q,5,47,114,12,'#7a2a6a');R(q,4,46,116,2,'#ffc23d');for(let k=0;k<12;k++){const fx=gx-50+k*9-ox;El(q,fx,53,3,2.5,NEON[k%5]);El(q,fx,53,1,1,'#ffe68a');}
        for(let k=0;k<9;k++){const fx=gx-54+k*13.5-ox;El(q,fx,44,6,5,k%2?'#ff7ad8':'#ffb4e8');El(q,fx,44,2,2,'#ffe68a');}
        for(let k=0;k<6;k++){const a=k/6*TAU;El(q,62+Math.cos(a)*9,30+Math.sin(a)*8,8,7,'#ff7ab8');}El(q,62,30,5,5,'#ffe68a');});
-     palms.push({x:X+gx,y:Y+gy+6,s:arch,ox:62,oy:106});}}
+     /* owner: pillars and arch are one piece, so they stay connected and fade together when you walk behind them */
+     const gate=mk(124,104,q=>{q.drawImage(arch,0,0,124,60);for(const sx of[gx-52,gx+38])q.drawImage(pil,sx-(gx-62),60,14,44);});
+     palms.push({x:X+gx,y:Y+gy+4,s:gate,ox:62,oy:104});}}
   /* ---- parking + shuttle lot + road ---- */
   {f(0,808,W2,140,'#4e4e56');for(let i=0;i<1600;i++)f(r()*W2,808+r()*140,1,1,r()<0.5?'#5a5a62':'#44444c');f(0,808,W2,2,'#c8c8ce');
     f(483,808,74,140,'#7e7a72');f(486,808,68,140,'#b8b4ac');for(let i=0;i<500;i++)f(486+r()*68,808+r()*140,1,1,r()<0.5?'#a8a49c':'#c8c4bc');for(let k=830;k<948;k+=26)f(486,k,68,1,'#a09c94');
