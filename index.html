@@ -5311,7 +5311,7 @@ const WEP={
   spray:{name:'Spray Can',dmg:3,rate:14,mag:60,reload:1.4,spread:0.32,speed:170,range:55,len:4,paint:true}
 };
 const RAR_COL=['#ece6ee','#4fb3ff','#c06cff','#ffc23d'],RAR_N=['','RARE ','EPIC ','CURSED '];
-const ARM={1:30,2:55,3:80};
+const ARM={1:30,2:55,3:110};/* owner: Football Pads take 5 boss hits */
 const HEAL={water:{name:'Blunt',amt:20,dur:1.4},burrito:{name:'Forty',amt:45,dur:2.6}};
 const ARMOR_N=['','Cowtown Shirt','Knee Pads','Football Pads'];
 const magSize=w=>{const d=WEP[w.type];return d.mag+Math.floor(d.mag*0.2*w.r);};
@@ -8603,7 +8603,7 @@ function pizzaMenu(){sheetMenu('PIZZA TRUCK','"Hot slice, fresh out the oven."',
 function tacoMenu(){sheetMenu('TACO TRUCK','"Fresh off the plancha, homie."',[{name:'Street tacos',sub:'+30 health',btn:'$6',fn:()=>{if(spend(6)){player.hp=Math.min(100,player.hp+30);floatText(player.x,player.y-50,'TACO TIME','#ffd23d');tacoMenu();}}}]);}
 function eloteMenu(){sheetMenu('ELOTE CART','"Mayo, cotija, chile, lime. Trust."',[{name:'Elote',sub:'+25 health',btn:'$5',fn:()=>{if(spend(5)){player.hp=Math.min(100,player.hp+25);floatText(player.x,player.y-50,'SO GOOD','#ffd23d');eloteMenu();}}}]);}
 function iceMenu(){sheetMenu('ICE CREAM CART','"Too hot out there, mijo."',[{name:'Ice cream cone',sub:'+25 health',btn:'$5',fn:()=>{if(spend(5)){player.hp=Math.min(100,player.hp+25);floatText(player.x,player.y-50,'BRAIN FREEZE','#bfe7f5');iceMenu();}}}]);}
-function ticketMenu(){sheetMenu('HORNY DEVIL STADIUM','Game tonight. Seats still open.',[{name:'Game ticket',sub:'Watch a drive',btn:'$40',fn:()=>{if(spend(40)){sheetClose();mgOpen('touchdown',{title:'GAME NIGHT'});}}},/* owner: Football Pads (armor) from the ticket guy */{name:'Football Pads',sub:'Armor · soaks up 80 damage',btn:'$60',fn:()=>{if(buyArmor(3,60))sheetClose();}}]);}
+function ticketMenu(){sheetMenu('HORNY DEVIL STADIUM','Game tonight. Seats still open.',[{name:'Game ticket',sub:'Watch a drive',btn:'$40',fn:()=>{if(spend(40)){sheetClose();mgOpen('touchdown',{title:'GAME NIGHT'});}}},/* owner: Football Pads (armor) from the ticket guy */{name:'Football Pads',sub:'Armor · soaks up 110 damage',btn:'$60',fn:()=>{if(buyArmor(3,60))sheetClose();}}]);}
 function chrisTalk(n){CINE.nextP=n.P||CHRIS_P;CINE.nextN='Chris';if(gameMode==='story'&&storyRun&&!store.get('tsr_chris',0)){const T=store.get('tsr_chrisT',{});T[storyRun.k]=(T[storyRun.k]||0)+1;store.set('tsr_chrisT',T);if(PLAY_KEYS.every(k=>(T[k]||0)>=2))unlockChar('chris','tsr_chris','CHRIS');}const q=CHRIS_BY[meK()]&&Math.random()<0.75?pick(CHRIS_BY[meK()]):pick(CHRIS_LINES);let h=`<p class="who2">CHRIS</p><p class="say">"${esc(q)}"</p><div class="row">`;if(gameMode==='story')h+=`<button class="pbtn" data-a="chris5">GIVE $5</button>`;h+=`<button class="pbtn ghost" data-a="close">THANKS, CHRIS</button></div>`;sheetOpen(h);n.face=player.x<n.x?-1:1;}
 /* ---- NPC social life ---- */
 const SOC_TXT={high5:['Up top!','Ayyy!','Bro!'],hug:['Missed you!','Aww','Bring it in'],argue:['You owe me $20!','That\'s MY parking spot','Ugh, whatever'],eat:['*munch*','So good','Mmm']};
