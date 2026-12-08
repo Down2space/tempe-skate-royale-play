@@ -3630,7 +3630,7 @@ const FEST_PATHS=[
   [[752,606],[730,656],[722,705],[792,705]],
   [[722,705],[728,742],[740,770],[640,772],[560,764],[520,758]]];
 const FEST_OCC=[];
-const FEST_SAILS=[[[206,440],[290,430],[248,488],'#c46bff'],[[276,432],[360,444],[318,492],'#4fc3f7'],[[330,446],[400,450],[370,500],'#ffc23d']];
+/* owner: pennant sails hang over the sidewalk, running from the Sunset side to the center of the food trucks */const FEST_SAILS=[[[200,524],[280,518],[238,572],'#c46bff'],[[262,518],[342,526],[304,573],'#4fc3f7'],[[324,526],[404,520],[362,574],'#ffc23d'],[[386,520],[466,527],[428,572],'#ff3d9a'],[[448,527],[528,522],[486,573],'#7dff6a']];
 const FEST_PERF=[['walk',0,0],['walk',1,0],['walk',2,0],['fire',470,448],['fire',452,772],['hoop',378,452],['hoop',612,660],['stilt',544,0],['juggle',434,650],['bubble',360,610],['drum',236,650],['poi',690,312],['glow',634,718],['statue',722,592],['hoop',300,440],['fire',640,440]];
 function festNearPath(x,y,m){for(const P of FEST_PATHS)for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy;let t=((x-a[0])*dx+(y-a[1])*dy)/L;t=Math.max(0,Math.min(1,t));if(Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t)<m)return true;}return false;}
 function festOcc(x,y,m){for(const q of FEST_OCC)if(x>q[0]-m&&x<q[0]+q[2]+m&&y>q[1]-m&&y<q[1]+q[3]+m)return true;return false;}
@@ -4400,7 +4400,7 @@ function festDecor(plant,bush,agave,prickly,gd){const T=TRIPS.fest,X=T.x0,Y=T.y0
     [['ol',49,96],['pv',294,96],['pv',190,97],['mq',89,105],['oak',245,114],['mq',22,136],['mq',308,137],['pv',264,155],['oak',38,204],['ol',23,244],['mq',48,308]].forEach((q,i)=>tree(q[0],q[1],q[2],i,false));}
   }
 
-let FSA=1;function festSails(g,inV){const T=TRIPS.fest;if(!inV(T.x0+300,T.y0+460,160))return;const f=camFocus();let under=false;
+let FSA=1;function festSails(g,inV){const T=TRIPS.fest;if(!inV(T.x0+360,T.y0+520,200))return;const f=camFocus();let under=false;
   for(const q of FEST_SAILS){const xs=[q[0][0],q[1][0],q[2][0]],ys=[q[0][1],q[1][1],q[2][1]];if(f&&f.x>T.x0+Math.min(...xs)&&f.x<T.x0+Math.max(...xs)&&f.y>T.y0+Math.min(...ys)&&f.y<T.y0+Math.max(...ys)+10)under=true;}
   FSA=lerp(FSA,under?0.25:0.85,0.15);g.globalAlpha=FSA;for(const q of FEST_SAILS){g.fillStyle=q[3];g.beginPath();g.moveTo(T.x0+q[0][0],T.y0+q[0][1]-18);g.lineTo(T.x0+q[1][0],T.y0+q[1][1]-18);g.lineTo(T.x0+q[2][0],T.y0+q[2][1]-18);g.closePath();g.fill();g.strokeStyle='rgba(255,255,255,0.6)';g.lineWidth=1;g.stroke();}g.globalAlpha=1;}
 
