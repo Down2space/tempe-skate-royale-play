@@ -5382,7 +5382,7 @@ function startMatch0(){if(typeof HWB!=='undefined'&&HWB.applied&&!(HALLOWEEN&&ga
     while(skaters.length<BR_N&&ci<200){const kd=kinds[ci%kinds.length];const P0=townNpc(seed+ci*37,kd);ci++;const sig=P0.skin+P0.hairStyle+P0.shirt;if(used.has(sig))continue;used.add(sig);
       const nm=BOT_NAMES[(skaters.length*7+ci)%BOT_NAMES.length];const P=Object.assign({},P0,{id:'brciv'+ci,name:nm.toUpperCase(),stance:Math.random()<0.5?'regular':'goofy',ollie:pick(['kickflip','heelflip','nollie','nocomply']),kick:pick(['method','seatbelt','tuck']),grind:pick(['5050','noseblunt','darkside']),emote:pick(['rap','flex','scratch']),pack:null});
       skaters.push(newSkater(P,nm,false));}}
-  for(let i=0;i<20;i++){const p=sp[100+i];cats.push({x:p.x,y:p.y,ci:i%CAT_COLS.length,name:CAT_NAMES[i%CAT_NAMES.length]+(i>=CAT_NAMES.length?' Jr.':''),state:'idle',t:rnd(1,3),dir:rnd(TAU),face:1,anim:0,trust:0,petCd:0,owner:null,fleeT:0,fx:0,fy:0,hissCd:0,findT:30});}
+  for(let i=0;i<20;i++){const p=freeNear(CAT_HOME[i][0],CAT_HOME[i][1]);cats.push({x:p.x,y:p.y,zs:catZonesOf(p.x,p.y),ci:i%CAT_COLS.length,name:CAT_NAMES[i%CAT_NAMES.length]+(i>=CAT_NAMES.length?' Jr.':''),state:'idle',t:rnd(1,3),dir:rnd(TAU),face:1,anim:0,trust:0,petCd:0,owner:null,fleeT:0,fx:0,fy:0,hissCd:0,findT:30});}
   const homes=[];for(const p of sp.slice(130)){if(homes.every(h=>D(h.x,h.y,p.x,p.y)>320))homes.push(p);if(homes.length>=7)break;}
   const defs=shuffle(MDEFS);
   homes.forEach((h,i)=>npcs.push({x:h.x,y:h.y,hx:h.x,hy:h.y,P:npcCfg(i),name:NPC_NAMES[i],offer:defs[i%defs.length],given:false,done:false,anim:0,face:1,t:0,dir:0,vx:0,vy:0,hp:60,alive:true,fleeT:0,fx:0,fy:0,flash:0,deadT:0,civ:false}));
@@ -5944,22 +5944,75 @@ function botUpdate(b,dt){if(b.chain&&b.ally)return;
   updateSkater(b,ix,iy,dt);}
 
 /* ---------------- cats & npcs ---------------- */
-function updateCats(dt){for(const c of cats){c.anim+=dt;c.petCd-=dt;c.t-=dt;c.actT=(c.actT||0)+dt;let tx=0,ty=0,spd=0;
+/* owner: cats live by the owner's yellow dots. Each drawn box is its own friend group: a cat only roams, naps and plays inside its own boxes,
+   naps on grass, in empty parking spots and on top of parked cars, waits at the curb while cars pass and sprints across */
+const CAT_HOME=[[482,365],[1186,398],[1964,367],[241,764],[1938,666],[1601,844],[211,1077],[789,1132],[1588,1125],[1201,1223],[1953,1250],[267,1365],[752,1420],[800,1618],[1921,1647],[518,1777],[1356,1684],[1609,1839],[1272,1979],[1893,2046]];
+const CAT_ZONES=[[[63,99,707,343],[63,343,385,742]],[[63,376,965,1341]],[[385,797,911,1751]],[[965,21,2232,797]],[[986,398,1685,1230]],[[965,786,1663,1285]],[[1691,808,2293,1729]],[[965,1341,2297,2028]]];
+const CZM=34;
+function catInZ(z,x,y){for(const r of CAT_ZONES[z])if(x>r[0]-CZM&&x<r[2]+CZM&&y>r[1]-CZM&&y<r[3]+CZM)return true;return false;}
+function catZonesOf(x,y){const zs=[];for(let z=0;z<CAT_ZONES.length;z++)if(catInZ(z,x,y))zs.push(z);if(!zs.length){let b=0,bd=1e9;for(let z=0;z<CAT_ZONES.length;z++)for(const r of CAT_ZONES[z]){const d=Math.hypot(Math.max(r[0]-x,0,x-r[2]),Math.max(r[1]-y,0,y-r[3]));if(d<bd){bd=d;b=z;}}zs.push(b);}return zs;}
+function catRd(x,y){for(const r of ROADS)if(x>r.x+1&&x<r.x+r.w-1&&y>r.y+1&&y<r.y+r.h-1)return true;return false;}/* actually in the street, not the curb */
+function catOk(c,x,y){for(const z of c.zs)if(catInZ(z,x,y))return true;return false;}
+function catShare(a,b){return a.zs&&b.zs&&a.zs.some(z=>b.zs.includes(z));}
+const CATSP=[];
+function catSpots(z){if(CATSP[z])return CATSP[z];if(!PED.ready){if(PED.failed)return null;try{if(!pedBuild())return null;}catch(e){PED.failed=true;return null;}}
+  const S={grass:[],lot:[],car:[]},C=PED.C;for(const r of CAT_ZONES[z])for(let y=r[1]+C/2;y<r[3];y+=C)for(let x=r[0]+C/2;x<r[2];x+=C){const k=pedK(x,y);if(k<0)continue;if(onRoad(x-10,y)||onRoad(x+10,y)||onRoad(x,y-10)||onRoad(x,y+10))continue;const t=PED.t[k];if(t===PT.GRASS)S.grass.push({x,y});else if(t===PT.LOT)S.lot.push({x,y});}
+  carTopAt(0,0,0);for(const q of solids)if(q.car){const x=q.x+q.w/2,y=q.y+q.h/2;if(catInZ(z,x,y)&&!onRoad(x,y)&&!inBuilding(x,y))S.car.push({x,y,r:q});}return CATSP[z]=S;}
+/* a moving car headed at this spot */
+function catDanger(x,y){for(const k of cars){if(carRegion(k.L)!=='tempe'||(k.cs!=null&&k.cs<8))continue;const dx=x-k.x,dy=y-k.y;if(Math.abs(dx)>200||Math.abs(dy)>200)continue;if(dx*dx+dy*dy<50*50)return true;const d=carDir(k),al=dx*d[0]+dy*d[1],lat=Math.abs(dx*d[1]-dy*d[0]);if(al>-12&&al<190&&lat<46)return true;}return false;}
+let CATB=0,CATBT=0;
+function catGo(c,x,y,kind,o){if(CATB>=2)return false;CATB++;const P=pedPath(c.x,c.y,x,y,'cat');if(!P||!P.length)return false;for(const p of P)if(!catOk(c,p.x,p.y))return false;c.path=P;c.pi=0;c.goal={x,y,kind,o};c.ai='path';c.stuck=0;return true;}
+function catAct(c,act,t){c.ai='act';c.path=null;c.state='idle';c.act=act;c.actT=0;c.t=t!=null?t:act==='stretch'?1.6:act==='scratch'?1.5:act==='sleep'?rnd(8,16):act==='lie'?rnd(4,8):rnd(2,4);}
+function catDrop(c){if(!c.onCar)return;const q=c.onCar;c.onCar=null;c.z=0;const p=freeNear(c.x,q.y+q.h+6);c.x=p.x;c.y=p.y;}
+function catPlay(c){const F=cats.filter(o=>o!==c&&!o.owner&&o.state!=='flee'&&!o.pl&&catShare(c,o)&&D(o.x,o.y,c.x,c.y)<420);if(!F.length)return false;const o=pick(F);
+  if((o.act==='sleep'||o.act==='lie')&&o.ai==='act'&&!o.onCar){/* curl up next to a sleeping friend */const sx=o.x+(Math.random()<0.5?-11:11),sy=o.y+rnd(-3,3);if(isFree(sx,sy,4)&&!onRoad(sx,sy)&&catGo(c,sx,sy,'snug',o))return true;return false;}
+  if(o.onCar||o.ai==='path')return false;const zs=c.zs.filter(z=>o.zs.includes(z));const S=catSpots(pick(zs));if(!S||!S.grass.length)return false;
+  const mx=(c.x+o.x)/2,my=(c.y+o.y)/2;let best=null,bd=1e9;for(let i=0;i<60;i++){const p=S.grass[(Math.random()*S.grass.length)|0];const d=D(p.x,p.y,mx,my);if(d<bd){bd=d;best=p;}}if(!best)return false;
+  const pl={a:c,b:o,ph:'meet',x:best.x,y:best.y,t:14};if(!catGo(c,best.x,best.y-6,'meet'))return false;CATB=0;if(!catGo(o,best.x,best.y+6,'meet')){c.ai=null;c.path=null;return false;}c.pl=o.pl=pl;return true;}
+function catPlan(c){const r=Math.random();if(r<0.24&&catPlay(c))return;const z=pick(c.zs),S=catSpots(z);if(!S){catAct(c,'sit');return;}
+  let L,kind;if(r<0.62){L=S.grass;kind='grass';}else if(r<0.82){L=S.lot;kind='lot';}else{L=S.car;kind='car';}if(!L.length){L=S.grass;kind='grass';}if(!L.length){catAct(c,'sit');return;}
+  for(let i=0;i<8;i++){const p=L[(Math.random()*L.length)|0];if(i<6&&D(c.x,c.y,p.x,p.y)>480)continue;if(cats.some(o=>o!==c&&((o.goal&&D(o.goal.x,o.goal.y,p.x,p.y)<16)||(kind==='car'&&o.onCar===p.r))))continue;if(catGo(c,p.x,p.y,kind,p.r))return;if(CATB>=2)return;}}
+function catArrive(c){const g=c.goal||{};c.path=null;c.goal=null;
+  if(g.kind==='car'&&g.o&&!cats.some(o=>o!==c&&o.onCar===g.o)){c.onCar=g.o;c.z=CARZ;c.x=g.o.x+g.o.w/2;c.y=g.o.y+g.o.h/2;catAct(c,Math.random()<0.6?'sleep':'lie');return;}
+  if(g.kind==='snug'){if(g.o)c.face=g.o.x<c.x?-1:1;catAct(c,'sleep');return;}
+  if(g.kind==='meet'){c.ai='wait';c.state='idle';c.act='sit';c.actT=0;return;}
+  const r=Math.random();if(g.kind==='lot')catAct(c,r<0.55?'lie':'sleep');else catAct(c,r<0.32?'sleep':r<0.55?'lie':r<0.7?'sit':r<0.85?'scratch':'stretch');}
+function catStep(c,ux,uy,sp,dt,free){const ox=c.x,oy=c.y;moveE(c,ux*sp*dt,uy*sp*dt);if(inWater(c.x,c.y)||!catOk(c,c.x,c.y)||(free&&onRoad(c.x,c.y))){c.x=ox;c.y=oy;return 0;}c.state='walk';c.spd=sp;if(Math.abs(ux)>0.1)c.face=ux<0?-1:1;return Math.hypot(c.x-ox,c.y-oy);}
+function catWalk(c,dt){const p=c.path[c.pi];if(!p){catArrive(c);return;}const dx=p.x-c.x,dy=p.y-c.y,d=Math.hypot(dx,dy);if(d<4){c.pi++;if(c.pi>=c.path.length)catArrive(c);return;}
+  if(c.goal&&c.goal.kind==='car'&&c.pi>=c.path.length-1&&d<20){catArrive(c);return;}/* hop up onto the car */
+  const ux=dx/d,uy=dy/d,onR=catRd(c.x,c.y);let sp=c.goal&&c.goal.kind==='meet'?42:24;
+  if(onR)sp=125;/* in the street: sprint */
+  else if(catRd(c.x+ux*8,c.y+uy*8)){/* at the curb: wait for the cars to pass, then dash */if(catDanger(c.x+ux*24,c.y+uy*24)){c.state='idle';c.act='sit';c.spd=0;c.face=ux<0?-1:1;return;}sp=125;}
+  const m=catStep(c,ux,uy,sp,dt,false);if(m<sp*dt*0.25){c.stuck=(c.stuck||0)+dt;if(c.stuck>1.2){c.stuck=0;if(onR){c.x+=ux*4;c.y+=uy*4;}else if(c.pl)catPlayEnd(c.pl);else catAct(c,'sit');}}else c.stuck=0;}
+function catPlayEnd(pl){for(const k of [pl.a,pl.b]){k.pl=null;if(onRoad(k.x,k.y))continue;const r=Math.random();catAct(k,r<0.35?'stretch':r<0.6?'lie':r<0.8?'sit':'scratch');}}
+function catPlayTick(c,dt){const pl=c.pl,o=c===pl.a?pl.b:pl.a;if(o.owner||o.state==='flee'||c.state==='flee'||!o.pl){catPlayEnd(pl);return;}
+  if(pl.ph==='meet'){if(c===pl.a){pl.t-=dt;if(pl.t<=0){catPlayEnd(pl);return;}if(pl.a.ai==='wait'&&pl.b.ai==='wait'){pl.ph='chase';pl.t=rnd(6,11);pl.ch=Math.random()<0.5?pl.a:pl.b;pl.sw=rnd(1.6,2.8);pl.a.wd=rnd(TAU);pl.b.wd=rnd(TAU);}}
+    if(c.ai==='path')catWalk(c,dt);else{c.state='idle';c.act='sit';c.spd=0;c.face=o.x<c.x?-1:1;}return;}
+  /* chase: one runs, the other gives chase, and they swap when tagged */
+  if(c===pl.a){pl.t-=dt;pl.sw-=dt;if(pl.t<=0){catPlayEnd(pl);return;}if(pl.sw<=0||D(pl.a.x,pl.a.y,pl.b.x,pl.b.y)<9){pl.ch=pl.ch===pl.a?pl.b:pl.a;pl.sw=rnd(1.6,2.8);}}
+  const chaser=pl.ch===c;let a;if(chaser)a=Math.atan2(o.y-c.y,o.x-c.x);else{c.wd+=rnd(-2.5,2.5)*dt;const aw=Math.atan2(c.y-o.y,c.x-o.x);a=aw+Math.sin(c.wd)*0.9;}
+  const sp=chaser?92:84;for(const off of [0,0.6,-0.6,1.2,-1.2,1.9,-1.9,2.6,-2.6]){const ux=Math.cos(a+off),uy=Math.sin(a+off);const nx=c.x+ux*12,ny=c.y+uy*12;if(onRoad(nx,ny)||!catOk(c,nx,ny)||!isFree(nx,ny,4))continue;if(catStep(c,ux,uy,sp,dt,true)>0){if(off)c.wd+=off;return;}}c.state='idle';c.act='sit';c.spd=0;}
+function catAI(c,dt){if(!c.zs||!catOk(c,c.x,c.y)){c.zs=catZonesOf(c.x,c.y);}
+  if(c.pl){catPlayTick(c,dt);return;}
+  if(c.ai==='path'){catWalk(c,dt);return;}
+  if(c.ai==='act'){c.spd=0;c.state='idle';if(c.t>0)return;if(c.act==='sleep'&&!c.onCar){catAct(c,'stretch');return;}/* wakes up with a stretch */
+    if(c.onCar){if(Math.random()<0.35){catAct(c,pick(['sit','lie','sleep']));return;}catDrop(c);}c.ai=null;}
+  c.spd=0;c.state='idle';c.act=c.act||'sit';catPlan(c);if(c.ai!=='path'&&!c.pl&&c.ai!=='act'){c.ai='act';c.t=rnd(0.4,1.2);}}
+function updateCats(dt){CATB=0;for(const c of cats){c.anim+=dt;c.petCd-=dt;c.t-=dt;c.actT=(c.actT||0)+dt;let tx=0,ty=0,spd=0;
   if(c.owner){const o=c.owner;if(!o.alive){c.owner=null;if(playerPet===c)playerPet=null;continue;}
     const d=D(c.x,c.y,o.x,o.y);if(d>360){const p=freeNear(o.x-12,o.y+6);c.x=p.x;c.y=p.y;}
     if(d>20){tx=(o.x-c.x)/d;ty=(o.y-c.y)/d;spd=d>70?160:clamp(d*2.6,30,120);c.state='walk';}else c.state='sit';
     c.hissCd-=dt;if(c.hissCd<=0){let en=null,ed=44;for(const s of skaters){if(s===o||!s.alive||s.ally||s.isPlayer)continue;const dd=D(c.x,c.y,s.x,s.y);if(dd<ed){ed=dd;en=s;}}
       if(en){c.hissCd=1.2;const a=Math.atan2(en.y-c.y,en.x-c.x);hurt(en,4,o,Math.cos(a)*40,Math.sin(a)*40,c.name);sfxAt('hiss',c.x,c.y);floatText(c.x,c.y-14,'HSSS','#ffc23d');}else c.hissCd=0.3;}
     c.findT-=dt;if(c.findT<=0){c.findT=rnd(30,45);const it=dropItem(c.x+6,c.y+4,rollItem(1));toast(`${c.name} dragged in ${itemName(it)}`);sfx('meow',0.6);}}
-  else if(c.state==='flee'){c.fleeT-=dt;const d=D(c.x,c.y,c.fx,c.fy)||1;tx=(c.x-c.fx)/d;ty=(c.y-c.fy)/d;spd=110;if(c.fleeT<=0){c.state='idle';c.t=rnd(1,3);}}
-  else{if(c.t<=0){c.state=c.state==='sit'?'idle':(Math.random()<0.55?'idle':'walk');c.t=rnd(1.2,3.2);c.dir=rnd(TAU);if(c.state==='idle'){c.act=pick(['sit','sit','lie','stretch','scratch','sleep','lie']);c.actT=0;if(c.act==='stretch')c.t=1.6;else if(c.act==='scratch')c.t=1.5;else if(c.act==='sleep')c.t=rnd(5,9);else if(c.act==='lie')c.t=rnd(3,6);}}
-    if(c.state==='walk'){tx=Math.cos(c.dir);ty=Math.sin(c.dir);spd=22;}
-    if(player&&player.alive&&player.skating&&c.trust<2&&D(c.x,c.y,player.x,player.y)<28&&Math.hypot(player.vx,player.vy)>90){c.state='flee';c.fleeT=1.4;c.fx=player.x;c.fy=player.y;}}
-  if(spd>0){const ox=c.x,oy=c.y;const h=moveE(c,tx*spd*dt,ty*spd*dt);if(!c.owner&&(onRoad(c.x,c.y)||inWater(c.x,c.y))){c.x=ox;c.y=oy;c.dir+=Math.PI;}if((h.x||h.y)&&!c.owner)c.dir=rnd(TAU);if(Math.abs(tx)>0.1)c.face=tx<0?-1:1;}c.spd=spd;}}
-function petCat(c){if(c.petCd>0)return;c.petCd=0.9;c.trust++;if(!c.owner){c.state='sit';c.t=2;mEvent('pet');ST.pets++;}
+  else if(c.state==='flee'){c.fleeT-=dt;const d=D(c.x,c.y,c.fx,c.fy)||1;tx=(c.x-c.fx)/d;ty=(c.y-c.fy)/d;spd=110;if(c.fleeT<=0){c.state='idle';c.t=rnd(1,3);c.ai=null;c.path=null;}}
+  else{if(player&&player.alive&&player.skating&&c.trust<2&&!c.onCar&&D(c.x,c.y,player.x,player.y)<28&&Math.hypot(player.vx,player.vy)>90){c.state='flee';c.fleeT=1.4;c.fx=player.x;c.fy=player.y;catDrop(c);continue;}
+    catAI(c,dt);continue;}
+  if(spd>0){const ox=c.x,oy=c.y;const h=moveE(c,tx*spd*dt,ty*spd*dt);if(!c.owner&&(onRoad(c.x,c.y)||inWater(c.x,c.y)||(c.zs&&!catOk(c,c.x,c.y)))){c.x=ox;c.y=oy;c.dir+=Math.PI;}if((h.x||h.y)&&!c.owner)c.dir=rnd(TAU);if(Math.abs(tx)>0.1)c.face=tx<0?-1:1;}c.spd=spd;}}
+function petCat(c){if(c.petCd>0)return;c.petCd=0.9;c.trust++;if(!c.owner){if(!c.pl&&!onRoad(c.x,c.y))catAct(c,'sit',2);else{c.state='sit';c.t=2;}mEvent('pet');ST.pets++;}
   for(let i=0;i<3;i++)part(c.x+rnd(-4,4),c.y,12,rnd(-10,10),0,rnd(20,35),0.9,'heart',1);sfx('meow');
   if(!c.owner&&c.trust>=3&&!playerPet)toast(`${c.name} trusts you. Tap ADOPT.`);}
-function adoptCat(c){c.owner=player;playerPet=c;c.findT=18;c.hissCd=0;banner('NEW CAT',c.name+' is your extra life. Or trade at the vet.',2.6);mEvent('adopt');sfx('meow');sfx('ok',0.6);}
+function adoptCat(c){catDrop(c);if(c.pl)catPlayEnd(c.pl);c.path=null;c.ai=null;c.owner=player;playerPet=c;c.findT=18;c.hissCd=0;banner('NEW CAT',c.name+' is your extra life. Or trade at the vet.',2.6);mEvent('adopt');sfx('meow');sfx('ok',0.6);}
 
 /* ===== TOWN SKATERS: townspeople with the skater look ride their boards between spots around Tempe ===== */
 const SK8_SPOTS=[[257,712],[870,514],[629,944],[507,944],[1503,940],[1380,944],[1287,1256],[1180,384],[250,1424],[430,300],[1112,1070],[1605,1078],[924,1598],[1900,820],[700,420],[600,1230]];
@@ -6025,7 +6078,7 @@ function pedBuild(){if(typeof ground==='undefined'||!ground)return false;const C
   for(const s of solids)if(s.low&&s.w>=16&&s.w<=20&&s.h<=7){const q={x:s.x+s.w/2,y:s.y+s.h+7};const k=pedK(q.x,q.y);if(k>=0&&PCOST[t[k]]<Infinity)PED.benches.push(q);}
   PED.ready=true;window.__ped={doors:PED.doors.length,benches:PED.benches.length,park:PED.park.length};return true;}
 function pedK(x,y){const cx=Math.floor(x/PED.C),cy=Math.floor(y/PED.C);if(cx<0||cy<0||cx>=PED.gw||cy>=PED.gh)return -1;return cy*PED.gw+cx;}
-function pedCost(k,priv){const v=PED.t[k];if(v===PT.PRIV&&priv)return 2.2;return PCOST[v];}
+function pedCost(k,priv){const v=PED.t[k];if(priv==='cat'&&v===PT.ROAD)return 14;/* cats cross the street the short way, never walk down it */if(v===PT.PRIV&&priv)return 2.2;return PCOST[v];}
 function pedNear(x,y,priv){const k0=pedK(x,y);if(k0>=0&&pedCost(k0,priv)<Infinity)return k0;const gw=PED.gw;const cx=k0%gw,cy=(k0/gw)|0;
   for(let r=1;r<14;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;const nx=cx+dx,ny=cy+dy;if(nx<0||ny<0||nx>=gw||ny>=PED.gh)continue;const k=ny*gw+nx;if(pedCost(k,priv)<Infinity)return k;}return -1;}
 /* A*: 8 directions, octile heuristic scaled to the cheapest terrain, no squeezing diagonally past a blocked corner */
@@ -9549,7 +9602,7 @@ function render(){const g=ctx;g.setTransform(RSC,0,0,RSC,0,0);g.imageSmoothingEn
   const list=[];
   for(const it of items)if(it.onRoof&&inV(it.x,it.y,40)){const rb=it.onRoof;list.push({y:rb.y+rb.h+0.6,k:11,o:{draw:g=>{g.save();g.translate(0,-FH);drawItem(g,it,tm);g.restore();}}});}/* rooftop pickups ride on the roof */
   for(const s of skaters)if(inV(s.x,s.y,50)&&(s.alive||s.deadT<40)&&(s===player||seeIn(inBuilding(s.x,s.y))))list.push({y:s.car?s.car.y+s.car.h/2-5:s.roof?s.roof.y+s.roof.h+0.5:s.y-(s.alive?0:6),k:0,o:s});skAiList(list,inV);
-  for(const c of cats)if(inV(c.x,c.y,20)&&seeIn(inBuilding(c.x,c.y)))list.push({y:c.y,k:1,o:c});
+  for(const c of cats)if(inV(c.x,c.y,20)&&seeIn(inBuilding(c.x,c.y)))list.push({y:c.y+(c.z?16:0),k:1,o:c});
   for(const n of npcs)if(!n.hidden&&inV(n.x,n.y,40)&&(n.alive||n.deadT<60)&&seeIn(n.inB||inBuilding(n.x,n.y)))/* anyone indoors is only visible from inside that building */list.push({y:n.y-(n.alive?0:6),k:2,o:n});
   if(inV(COW.keeper.x,COW.keeper.y,30))list.push({y:COW.keeper.y,k:3,o:COW});
   for(const c of cars)if(inV(c.x,c.y,40))list.push({y:c.y+c.h/2-6,k:4,o:c});
@@ -9808,7 +9861,8 @@ function petSpr(k,f){const key=k+f;let cv=PETSPR.get(key);if(cv)return cv;if(k==
   else{const c='#8a5a32',d='#5a3a1e';legs([4,5,10,11],8,4,d);R(3,5,9,4,c);R(4,8,7,1,d);R(11,2,4,4,c);R(14,4,2,2,c);R(11,2,1,4,d);R(13,3,1,1,O);R(16,4,1,1,O);R(1,2,1,3,c);R(2,4,1,1,c);R(11,6,3,1,'#e8323a');}
   PETSPR.set(key,cv);return cv;}
 function petMorph(c){const o=c.owner;if(!o||!o.isPlayer||!o.P)return null;const on=!!((o.shroomT>0)||(o.trip&&o.trip.k&&o.trip.k!=='weed'));if(on&&!c._on)c.morphK=PET_MORPH[o.P.id]||'dog';c._on=on;return c.morphK||null;}
-function drawCat(g,c){const x=Math.round(c.x),y=Math.round(c.y);shadow(g,x,y,0,8);const mk2=petMorph(c);if(mk2!==(c._mk||null)){if(c._mk!==undefined||mk2){for(let i=0;i<16;i++)part(c.x,c.y,6,rnd(-35,35),rnd(-35,35),rnd(20,50),1,i%2?'#c8a0ff':'#ffffff',1.5);floatText(c.x,c.y-18,mk2?pick(PET_SAY[mk2]):'Meow?',mk2?'#c8a0ff':'#e8e2da');}c._mk=mk2;}
+function drawCat(g,c){if(c.z){g.save();g.translate(0,-c.z);drawCat0(g,c);g.restore();return;}drawCat0(g,c);}
+function drawCat0(g,c){const x=Math.round(c.x),y=Math.round(c.y);shadow(g,x,y,0,8);const mk2=petMorph(c);if(mk2!==(c._mk||null)){if(c._mk!==undefined||mk2){for(let i=0;i<16;i++)part(c.x,c.y,6,rnd(-35,35),rnd(-35,35),rnd(20,50),1,i%2?'#c8a0ff':'#ffffff',1.5);floatText(c.x,c.y-18,mk2?pick(PET_SAY[mk2]):'Meow?',mk2?'#c8a0ff':'#e8e2da');}c._mk=mk2;}
   if(mk2){const fr2=c.state==='walk'||c.state==='flee'?Math.floor(c.anim*(mk2==='rooster'?12:8))%2:0;const sp=petSpr(mk2,fr2);g.save();g.translate(x,y);if(c.face<0)g.scale(-1,1);g.drawImage(sp,-9,-15);g.restore();if(Math.random()<0.002)floatText(x,y-18,pick(PET_SAY[mk2]),'#c8a0ff');return;}
 let st,fr;const mv=c.state==='walk'||c.state==='flee';if(mv&&(c.spd||0)>0){if(c.state==='flee'||(c.spd||0)>90){st='run';fr=Math.floor(c.anim*14);}else{st='walk';fr=Math.floor(c.anim*9);}}
   else if(c.state==='idle'&&!c.owner&&c.act&&c.act!=='sit'){st=c.act;const a=c.actT||0;fr=st==='stretch'?Math.min(5,Math.floor(a/0.27)):st==='scratch'?Math.floor(a*10):st==='sleep'?Math.floor(a*1.5):Math.floor(a*2.5);}
