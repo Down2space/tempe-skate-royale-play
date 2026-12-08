@@ -4717,7 +4717,7 @@ function finActive(){const pr=storyProg();return PLAY_KEYS.every(k=>pr[k])&&trip
 
 
 const PASTOR_P=Object.assign({},npcCfg(77),{id:'pastor',skin:'#f0c8a8',skinD:'#c8a080',hairStyle:'short',hair:'#3a2a1a',hairD:'#1a1008',hairH:'#5a4a3a',facial:null,eyewear:'shades',top:'longsleeve',shirt:'#f4f2ee',shirtD:'#d0ccc4',print:null,legs:'baggy',pants:'#f4f2ee',pantsD:'#d0ccc4',pantsH:'#ffffff',shoeA:'#c9a227',shoeB:'#c9a227',neck:'chain',chain:'#e8c23a',bands:['#e8c23a'],build:1.15,pack:null,tattoo:null});
-const BOSSDEF={kat:{name:'KETAMEAN KAT',hp:1100,P:'kat',minion:'bootleg',minName:'RAVER',col:'#c46bff',taunt:['FEEL THE DROP','MEEEOW','BASS FACE']},chupa:{name:'CHUPACABRA',hp:1000,monster:'chupa',col:'#b07ae8',taunt:['*HOWL*','GRRRR','*hiss*']},pastor:{name:'PASTOR PROSPERITY',hp:1000,P:'pastor',minion:'ushers',minName:'USHER',col:'#ffc23d',taunt:['DONATE NOW','SEED OFFERING!','BLESS MY JET']}};
+const BOSSDEF={kat:{name:'KETAMEAN KAT',hp:1000,P:'kat',minion:'bootleg',minName:'RAVER',col:'#c46bff',taunt:['FEEL THE DROP','MEEEOW','BASS FACE']},chupa:{name:'CHUPACABRA',hp:1000,monster:'chupa',col:'#b07ae8',taunt:['*HOWL*','GRRRR','*hiss*']},pastor:{name:'PASTOR PROSPERITY',hp:1000,P:'pastor',minion:'ushers',minName:'USHER',col:'#ffc23d',taunt:['DONATE NOW','SEED OFFERING!','BLESS MY JET']}};
 function spawnTripBoss(s,L){const D2=BOSSDEF[s.boss];const B=newSkater(D2.P==='pastor'?PASTOR_P:D2.P==='kat'?KAT_P:Object.assign({},npcCfg(98),{id:'mon_'+s.boss}),D2.name,false);B.gang=s.gang;B.boss=true;B.bossName=D2.name;B.bossKey=s.boss;if(D2.monster)B.monster=D2.monster;B.hp=B.maxHp=D2.hp;B.weps[0]={type:'bat',r:3,mag:0};B.cur=1;B.ammo=0;
   const p=freeNear(L.x,L.y+16);B.x=p.x;B.y=p.y;B.aggro=player;B.aggroT=999;B.home={x:L.x,y:L.y+24};B.leash=280;skaters.push(B);storyRun.fight.left++;
   const T=tripOf(player);if(T&&T.id!=='fest'&&TRIP_STORY[T.id]){const pk=TRIP_STORY[T.id].pair.find(c=>c!==storyRun.k);if(pk)crewRecruit(pk,true);}banner('BOSS BATTLE',D2.name,2.4);}
@@ -5341,7 +5341,7 @@ function rollItem(q){const r=Math.random();
   if(r<0.66)return{kind:'ammo',amt:24};
   if(r<0.86)return{kind:'heal',type:Math.random()<0.6?'water':'burrito'};
   return{kind:'armor',tier:Math.random()<0.15+q*0.15?(Math.random()<0.4?3:2):1};}
-function itemName(it){if(it.kind==='hwtok')return it.name;if(it.kind==='fangs')return 'Chupacabra Fangs';if(it.kind==='vshard')return 'Void Shard';if(it.kind==='can')return 'Spray Can';if(it.kind==='trip')return TRIP[it.type].name;if(it.kind==='tok'||it.kind==='sq')return it.name;if(it.kind==='cash')return '$'+(it.amt||5);if(it.kind==='key')return it.col.toUpperCase()+' KEYCARD';if(it.kind==='wep')return RAR_N[it.r]+pwName(it.type);if(it.kind==='ammo')return 'Ammo';if(it.kind==='heal')return healName(it);if(it.kind==='armor')return ARMOR_N[it.tier];if(it.kind==='shroom')return 'Desert Shroom';return 'Item';}
+function itemName(it){if(it.kind==='hwtok')return it.name;if(it.kind==='fangs')return 'Chupacabra Fangs';if(it.kind==='vshard')return 'Void Shard';if(it.kind==='can')return 'Spray Can';if(it.kind==='trip')return TRIP[it.type].name;if(it.kind==='tok'||it.kind==='sq')return it.name;if(it.kind==='cash')return '$'+(it.amt||5);if(it.kind==='key')return it.col.toUpperCase()+' KEYCARD';if(it.kind==='wep')return it.rb?'CURSED Rainbow Sword':RAR_N[it.r]+pwName(it.type);if(it.kind==='ammo')return 'Ammo';if(it.kind==='heal')return healName(it);if(it.kind==='armor')return ARMOR_N[it.tier];if(it.kind==='shroom')return 'Desert Shroom';return 'Item';}
 let itemId=1;
 const TRIP={weed:{name:'Weed',dur:22,col:'#5ab84a'},purple:{name:'Purple Shroom',dur:24,col:'#a86bff'},gold:{name:'Golden Teacher',dur:24,col:'#ffc23d'},green:{name:'Green Melter',dur:26,col:'#3aff6a'},black:{name:'Black Neon',dur:26,col:'#1a1a1a'}};
 function nearDoor(x,y){return buildings.some(b=>b.dc&&Math.hypot(x-b.dc.x,y-b.dc.y)<48);}
@@ -5403,7 +5403,7 @@ function startMatch0(){if(typeof HWB!=='undefined'&&HWB.applied&&!(HALLOWEEN&&ga
       skaters.push(newSkater(P,nm,false));}}
   for(let i=0;i<20;i++){const p=freeNear(CAT_HOME[i][0],CAT_HOME[i][1]);cats.push({x:p.x,y:p.y,zs:catZonesOf(p.x,p.y),ci:i%6,name:CAT_NAMES[i%CAT_NAMES.length]+(i>=CAT_NAMES.length?' Jr.':''),state:'idle',t:rnd(1,3),dir:rnd(TAU),face:1,anim:0,trust:0,petCd:0,owner:null,fleeT:0,fx:0,fy:0,hissCd:0,findT:30});}
   /* owner: Plur, the Bloom Fest-only rave cat; plus a cursed katana stashed behind the waterfall cliff */
-  if(TRIPS.fest){const F=TRIPS.fest,q=freeNear(F.x0+919,F.y0+150);cats.push({x:q.x,y:q.y,hx:q.x,hy:q.y,fest:true,ci:6,name:'Plur',state:'idle',t:rnd(1,3),dir:0,face:1,anim:0,trust:0,petCd:0,owner:null,fleeT:0,fx:0,fy:0,hissCd:0,findT:30});dropItem(F.x0+1010,F.y0+266,{kind:'wep',type:'bat',r:3,mag:0});}
+  if(TRIPS.fest){const F=TRIPS.fest,q=freeNear(F.x0+919,F.y0+150);cats.push({x:q.x,y:q.y,hx:q.x,hy:q.y,fest:true,ci:6,name:'Plur',state:'idle',t:rnd(1,3),dir:0,face:1,anim:0,trust:0,petCd:0,owner:null,fleeT:0,fx:0,fy:0,hissCd:0,findT:30});dropItem(F.x0+1010,F.y0+266,{kind:'wep',type:'bat',r:3,mag:0,rb:true});}
   const homes=[];for(const p of sp.slice(130)){if(homes.every(h=>D(h.x,h.y,p.x,p.y)>320))homes.push(p);if(homes.length>=7)break;}
   const defs=shuffle(MDEFS);
   homes.forEach((h,i)=>npcs.push({x:h.x,y:h.y,hx:h.x,hy:h.y,P:npcCfg(i),name:NPC_NAMES[i],offer:defs[i%defs.length],given:false,done:false,anim:0,face:1,t:0,dir:0,vx:0,vy:0,hp:60,alive:true,fleeT:0,fx:0,fy:0,flash:0,deadT:0,civ:false}));
@@ -5747,9 +5747,9 @@ function takeItem(e,it,force){if(it.kind==='hwtok'){if(!e.isPlayer)return false;
   if(it.kind==='wep'){
     const dup=e.weps.some(w=>w&&w.type===it.type&&w.r>=it.r);
     const slot=!e.weps[0]?0:!e.weps[1]?1:-1;
-    if(slot>=0&&(!dup||force)){e.weps[slot]={type:it.type,r:it.r,mag:it.mag};if(e.cur===0||force)e.cur=slot+1;return true;}
-    if(force){const s=e.cur>0?e.cur-1:(wepScore(e.weps[0])<=wepScore(e.weps[1])?0:1);const old=e.weps[s];e.weps[s]={type:it.type,r:it.r,mag:it.mag};e.cur=s+1;e.reloadT=0;
-      if(old)dropItem(e.x+rnd(-8,8),e.y+rnd(4,10),{kind:'wep',type:old.type,r:old.r,mag:old.mag});return true;}
+    if(slot>=0&&(!dup||force||it.rb)){e.weps[slot]={type:it.type,r:it.r,mag:it.mag,rb:it.rb};if(e.cur===0||force)e.cur=slot+1;return true;}
+    if(force){const s=e.cur>0?e.cur-1:(wepScore(e.weps[0])<=wepScore(e.weps[1])?0:1);const old=e.weps[s];e.weps[s]={type:it.type,r:it.r,mag:it.mag,rb:it.rb};e.cur=s+1;e.reloadT=0;
+      if(old)dropItem(e.x+rnd(-8,8),e.y+rnd(4,10),{kind:'wep',type:old.type,r:old.r,mag:old.mag,rb:old.rb});return true;}
     return false;}
   return false;}
 function wepScore(w){if(!w)return 0;return({bat:1.5,spray:2,pistol:3,smg:4,shotgun:4,rifle:5}[w.type]||0)+w.r*0.6;}
@@ -9756,7 +9756,7 @@ function drawSk(g,e){if(e.fwHide)return;if(e.P&&e.P.holo&&!e._holoD){e._holoD=1;
   if(aimingNow&&aim==='aim'&&!(e.P&&e.P.noWep)){const hx=x+e.face*(fr.hx-PCX*PK)/2,hy=y-z+(fr.hy-PG*PK)/2;let a=e.aim;
     if(w.type==='bat'&&e.swingT>0){const k=1-e.swingT/0.22;a+=e.face*lerp(-1.6,1.2,k);}else if(w.type==='bat')a=e.face>0?-0.9:Math.PI+0.9;
     if(w.type==='bat'&&e.swingT>0){const k=1-e.swingT/0.22;g.strokeStyle=`rgba(255,255,255,${0.8*(1-k)})`;g.lineWidth=2;g.beginPath();g.arc(hx,hy,16,e.aim-1.2*e.face,e.aim-1.2*e.face+e.face*2.4*k,e.face<0);g.stroke();}
-    g.save();g.translate(hx,hy);g.rotate(a);if(Math.cos(a)<0)g.scale(1,-1);drawWeaponShape(g,w.type,w.r,e.magic&&w.type==='bat'?'magic':(e.P&&e.P.id));
+    g.save();g.translate(hx,hy);g.rotate(a);if(Math.cos(a)<0)g.scale(1,-1);if(w.rb)drawRbSword(g);else drawWeaponShape(g,w.type,w.r,e.magic&&w.type==='bat'?'magic':(e.P&&e.P.id));
     if(e.flashT>0&&!w.def.melee){g.fillStyle='#fff3a0';g.fillRect(WEP[w.type].len,-2,4,3);g.fillStyle='#ffffff';g.fillRect(WEP[w.type].len,-1,2,1);}g.restore();}
   if(e.healing){const k=e.healing.t/e.healing.dur;g.strokeStyle='#14101a';g.lineWidth=3;g.beginPath();g.arc(x,y-40,5,0,TAU);g.stroke();g.strokeStyle='#5ee08a';g.lineWidth=2;g.beginPath();g.arc(x,y-40,5,-Math.PI/2,-Math.PI/2+TAU*k);g.stroke();}
   if(e.reloadT>0&&e.isPlayer){txtPx(g,'RELOAD',x,y-38,'#e8e2da');}}
@@ -9823,6 +9823,13 @@ function drawPWOld(g,type,r,q){const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,
     else if(q.sh==='chuck'){R(-6,-1.5,8,3,O);R(-5,-1,6,2,q.c);g.strokeStyle='#c8c8d0';g.lineWidth=0.8;g.beginPath();g.moveTo(2,0);g.quadraticCurveTo(6,3,9,0);g.stroke();R(9,-1.5,8,3,O);R(10,-1,6,2,q.c);}
     else{R(-6,-1.5,8,3,O);R(-5,-1,6,2,'#14101a');g.fillStyle=O;g.beginPath();g.moveTo(2,-1.6);g.lineTo(19,-2.8);g.lineTo(20,0);g.lineTo(19,2.8);g.lineTo(2,1.6);g.closePath();g.fill();g.fillStyle=q.c;g.beginPath();g.moveTo(2.5,-1);g.lineTo(18.5,-2);g.lineTo(19,0);g.lineTo(18.5,2);g.lineTo(2.5,1);g.closePath();g.fill();R(6,-1.2,12,0.8,q.a);if(q.spike)for(let i=0;i<4;i++){R(9+i*3,-3.6,1,1.5,'#c8ccd2');R(9+i*3,2.2,1,1.5,'#c8ccd2');}}
     if(acc)R(8,-0.3,6,0.5,acc);}}
+/* owner: the Bloom Fest-only cursed Rainbow Sword */
+function drawRbSword(g){const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);},O='#120c12',RB=['#ff3d5a','#ff9a2a','#ffd23d','#5ad85a','#3aa8ff','#a86bff'];
+  R(-7,-1.4,8,2.8,O);R(-6.4,-0.8,7,1.6,'#3a2a4a');for(let i=0;i<3;i++)R(-5.6+i*2.2,-0.8,0.8,1.6,'#ffffff');R(-8,-1.8,1.4,3.6,O);R(-7.6,-1.2,0.8,2.4,'#ffd23d');
+  R(0,-3.6,2.2,7.2,O);R(0.4,-3.2,1.4,6.4,'#ffd23d');R(2,-2,20,4,O);
+  for(let i=0;i<6;i++)R(2.4+i*3.3,-1.4,3.3,2.8,RB[i]);R(2.4,-1.4,19.6,0.7,'rgba(255,255,255,0.55)');
+  g.fillStyle=O;g.beginPath();g.moveTo(22,-2);g.lineTo(26,0);g.lineTo(22,2);g.fill();g.fillStyle=RB[5];g.beginPath();g.moveTo(22,-1.4);g.lineTo(24.8,0);g.lineTo(22,1.4);g.fill();
+  const t=performance.now()/120;g.fillStyle='#ffffff';const sx=2.4+((t*3)%20);g.fillRect(sx,-1.4,1,2.8);}
 function drawWeaponShape(g,type,r,k){{const _pq=k&&PWEP[k]&&PWEP[k].bat;if(type==='bat'&&!g._ws&&(!_pq||['deck','sword','magic'].includes(_pq.sh))){g.save();g._ws=1;g.scale(0.75,1);try{drawWeaponShape(g,type,r,k);}finally{g._ws=0;g.restore();}return;}}const pq=k&&PWEP[k]&&PWEP[k][type];if(pq){if(type==='pistol'&&pq.cust){g.save();g.scale(0.55,0.55);try{drawPW(g,type,r,pq);}finally{g.restore();}return;}drawPW(g,type,r,pq);return;}const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);};const acc=r>0?RAR_COL[r]:null;const O='#120c12';
   if(type==='pistol'){R(-1,-3,11,4,O);R(0,-2,9,2,'#3c3e48');R(0,-2,9,1,'#8a8e9c');for(let i=1;i<5;i++)R(i*1.6,-1,0.7,1,'#22242c');R(9,-2,1,1,'#14141a');R(0,1,4,5,O);R(1,1,2,4,'#5a3a26');R(1,2,2,1,'#7a5236');R(4,1,3,2.5,O);R(5,1,1,1.5,'#2a2a32');if(acc){R(3,-2,3,1,acc);R(1,4,2,1,acc);}}
   else if(type==='smg'){R(-6,-3,19,5,O);R(-5,-2,17,2,'#2e3038');R(-5,-2,17,1,'#767a88');R(12,-1,3,1.5,O);R(1,1,3,7,O);R(2,2,1.5,5,'#4a4c56');R(-6,1,5,2,O);R(-8,-2,3,4,O);R(-7.5,-1,2,2,'#3a3c44');R(6,1,2,3,O);R(3,-4,4,1.5,O);if(acc){R(-2,-2,5,1,acc);R(2,6,1.5,1,acc);}}
@@ -9848,7 +9855,7 @@ function drawItem(g,it,t){const bob=(Math.sin(t*3.2+it.t)+1)/2,x=Math.round(it.x
   if(it.kind==='hwtok'){if(it.name==='Pumpkin')hwPumpkin(g,x,y,t,1.2);else{g.fillStyle='#14101a';g.beginPath();g.ellipse(x,y,5,3,0,0,TAU);g.fill();g.fillStyle=['#ff3d9a','#7dff6a','#4fc3f7','#ffc23d'][it.id%4];g.beginPath();g.ellipse(x,y,4,2.2,0,0,TAU);g.fill();g.fillStyle='#f4f4f0';g.beginPath();g.moveTo(x-4,y);g.lineTo(x-7,y-2.5);g.lineTo(x-7,y+2.5);g.fill();g.beginPath();g.moveTo(x+4,y);g.lineTo(x+7,y-2.5);g.lineTo(x+7,y+2.5);g.fill();}return;}if(it.kind==='fangs'){g.globalAlpha=0.3+Math.sin(t*4+it.t)*0.15;g.fillStyle='#ffffff';g.beginPath();g.arc(x,y,8,0,TAU);g.fill();g.globalAlpha=1;g.fillStyle='#14101a';for(const sx of[-3,3]){g.beginPath();g.moveTo(x+sx-2.5,y-4);g.lineTo(x+sx+2.5,y-4);g.lineTo(x+sx,y+5);g.fill();}g.fillStyle='#f4f0e2';for(const sx of[-3,3]){g.beginPath();g.moveTo(x+sx-1.6,y-3.4);g.lineTo(x+sx+1.6,y-3.4);g.lineTo(x+sx,y+3.6);g.fill();}return;}if(it.kind==='vshard'){g.save();g.globalAlpha=0.35+Math.sin(t*5+it.t)*0.2;g.fillStyle='#c46bff';g.beginPath();g.arc(x,y,9,0,TAU);g.fill();g.globalAlpha=1;g.translate(x,y);g.rotate(t*1.5+it.t);g.fillStyle='#14101a';g.beginPath();g.moveTo(0,-7);g.lineTo(4,0);g.lineTo(0,7);g.lineTo(-4,0);g.fill();g.fillStyle='#7a2ad8';g.beginPath();g.moveTo(0,-5.5);g.lineTo(2.8,0);g.lineTo(0,5.5);g.lineTo(-2.8,0);g.fill();g.fillStyle='#e8c8ff';g.fillRect(-1,-3,1,3);g.restore();return;}if(it.kind==='can'){g.globalAlpha=0.35+Math.sin(t*4+it.t)*0.15;g.fillStyle='#e8e8e8';g.fillRect(x-6,y-7,12,13);g.globalAlpha=1;R(-3,-6,6,11,'#14101a');R(-2,-5,4,9,'#f4f4f4');R(-2,-5,1,9,'#ffffff');R(-2,-1,4,2,'#14101a');R(-2,-4,4,1,'#14101a');R(-1,-8,2,2,'#c8c8d0');return;}
   if(it.kind==='cash'){R(-6,-3,12,7,'#14101a');R(-5,-2,10,5,'#5ee08a');R(-1,-2,2,5,'#2a8a4a');R(-4,-1,1,1,'#ffffff');return;}
   const glow=it.kind==='trip'?TRIP[it.type].col:it.kind==='shroom'?'#c46bff':it.kind==='key'?KEYCOL[it.col]:it.kind==='wep'?RAR_COL[it.r]:it.kind==='armor'?'#4fc3f7':it.kind==='heal'?'#5ee08a':'#ffc23d';void glow;
-  if(it.kind==='wep'){g.save();g.translate(x-4,y);drawWeaponShape(g,it.type,it.r,pwKey());g.restore();}
+  if(it.kind==='wep'){g.save();g.translate(x-4,y);if(it.rb)drawRbSword(g);else drawWeaponShape(g,it.type,it.r,pwKey());g.restore();}
   else if(it.kind==='ammo'){R(-4,-3,8,6,'#14101a');R(-3,-2,6,4,'#c9a227');R(-2,-2,1,2,'#ffe08a');R(0,-2,1,2,'#ffe08a');R(2,-2,1,2,'#ffe08a');}
   else if(it.kind==='heal'&&healVar(it)[1]!=='blunt'&&healVar(it)[1]!=='forty'){const v=healVar(it)[1];
     if(v==='spliff'){R(-6,-2,12,4,'#14101a');R(-5,-1,9,2,'#f4efe4');R(-5,-1,2,2,'#c8a070');R(2,-1,2,2,'#5aa848');R(4,-1,2,2,'#ff6a2a');}
@@ -10020,7 +10027,7 @@ function hud(){const p=player;
   {const kh=Object.keys(p.keys).map(k=>`<i style="background:${KEYCOL[k]}" title="${k} keycard"></i>`).join('');if(hudCache.keys!==kh){hudCache.keys=kh;$('keys').innerHTML=kh;}}
   setT('kills',gameMode==='story'?'$'+cash():p.kills+' KO');setT('alive',gameMode==='story'&&storyRun?CHARS[storyRun.k].name+' · '+(()=>{const st=storyStep();if(!st)return HALLOWEEN?hwHudLabel(storyRun.k):tripOf(player)?'FREE ROAM':'STORY DONE';return st.boss&&st.tripId?'BOSS':st.fin?'FINAL '+(st.mi+1)+'/'+FINALE.length:(st.tripId?'TRIP ':'MAIN ')+(st.mi+1)+'/6';})():skaters.filter(s=>s.alive).length+' LEFT');
   const zt=gameMode==='story'&&storyRun?(storyRun.fight?'TAKE THEM DOWN · '+storyRun.fight.left+' LEFT':(storyStep()?storyLabel(storyStep()).toUpperCase()+((storyStep().t==='skate'||storyStep().t==='tw'||storyStep().t==='collect'||storyStep().t==='gspots')?' '+storyRun.prog+'/'+(storyStep().n||(storyStep().spots||[]).length):''):'')):ugOf(p)>=0?(D(p.ugFrom?p.ugFrom.x:0,p.ugFrom?p.ugFrom.y:0,zone.cx,zone.cy)>zone.r?'THE STATIC IS ABOVE YOU':UGL[ugOf(p)].name):zone.state==='wait'?'STATIC MOVES IN '+fmt(zone.wait-zone.t):zone.state==='shrink'?'THE STATIC IS CLOSING':'NOWHERE LEFT TO RUN';setT('zoneTxt',zt);
-  for(let i=0;i<3;i++){const b=$('w'+i);let label,cls='';if(i===0)label='FISTS';else{const w=p.weps[i-1];if(w){label=RAR_N[w.r].slice(0,1)+(w.r?' ':'')+pwName(w.type).toUpperCase();if(w.r)label=WEP[w.type].name.toUpperCase();}else{label='EMPTY';cls='empty';}}
+  for(let i=0;i<3;i++){const b=$('w'+i);let label,cls='';if(i===0)label='FISTS';else{const w=p.weps[i-1];if(w){label=RAR_N[w.r].slice(0,1)+(w.r?' ':'')+pwName(w.type).toUpperCase();if(w.r)label=WEP[w.type].name.toUpperCase();if(w.rb)label='RAINBOW SWORD';}else{label='EMPTY';cls='empty';}}
     if(p.cur===i)cls+=' sel';if(b.className!==cls.trim())b.className=cls.trim();if(b.textContent!==label)b.textContent=label;
     const w=i>0?p.weps[i-1]:null;b.style.color=w?RAR_COL[w.r]:'';}
   const w=curWep(p);setT('ammo',w.def.melee?'':(p.reloadT>0?'…':w.w.mag)+' / '+p.ammo);
