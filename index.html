@@ -6715,10 +6715,13 @@ function npcSheet(n){sheetNpc=n;const d=n.offer;const place=d.id==='reach'?'some
 function cowSheet(){sheetNpc=null;let h=`<h3>COWTOWN SKATEBOARDS</h3><p class="line">“Board's on us. Rep's on you. Pick a job.”</p>`;
   if(!offers.length)h+='<p>No more jobs right now. Check back after you finish one.</p>';
   offers.forEach((d,i)=>{h+=`<div class="offer"><div><b style="font-family:var(--fp);font-size:11px;color:var(--sun)">${esc(d.title)}</b><br>${esc(mDesc({def:d,place:{name:'a marked spot'},stage:'pickup',giver:COW}))}<br><span class="rw">${d.rep} REP</span></div><button class="pbtn" data-a="take" data-i="${i}">TAKE</button></div>`;});
+  /* owner: armor for sale at Cowtown */h+=`<p class="line" style="margin-top:8px">GEAR</p>`;for(const[t,nm,pr]of[[1,'Cowtown Shirt',25],[2,'Knee Pads',45]])h+=`<div class="offer"><div><b style="font-family:var(--fp);font-size:11px;color:var(--sun)">${nm}</b><br>Armor · soaks up ${ARM[t]} damage</div><button class="pbtn" data-a="buyArm" data-t="${t}" data-p="${pr}">$${pr}</button></div>`;
   h+=`<div class="row"><button class="pbtn ghost" data-a="close">DONE</button></div>`;sheetOpen(h);}
+function buyArmor(t,pr){const p=player;if(!p)return false;const m=ARM[t];if(p.armorMax>m&&p.armor>=m){toast('You already have better armor on.');return false;}if(p.armorMax===m&&p.armor>=m-1){toast('Your armor is already full.');return false;}if(!spend(pr))return false;p.armorMax=Math.max(p.armorMax,m);p.armor=Math.max(p.armor,m);floatText(p.x,p.y-50,ARMOR_N[t].toUpperCase()+' ON','#4fc3f7');sfx('ok',0.5);return true;}
 sheet.addEventListener('pointerdown',e=>e.stopPropagation());
 sheet.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
   if(a==='snext'){if(storyRun&&storyRun.dlg)storyRun.dlg();return;}
+  if(a==='buyArm'){buyArmor(+b.dataset.t,+b.dataset.p);return;}
   if(a==='smenu'){showModes();return;}
   if(a==='close')sheetClose();
   else if(a&&a.startsWith('rm_')){romAct(a.slice(3));}
@@ -8600,7 +8603,7 @@ function pizzaMenu(){sheetMenu('PIZZA TRUCK','"Hot slice, fresh out the oven."',
 function tacoMenu(){sheetMenu('TACO TRUCK','"Fresh off the plancha, homie."',[{name:'Street tacos',sub:'+30 health',btn:'$6',fn:()=>{if(spend(6)){player.hp=Math.min(100,player.hp+30);floatText(player.x,player.y-50,'TACO TIME','#ffd23d');tacoMenu();}}}]);}
 function eloteMenu(){sheetMenu('ELOTE CART','"Mayo, cotija, chile, lime. Trust."',[{name:'Elote',sub:'+25 health',btn:'$5',fn:()=>{if(spend(5)){player.hp=Math.min(100,player.hp+25);floatText(player.x,player.y-50,'SO GOOD','#ffd23d');eloteMenu();}}}]);}
 function iceMenu(){sheetMenu('ICE CREAM CART','"Too hot out there, mijo."',[{name:'Ice cream cone',sub:'+25 health',btn:'$5',fn:()=>{if(spend(5)){player.hp=Math.min(100,player.hp+25);floatText(player.x,player.y-50,'BRAIN FREEZE','#bfe7f5');iceMenu();}}}]);}
-function ticketMenu(){sheetMenu('HORNY DEVIL STADIUM','Game tonight. Seats still open.',[{name:'Game ticket',sub:'Watch a drive',btn:'$40',fn:()=>{if(spend(40)){sheetClose();mgOpen('touchdown',{title:'GAME NIGHT'});}}}]);}
+function ticketMenu(){sheetMenu('HORNY DEVIL STADIUM','Game tonight. Seats still open.',[{name:'Game ticket',sub:'Watch a drive',btn:'$40',fn:()=>{if(spend(40)){sheetClose();mgOpen('touchdown',{title:'GAME NIGHT'});}}},/* owner: Football Pads (armor) from the ticket guy */{name:'Football Pads',sub:'Armor · soaks up 80 damage',btn:'$60',fn:()=>{if(buyArmor(3,60))sheetClose();}}]);}
 function chrisTalk(n){CINE.nextP=n.P||CHRIS_P;CINE.nextN='Chris';if(gameMode==='story'&&storyRun&&!store.get('tsr_chris',0)){const T=store.get('tsr_chrisT',{});T[storyRun.k]=(T[storyRun.k]||0)+1;store.set('tsr_chrisT',T);if(PLAY_KEYS.every(k=>(T[k]||0)>=2))unlockChar('chris','tsr_chris','CHRIS');}const q=CHRIS_BY[meK()]&&Math.random()<0.75?pick(CHRIS_BY[meK()]):pick(CHRIS_LINES);let h=`<p class="who2">CHRIS</p><p class="say">"${esc(q)}"</p><div class="row">`;if(gameMode==='story')h+=`<button class="pbtn" data-a="chris5">GIVE $5</button>`;h+=`<button class="pbtn ghost" data-a="close">THANKS, CHRIS</button></div>`;sheetOpen(h);n.face=player.x<n.x?-1:1;}
 /* ---- NPC social life ---- */
 const SOC_TXT={high5:['Up top!','Ayyy!','Bro!'],hug:['Missed you!','Aww','Bring it in'],argue:['You owe me $20!','That\'s MY parking spot','Ugh, whatever'],eat:['*munch*','So good','Mmm']};
