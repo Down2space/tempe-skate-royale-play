@@ -20062,6 +20062,15 @@ function mesillaGround(g,T,F,E,T2,speck,solid,block){g.save();g.beginPath();g.re
       const E=(x,y,rx,ry,c)=>{q.fillStyle=c;q.beginPath();q.ellipse(x,y,rx,ry,0,0,TAU);q.fill();};E(6,chh-19,6,18,'#14281a');E(6,chh-19,5,17,'#24502c');E(4.6,chh-21,3,14,'#2e6436');E(4,chh-25,1.4,8,'#3e7c42');
       for(let k=0;k<10;k++)q.fillRect(2+(k*7)%8,chh-34+k*3,1,1);return cv;};
       for(const[sx,sy]of[[1446,606],[1446,566],[1534,606],[1534,566]]){palms.push({x:X+sx,y:Y+sy,s:cyp(),ox:6,oy:40});solid(X+sx-2,Y+sy-3,4,3);}}
+    /* owner: purple + white flower borders along the outer edges of the four lawns */{const fr=rng0(7717),fl=(x,y)=>{const c=fr()<0.5?(fr()<0.5?'#a86bd8':'#8a4ac0'):'#f4f4f0';f(x-1,y,3,1,c);f(x,y-1,1,3,c);f(x,y,1,1,fr()<0.5?'#ffd23d':'#f8e8a0');if(fr()<0.4)f(x+(fr()<0.5?-1:1),y+2,1,2,'#3e7a2c');};
+      const L=1402,Rr=1578,T0=510,B0=678;const row=(x1,y1,x2,y2)=>{const n=Math.max(2,Math.round(Math.hypot(x2-x1,y2-y1)/4));for(let i=0;i<=n;i++){const t=i/n;fl(Math.round(x1+(x2-x1)*t+(fr()-0.5)*2),Math.round(y1+(y2-y1)*t+(fr()-0.5)*3));if(fr()<0.6)fl(Math.round(x1+(x2-x1)*t+(fr()-0.5)*3+(x1===x2?(x1<1490?4:-4):0)),Math.round(y1+(y2-y1)*t+(y1===y2?(y1<590?4:-4):0)+(fr()-0.5)*2));}};
+      row(L+3,T0+3,1476,T0+3);row(L+3,T0+3,L+3,580);row(1504,T0+3,Rr-3,T0+3);row(Rr-3,T0+3,Rr-3,580);row(L+3,608,L+3,B0-3);row(L+3,B0-3,1476,B0-3);row(Rr-3,608,Rr-3,B0-3);row(1504,B0-3,Rr-3,B0-3);}
+    /* owner: two white-bark trees in the middle of the bottom lawns */{const wbt=v=>{const cw=40,chh=48,cv=document.createElement('canvas');cv.width=cw*2;cv.height=chh*2;cv.hd=2;const q=cv.getContext('2d');q.scale(2,2);const E=(x,y,rx,ry,c)=>{q.fillStyle=c;q.beginPath();q.ellipse(x,y,rx,ry,0,0,TAU);q.fill();};
+      E(20,chh-2,11,3,'rgba(0,0,0,0.22)');q.fillStyle='#6a6a62';q.fillRect(18,chh-24,4,22);q.fillStyle='#f2f1ea';q.fillRect(18.5,chh-24,3,22);q.fillStyle='#dcdad0';q.fillRect(20.5,chh-24,1,22);
+      q.strokeStyle='#e8e6de';q.lineWidth=1.6;q.beginPath();q.moveTo(20,chh-18);q.lineTo(12,chh-28);q.moveTo(20,chh-20);q.lineTo(28,chh-30);q.stroke();q.fillStyle='#2a2a26';for(const[yy,xx]of[[chh-6,19],[chh-11,20],[chh-15,18.6],[chh-20,20.4],[chh-23,19]])q.fillRect(xx,yy,1.5,0.8);
+      for(const[x,y,rx,ry,c]of[[20,18,14,11,'#24582a'],[11,22,8,7,'#2e6a32'],[29,22,8,7,'#2e6a32'],[20,14,11,9,'#3e8a3a'],[14,18,7,6,'#4a9a44'],[26,17,6,5,'#4a9a44'],[18,11,5,4,'#6ab85a'],[25,12,3,3,'#7ac866']])E(x+(v?1:0),y,rx,ry,c);
+      q.fillStyle='#f2f1ea';q.fillRect(19,25,2,4);return cv;};
+      [[1441,646,0],[1539,646,1]].forEach(([tx,ty,v])=>{palms.push({x:X+tx,y:Y+ty,s:wbt(v),ox:20,oy:48});solid(X+tx-2,Y+ty-3,4,3);});}
    const cx=x0+w/2,cy=y0+56;
    /* owner: benches and color squares around the downtown square removed */
    }
@@ -20132,12 +20141,12 @@ function mesillaDecor(g,plant,bush,agave,prickly,F,E,r){const T=TRIPS.cruces,X=T
   const P=(t,x,y,force)=>{if(x<CR_DX+12||x>CR_DX+T.w-12)return;if(nearRail(X+x,Y+y))return;if(!force&&!free(x,y))return;plant(t,X+x,Y+y);};
   // palms under the mountains, along the main street
   // street trees on sidewalks along every road
-  for(const q of CR_R){const h=q[2]>q[3];for(let k=50;k<(h?q[2]:q[3])-20;k+=110){const pts=h?[[q[0]+k,q[1]-12],[q[0]+k+55,q[1]+q[3]+12]]:[[q[0]-12,q[1]+k],[q[0]+q[2]+12,q[1]+k+55]];for(const[x,y]of pts)P(((x+y)/7|0)%3?'mq':'jac',x,y);}}
+  for(const q of CR_R){const h=q[2]>q[3];for(let k=50;k<(h?q[2]:q[3])-20;k+=110){const pts=h?[[q[0]+k,q[1]-12],[q[0]+k+55,q[1]+q[3]+12]]:[[q[0]-12,q[1]+k],[q[0]+q[2]+12,q[1]+k+55]];for(const[x,y]of pts){if(x>1372&&x<1608&&y>480&&y<708)continue;P(((x+y)/7|0)%3?'mq':'jac',x,y);}}}
   // Mesilla Plaza lawns: cottonwood-style shade trees + flowering jacarandas
   [[520,474],[640,474],[720,474],[840,474],[520,584],[640,584],[720,584],[840,584]].forEach((q,i)=>P(i%3===1?'jac':'mq',q[0],q[1],true));
   [[372,556],[444,612]].forEach(q=>P('jac',q[0],q[1],true));
   // downtown square
-  [[1408,514],[1576,514],[1408,676],[1576,676],[1420,560],[1566,560],[1420,640],[1566,640]].forEach(q=>P('pv',q[0],q[1],true));
+  /* owner: no trees in the St. Genevieve block (new white-bark trees are added with the flowers) */
   // pecan trees
   for(let gy=0;gy<3;gy++)for(let gx=0;gx<8;gx++)P('ol',764+gx*46+(gy%2)*14,980+gy*38,true);
   for(let yy=750;yy<866;yy+=24)for(let xx=456;xx<570;xx+=22){if(Math.abs(xx-498)<14||Math.abs(yy-808)<12)continue;P('pv',xx,yy,true);}
