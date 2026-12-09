@@ -20053,6 +20053,7 @@ function mesillaGround(g,T,F,E,T2,speck,solid,block){g.save();g.beginPath();g.re
 
   {const x0=1386,y0=494,w=208,h=200;f(x0,y0,w,h,'#c8b090');for(let yy=y0;yy<y0+h;yy+=10)f(x0,yy,w,1,'#b8a080');for(let xx=x0;xx<x0+w;xx+=10)f(xx,y0,1,h,'#b8a080');
    f(x0+16,y0+16,w-32,h-32,'#5a9a44');speck(X+x0+16,Y+y0+16,w-32,h-32,['#4a8a3a','#6aaa50'],400);f(x0+w/2-10,y0,20,h,'#d8c0a0');f(x0,y0+h/2-10,w,20,'#d8c0a0');
+    /* owner: no walk behind St. Genevieve's: grass from the outer walk to the church */f(x0+w/2-10,y0+16,20,532-(y0+16),'#5a9a44');for(let k=0;k<26;k++)f(x0+w/2-10+(k*7)%20,y0+16+(k*5)%(532-y0-16),1,1,k%2?'#4a8a3a':'#6aaa50');
     /* owner: St. Genevieve's front steps, from the church front down to the walk */for(let k=0;k<8;k+=2){f(1456,604+k,68,2,(k/2)%2?'#bdb9b0':'#cac6bd');f(1456,604+k,68,1,'#a8a49c');}
     /* owner: tall columnar shrubs on both sides of St. Genevieve's */{const cyp=()=>{const cw=12,chh=40,cv=document.createElement('canvas');cv.width=cw*2;cv.height=chh*2;cv.hd=2;const q=cv.getContext('2d');q.scale(2,2);
       q.fillStyle='rgba(0,0,0,0.25)';q.beginPath();q.ellipse(6,chh-1.5,5,1.6,0,0,TAU);q.fill();q.fillStyle='#5a3a22';q.fillRect(5,chh-5,2,4);
@@ -20061,7 +20062,7 @@ function mesillaGround(g,T,F,E,T2,speck,solid,block){g.save();g.beginPath();g.re
       for(const[sx,sy]of[[1446,606],[1446,566],[1534,606],[1534,566]]){palms.push({x:X+sx,y:Y+sy,s:cyp(),ox:6,oy:40});solid(X+sx-2,Y+sy-3,4,3);}}
     /* owner: purple + white flower borders along the outer edges of the four lawns */{const fr=rng0(7717),fl=(x,y)=>{const c=fr()<0.5?(fr()<0.5?'#a86bd8':'#8a4ac0'):'#f4f4f0';f(x-1,y,3,1,c);f(x,y-1,1,3,c);f(x,y,1,1,fr()<0.5?'#ffd23d':'#f8e8a0');if(fr()<0.4)f(x+(fr()<0.5?-1:1),y+2,1,2,'#3e7a2c');};
       const L=1402,Rr=1578,T0=510,B0=678;const row=(x1,y1,x2,y2)=>{const n=Math.max(2,Math.round(Math.hypot(x2-x1,y2-y1)/4));for(let i=0;i<=n;i++){const t=i/n;fl(Math.round(x1+(x2-x1)*t+(fr()-0.5)*2),Math.round(y1+(y2-y1)*t+(fr()-0.5)*3));if(fr()<0.6)fl(Math.round(x1+(x2-x1)*t+(fr()-0.5)*3+(x1===x2?(x1<1490?4:-4):0)),Math.round(y1+(y2-y1)*t+(y1===y2?(y1<590?4:-4):0)+(fr()-0.5)*2));}};
-      row(L+3,T0+3,1476,T0+3);row(L+3,T0+3,L+3,580);row(1504,T0+3,Rr-3,T0+3);row(Rr-3,T0+3,Rr-3,580);row(L+3,608,L+3,B0-3);row(L+3,B0-3,1476,B0-3);row(Rr-3,608,Rr-3,B0-3);row(1504,B0-3,Rr-3,B0-3);}
+      row(L+3,T0+3,Rr-3,T0+3);row(L+3,T0+3,L+3,580);row(Rr-3,T0+3,Rr-3,580);row(L+3,608,L+3,B0-3);row(L+3,B0-3,1476,B0-3);row(Rr-3,608,Rr-3,B0-3);row(1504,B0-3,Rr-3,B0-3);}
     /* owner: two white-bark trees in the middle of the bottom lawns */{const wbt=v=>{const cw=40,chh=48,cv=document.createElement('canvas');cv.width=cw*2;cv.height=chh*2;cv.hd=2;const q=cv.getContext('2d');q.scale(2,2);const E=(x,y,rx,ry,c)=>{q.fillStyle=c;q.beginPath();q.ellipse(x,y,rx,ry,0,0,TAU);q.fill();};
       E(20,chh-2,11,3,'rgba(0,0,0,0.22)');q.fillStyle='#6a6a62';q.fillRect(18,chh-24,4,22);q.fillStyle='#f2f1ea';q.fillRect(18.5,chh-24,3,22);q.fillStyle='#dcdad0';q.fillRect(20.5,chh-24,1,22);
       q.strokeStyle='#e8e6de';q.lineWidth=1.6;q.beginPath();q.moveTo(20,chh-18);q.lineTo(12,chh-28);q.moveTo(20,chh-20);q.lineTo(28,chh-30);q.stroke();q.fillStyle='#2a2a26';for(const[yy,xx]of[[chh-6,19],[chh-11,20],[chh-15,18.6],[chh-20,20.4],[chh-23,19]])q.fillRect(xx,yy,1.5,0.8);
