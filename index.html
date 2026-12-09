@@ -4972,7 +4972,7 @@ function spawnTripPeople0(){const T=TRIPS;const mkN=(x,y,P,o)=>{const n=Object.a
   ['SUN','CONSCIOUS','HEART','BRAIN','VOID CHAPEL'].forEach((nm,i)=>{const b=buildings.find(b=>b.name===nm);if(!b)return;mkN(nm==='VOID CHAPEL'?b.x+b.w/2:b.x+b.w*0.72,nm==='VOID CHAPEL'?b.y+22:b.y+b.h*0.55,Object.assign({},npcCfg(690+i),{voidBeing:true,vseed:i}),{fixed:true,fractal:10+i,vseed:i,name:nm.charAt(0)+nm.slice(1).toLowerCase()+' Keeper',sqNpc:true,lines:PSY_LINES[nm]});});
   {const b=buildings.find(b=>b.name==='COMEDY TENT');if(b){mkN(b.x+70,b.y+30,Object.assign({},npcCfg(760),{id:'comic',top:'tee',shirt:'#ffffff',shirtD:'#d8d8e0',print:'rwstripe'}),{fixed:true,band:'mic',comic:true,name:'Open Mic Comic'});for(let i=0;i<10;i++)mkN(b.x+28+(i%5)*30,b.y+52+Math.floor(i/5)*14,npcCfg(770+i),{fixed:true,fan:true});}}
   vendor(T.psych,770,906,'THE ORACLE',Object.assign({},npcCfg(680),{id:'oracle',skin:'#c46bff',skinD:'#6a2a8a',shirt:'#14102a',shirtD:'#0a0818',print:null,eyewear:'shades'}));{const o=npcs.find(n=>n.clerk==='THE ORACLE');if(o){o.voidBeing=true;o.vseed=2;o.P=Object.assign({},o.P,{voidBeing:true,vseed:2});}}
-  /* owner: a local hanging out in front of St. Genevieve's */{const q=freeNear(T.cruces.x0+1168,T.cruces.y0+620);mkN(q.x,q.y,Object.assign({},REG_NPC.cruces(9),{tkFix:'crChurch'}),{fixed:true,civ:true});}
+  /* owner: a local hanging out in front of St. Genevieve's */{const q=freeNear(T.cruces.x0+1246,T.cruces.y0+686);mkN(q.x,q.y,Object.assign({},REG_NPC.cruces(9),{tkFix:'crChurch'}),{fixed:true,civ:true});}
   nmLocalize();}
 let sqPending=null;
 function sqTalk(n){sqPending=n;CINE.nextP=n.P;CINE.nextN=n.name;const Q=n.sq;let h=`<p class="who2">${esc(n.name.toUpperCase())}</p>`;
