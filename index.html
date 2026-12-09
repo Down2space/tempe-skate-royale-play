@@ -3226,8 +3226,9 @@ function tripDyn(g,inV,tm,phase){const T=tripOf(camFocus());if(!T)return;
   if(gameMode==='story'){const H2=tripHome(T);
     if(phase==='under'&&inV(H2.x,H2.y,60)){const pu=0.5+0.5*Math.sin(tm*4);g.fillStyle=`rgba(255,194,61,${0.16+0.1*pu})`;g.beginPath();g.ellipse(H2.x,H2.y,17,8,0,0,TAU);g.fill();
       g.strokeStyle='#14101a';g.lineWidth=3;g.beginPath();g.ellipse(H2.x,H2.y,13+pu*2,6+pu,0,0,TAU);g.stroke();g.strokeStyle='#ffc23d';g.lineWidth=1.3;g.stroke();
-      g.fillStyle='#14101a';g.fillRect(H2.x-19,H2.y-38,38,11);g.fillStyle='#ffc23d';g.fillRect(H2.x-18,H2.y-37,36,9);g.fillStyle='#14101a';g.fillRect(H2.x-0.5,H2.y-27,1,14);
-      g.font='5px Silkscreen, monospace';g.textAlign='center';g.fillText(H2.lbl,H2.x,H2.y-30.5);}
+      /* owner: in Las Cruces the BUS HOME sign sits on the bus shelter roof */const roof=T.id==='cruces',sx=roof?T.x0+43:H2.x,sy=roof?T.y0+722:H2.y-38;
+      g.fillStyle='#14101a';g.fillRect(sx-19,sy,38,11);g.fillStyle='#ffc23d';g.fillRect(sx-18,sy+1,36,9);if(!roof){g.fillStyle='#14101a';g.fillRect(H2.x-0.5,H2.y-27,1,14);}else{g.fillStyle='#14101a';g.fillRect(sx-14,sy+11,2,3);g.fillRect(sx+12,sy+11,2,3);}
+      g.fillStyle='#14101a';g.font='5px Silkscreen, monospace';g.textAlign='center';g.fillText(H2.lbl,sx,sy+7.5);}
     if(phase==='over'&&player&&!inV(H2.x,H2.y,-10)){const vx=cam.x,vy=cam.y,cxm=vx+VW/2,cym=vy+VH/2;const a=Math.atan2(H2.y-cym,H2.x-cxm);const ex=clamp(cxm+Math.cos(a)*VW,vx+18,vx+VW-18),ey=clamp(cym+Math.sin(a)*VH,vy+18,vy+VH-30);
       g.save();g.translate(ex,ey);g.rotate(a);g.fillStyle='#14101a';g.beginPath();g.moveTo(6,0);g.lineTo(-4,-4.5);g.lineTo(-4,4.5);g.fill();g.fillStyle='#ffc23d';g.beginPath();g.moveTo(4.5,0);g.lineTo(-2.5,-3);g.lineTo(-2.5,3);g.fill();g.restore();
       g.font='4px Silkscreen, monospace';g.textAlign='center';g.fillStyle='#14101a';g.fillText('HOME',ex+0.5,ey+9.5);g.fillStyle='#ffc23d';g.fillText('HOME',ex,ey+9);}}
@@ -20065,10 +20066,10 @@ function mesillaGround(g,T,F,E,T2,speck,solid,block){g.save();g.beginPath();g.re
    /* owner: a real Interstate 10 shield on a post, standing up so you can walk behind it */
    {const SW=28,SH=50,cv=document.createElement('canvas');cv.width=SW*2;cv.height=SH*2;cv.hd=2;const q=cv.getContext('2d');q.scale(2,2);
     q.fillStyle='rgba(0,0,0,0.25)';q.fillRect(11,SH-2,7,2);q.fillStyle='#6a6a72';q.fillRect(13,22,3,SH-23);q.fillStyle='#9a9aa2';q.fillRect(13,22,1,SH-23);
-    const shield=(o,c)=>{q.fillStyle=c;q.beginPath();q.moveTo(2+o,4+o);q.quadraticCurveTo(8,1+o*0.6,14,4+o);q.quadraticCurveTo(20,1+o*0.6,26-o,4+o);q.lineTo(26-o,12);q.quadraticCurveTo(26-o,22-o*0.3,14,28-o);q.quadraticCurveTo(2+o,22-o*0.3,2+o,12);q.closePath();q.fill();};
-    shield(0,'#14101a');shield(1,'#ffffff');shield(2.2,'#1e4aa8');
-    q.save();shield(2.2,'#1e4aa8');q.clip();q.fillStyle='#c0392b';q.fillRect(0,0,SW,10);q.fillStyle='#ffffff';q.fillRect(0,10,SW,1);q.restore();
-    q.fillStyle='#ffffff';q.font='bold 3px sans-serif';q.textAlign='center';q.fillText('INTERSTATE',14,8.6);q.font='bold 10px sans-serif';q.fillText('10',14,21);
+    const shield=(k,c)=>{q.save();q.translate(14,15);q.scale(k,k);q.translate(-14,-15);q.fillStyle=c;q.beginPath();q.moveTo(1.5,2);q.quadraticCurveTo(14,7.5,26.5,2);q.quadraticCurveTo(28,8,26.5,13);q.quadraticCurveTo(25,24.5,14,29);q.quadraticCurveTo(3,24.5,1.5,13);q.quadraticCurveTo(0,8,1.5,2);q.closePath();q.fill();q.restore();};
+    shield(1,'#14101a');shield(0.92,'#ffffff');shield(0.84,'#1e4aa8');
+    q.save();q.translate(14,15);q.scale(0.84,0.84);q.translate(-14,-15);q.beginPath();q.moveTo(1.5,2);q.quadraticCurveTo(14,7.5,26.5,2);q.quadraticCurveTo(28,8,26.5,13);q.quadraticCurveTo(25,24.5,14,29);q.quadraticCurveTo(3,24.5,1.5,13);q.quadraticCurveTo(0,8,1.5,2);q.closePath();q.clip();q.fillStyle='#c0392b';q.fillRect(0,0,SW,11.5);q.fillStyle='#ffffff';q.fillRect(0,11.5,SW,1.2);q.restore();
+    q.fillStyle='#ffffff';q.textAlign='center';q.font='bold 3px sans-serif';q.fillText('INTERSTATE',14,10.2);q.font='bold 11px sans-serif';q.fillText('10',14,23.5);
     palms.push({x:X+380,y:Y+1030,s:cv,ox:SW/2,oy:SH});solid(X+378,Y+1027,5,4);}}
   // --- pecan orchard + vineyard ---
   {f(744,958,400,140,'#7a6a4a');for(let yy=958;yy<1098;yy+=8)f(744,yy,400,3,'#6a5a3a');f(744,1094,400,5,'#5aa8c8');solid(X+744,Y+1094,400,5,{water:1});}
