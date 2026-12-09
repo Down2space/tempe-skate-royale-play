@@ -3432,7 +3432,7 @@ function floorStyle(g,b){const st=FLOOR_STYLE[b.name]||(b.kind==='house'?'wood':
   else if(st==='stage'){planks('#5a4a3a','#4e4032','#2e2418',30);}
   return true;}
 /* ---- trip ground detail (drawn right after each map's base fill) ---- */
-function tripLamp(g,x,y,snow){g.fillStyle='rgba(0,0,0,0.25)';g.fillRect(x-1,y,4,2);g.fillStyle='#5a5a64';g.fillRect(x,y-14,1,14);g.fillStyle='#3a3a42';g.fillRect(x+1,y-14,1,14);g.fillStyle='#5a5a64';g.fillRect(x,y-15,5,1);g.fillStyle='#e8e2c8';g.fillRect(x+3,y-15,3,2);if(snow){g.fillStyle='#ffffff';g.fillRect(x-1,y-16,7,1);}lamps.push({x,y});}
+function tripLamp(g,x,y,snow){g.fillStyle='rgba(0,0,0,0.25)';g.fillRect(x-1,y,4,2);/* owner: the standing lamp sprite draws the pole and bulb; no second baked bulb halfway down */lamps.push({x,y,snow});}
 /* ---- SALT LAKE CITY in summer: Wasatch range with two big front mountains (one hides a cave), a street grid, the Capitol, Temple Square, a riverside park, and Utah Lake ---- */
 const SLC_DX=216;
 const SLC_MTN_L=[[585,206],[618,132],[648,92],[690,26],[722,64],[758,70],[798,126],[840,208]];
