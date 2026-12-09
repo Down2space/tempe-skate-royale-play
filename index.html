@@ -4481,25 +4481,21 @@ function basilicaArt(g,W0,H0){g.save();g.scale(W0/168,H0/190);const f=(x,y,w,h,c
     g.fillStyle=BRD;g.beginPath();g.moveTo(tx+3,by+24);g.lineTo(tx+tw/2,by+6);g.lineTo(tx+tw-3,by+24);g.fill();g.fillStyle=BR;g.beginPath();g.moveTo(tx+3,by+24);g.lineTo(tx+tw/2,by+6);g.lineTo(tx+tw/2,by+24);g.fill();
     f(tx+tw/2-1,by,2,9,'#e8e0c8');f(tx+tw/2-4,by+3,8,2,'#e8e0c8');}
   g.restore();}
-/* owner: St. Genevieve's as it stood in 1967, in the game's forced perspective: roofs seen from above (nave + two hipped tower roofs with crosses),
-   the white stucco front below with louvered belfries, round windows, a gable with a cross and pointed wooden doors; steps on the facade strip */
-function stgenArt(g,W,H){const f=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);};const tri=(a,b,c,col)=>{g.fillStyle=col;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineTo(c[0],c[1]);g.closePath();g.fill();};
-  const WL='#eeede8',WD='#d0cec6',OL='#8e8a82',WOOD='#b4783c',WOODD='#6a4020',DK='#2e2e36';
-  f(0,0,W,H,'#5a9a44');for(let i=0;i<90;i++)f((i*37)%W,(i*23)%20,1,1,i%2?'#4a8a3a':'#6aaa50');/* lawn shows around the towers */
-  /* nave roof from above */const fy=Math.round(H*0.6),tw0=Math.round(W*0.27),nx=tw0-1,nw=W-2*nx;f(nx,0,nw,fy+2,'#5a3a2a');f(nx+1,1,nw/2-1,fy,'#9a6a4e');f(nx+nw/2,1,nw/2-1,fy,'#7a4e38');f(nx+nw/2-0.5,1,1,fy,'#c8946e');for(let yy=4;yy<fy+1;yy+=4){f(nx+1,yy,nw-2,1,'rgba(0,0,0,0.12)');}
-  /* white front */f(0,fy,W,H-fy,WL);
-  /* center bay: gable + cross, round windows, main door */const cx=W/2;tri([nx-1,fy+6],[cx,fy-5],[nx+nw+1,fy+6],OL);tri([nx+1,fy+6],[cx,fy-3],[nx+nw-1,fy+6],WL);f(cx-0.5,fy-12,1,8,'#ffffff');f(cx-2,fy-10,4,1,'#ffffff');
-  f(cx-1,fy+1,2,2,DK);f(nx,fy+7,nw,1,WD);f(cx-2,fy+10,4,4,OL);f(cx-1.5,fy+10.5,3,3,DK);
-  const dt=fy+Math.round((H-fy)*0.55);f(cx-4,dt,8,H-dt,OL);f(cx-3,dt+1,6,H-dt-1,WOOD);f(cx-3,dt+1,6,3,'#4a3a30');f(cx-0.5,dt+4,1,H-dt-4,WOODD);f(cx-2,dt-1,4,1,OL);f(cx-1,dt-2,2,1,OL);
-  /* towers: hipped roofs from above + cross, white faces with louvered belfries, round window, pointed door */
-  for(const tx of[0,W-tw0]){const tw=tw0,tc=tx+tw/2,ry=fy-16;
-    f(tx,fy-1,tw,H-fy+1,WL);f(tx+tw-1,fy-1,1,H-fy+1,WD);f(tx,fy-1,1,H-fy+1,OL);
-    f(tx-1,ry-1,tw+2,17,'#4a2e22');tri([tx,ry],[tx+tw,ry],[tc,ry+8],'#a8735a');tri([tx,ry],[tx,ry+15],[tc,ry+8],'#8a5a42');tri([tx+tw,ry],[tx+tw,ry+15],[tc,ry+8],'#6e4432');tri([tx,ry+15],[tx+tw,ry+15],[tc,ry+8],'#7e5038');
-    f(tc-0.5,ry+1,1,8,'#ffffff');f(tc-2,ry+3,4,1,'#ffffff');
-    for(const bx of[tc-4,tc+1]){f(bx,fy+1,3,5,OL);f(bx+0.5,fy+1.5,2,4.5,'#7a5032');f(bx+0.5,fy+3,2,0.6,'#b0844e');f(bx+0.5,fy+4.6,2,0.6,'#b0844e');}
-    f(tx,fy+8,tw,1,WD);f(tc-1.5,fy+11,3,3,OL);f(tc-1,fy+11.5,2,2,DK);f(tc-3,fy+10,6,1,WD);
-    f(tc-2.5,H-9,5,9,OL);f(tc-2,H-8,4,8,WOOD);f(tc-1,H-10,2,1,OL);}
-}
+/* owner: the modern St. Genevieve's, in forced perspective: flat cream roofs (two tall block towers + lower center), cream stucco towers with tall
+   narrow teal windows, a recessed peach center with white columns, a balcony rail and teal glass doors, and a tall white cross out front */
+function stgenArt(g,W,H){const f=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);};
+  const CR='#ece4d2',CRD='#d4cab4',CRL='#f6f0e2',OL='#a89e8a',PE='#e2ae94',TEAL='#4aa8a8',TEALD='#2a7880';
+  f(0,0,W,H,'#5a9a44');for(let i=0;i<90;i++)f((i*37)%W,(i*23)%12,1,1,i%2?'#4a8a3a':'#6aaa50');
+  const fy=Math.round(H*0.55),tw=Math.round(W*0.27),cx=W/2;
+  /* lower center roof from above */f(tw-2,8,W-2*tw+4,fy-6,OL);f(tw-1,9,W-2*tw+2,fy-8,'#d8d0bc');for(let yy=13;yy<fy;yy+=5)f(tw,yy,W-2*tw,1,'rgba(0,0,0,0.05)');f(cx-3,14,6,4,'#b8b0a0');
+  /* recessed center front */const ct=fy+3;f(tw,ct,W-2*tw,H-ct,PE);f(tw,ct,W-2*tw,3,CR);f(tw,ct+3,W-2*tw,1,CRD);
+  for(let k=0;k<4;k++){const px=tw+3+k*((W-2*tw-6)/3);f(px-1,ct+4,2.4,H-ct-4,CRL);f(px+1,ct+4,0.6,H-ct-4,CRD);}
+  const ry=ct+Math.round((H-ct)*0.42);f(tw,ry,W-2*tw,1,'#8a8a8a');for(let x=tw+1;x<W-tw;x+=2)f(x,ry,0.6,4,'#9a9a9a');f(tw,ry+4,W-2*tw,1,'#9a9a9a');
+  /* tall towers: flat roofs from above + cream fronts with narrow teal windows */
+  for(const tx of[0,W-tw]){f(tx,0,tw,fy+1,OL);f(tx+1,1,tw-2,fy-1,'#e6dfcf');f(tx+1,1,tw-2,1,CRL);f(tx+tw-3,2,2,fy-2,'#d8d0bc');
+    f(tx,fy,tw,H-fy,CR);f(tx+(tx?0:tw-2),fy,2,H-fy,CRD);f(tx,fy,tw,1,CRL);const wx=tx+Math.round(tw/2)-1;f(wx-0.5,fy+4,3,H-fy-6,OL);f(wx,fy+5,2,H-fy-7,TEAL);for(let yy=fy+8;yy<H-2;yy+=4)f(wx,yy,2,0.6,TEALD);}
+  f(tw-1,fy+14,2,3,'#5a5048');
+  /* tall white cross out front */f(cx-1.5,fy-18,3,H-fy+18,'#a8a090');f(cx-1,fy-18,2,H-fy+18,'#ffffff');f(cx-7,fy-11,14,3,'#a8a090');f(cx-6.5,fy-10.5,13,2,'#ffffff');}
 /* ---- Las Cruces bus shelter: shade on the ground, roof hides when you walk under ---- */
 const CR_MASS=[[[405, 224], [454, 108], [488, 124], [516, 112], [529, 139], [557, 100], [585, 124], [612, 100], [640, 116], [667, 108], [695, 93], [722, 116], [764, 100], [819, 85], [860, 147], [902, 224]],[[1067, 224], [1108, 131], [1163, 77], [1205, 116], [1246, 139], [1280, 116], [1315, 131], [1356, 116], [1398, 100], [1453, 77], [1494, 93], [1535, 147], [1563, 224]]],CR_TRAILS=[[[450, 224], [490, 180], [509, 131], [557, 158], [591, 150], [640, 147], [695, 178], [777, 158], [805, 150], [840, 224]],[[1122, 224], [1140, 180], [1163, 100], [1143, 178], [1184, 154], [1246, 193], [1315, 201], [1384, 178], [1453, 116], [1494, 147], [1556, 224]]],CR_SUM=[[509, 131], [1163, 100], [1453, 116]];
 function crFoothills(g,T,X,Y,f,e,solid,T2,r){const base=224;
@@ -5139,9 +5135,10 @@ function placeHatches(g){for(const L of UGL){const B=buildings.find(b=>b.name===
   F(hx-8,hy-7,16,14,'#14101a');F(hx-7,hy-6,14,12,'#6a7076');F(hx-7,hy-6,14,1,'#9aa0a6');for(let i=-5;i<6;i+=3)F(hx-6,hy+i,12,1,'#4a5056');F(hx-2,hy-1,4,3,L.c);F(hx+4,hy-5,2,2,L.c);
   hatches.push({x:hx,y:hy,L,hatch:true});}}
 function makeFacade(b){const c=mk(b.w,FH),g=c.getContext('2d');const F=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h);};
-  if(b.style==='stgen'){/* owner: St. Genevieve's walls and doors run all the way down (steps sit on the ground out front) */const WL='#eeede8',WD='#d0cec6',OL='#8e8a82',WOOD='#b4783c',WOODD='#6a4020',W=b.w,cx=W/2;b.wins=[];
-    const tw0=Math.round(W*0.27);F(0,0,W,FH,WL);F(tw0-1,0,1,FH,WD);F(W-tw0,0,1,FH,WD);F(0,0,1,FH,OL);F(W-1,0,1,FH,OL);F(0,FH-1,W,1,OL);
-    F(cx-4,0,8,FH,OL);F(cx-3,0,6,FH-1,WOOD);F(cx-0.5,0,1,FH-1,WOODD);for(const tc of[tw0/2,W-tw0/2]){F(tc-2.5,0,5,FH,OL);F(tc-2,0,4,FH-1,WOOD);}return c;}
+  if(b.style==='stgen'){/* owner: modern St. Genevieve's: cream towers with their teal windows run down, teal glass doors in the peach center, the cross reaches the ground */const CR='#ece4d2',CRD='#d4cab4',PE='#e2ae94',TEAL='#4aa8a8',TEALD='#2a7880',OL='#a89e8a',W=b.w,cx=W/2,tw=Math.round(W*0.27);b.wins=[];
+    F(0,0,W,FH,PE);for(const tx of[0,W-tw]){F(tx,0,tw,FH,CR);F(tx+(tx?0:tw-2),0,2,FH,CRD);const wx=tx+Math.round(tw/2)-1;F(wx-0.5,0,3,FH-3,OL);F(wx,0,2,FH-4,TEAL);}
+    for(let k=0;k<3;k++){const dx=tw+3+k*((W-2*tw-6)/3)+1.5;F(dx,1,7,FH-1,OL);F(dx+0.5,1.5,6,FH-1.5,TEAL);F(dx+3,1.5,0.6,FH-1.5,TEALD);F(dx+0.5,1.5,6,1,'#8ad0d0');}
+    F(cx-1.5,0,3,FH,'#a8a090');F(cx-1,0,2,FH,'#ffffff');F(0,FH-1,W,1,OL);return c;}
   const base=b.fac||shade(b.roof,0.3);F(0,0,b.w,FH,base);const r=rng0(b.x*3+b.y*7);
   if(b.brick){for(let y=1;y<FH;y+=3){F(0,y,b.w,1,shade(base,-0.14));for(let x=((y/3|0)%2)*3;x<b.w;x+=6)F(x,y-2,1,2,shade(base,-0.12));}}
   else{for(let i=0;i<b.w*FH/5;i++)F(r()*b.w|0,r()*FH|0,1,1,shade(base,(r()-0.5)*0.14));}
