@@ -4481,25 +4481,24 @@ function basilicaArt(g,W0,H0){g.save();g.scale(W0/168,H0/190);const f=(x,y,w,h,c
     g.fillStyle=BRD;g.beginPath();g.moveTo(tx+3,by+24);g.lineTo(tx+tw/2,by+6);g.lineTo(tx+tw-3,by+24);g.fill();g.fillStyle=BR;g.beginPath();g.moveTo(tx+3,by+24);g.lineTo(tx+tw/2,by+6);g.lineTo(tx+tw/2,by+24);g.fill();
     f(tx+tw/2-1,by,2,9,'#e8e0c8');f(tx+tw/2-4,by+3,8,2,'#e8e0c8');}
   g.restore();}
-/* owner: St. Genevieve's (Las Cruces): red-brick church fronted by two bell towers with tall French spires, gable with a round window, pointed windows, arched doors */
+/* owner: St. Genevieve's as it stood in 1967: white stucco, two square towers with low brown hipped roofs and crosses, louvered pointed belfry openings, round windows, gable with a cross, pointed wooden doors, wide steps */
 function stgenArt(g,W0,H0){g.save();g.scale(W0/104,H0/112);const f=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);};
-  const BR='#a8523a',BRD='#86402c',BRL='#bc6446',TR='#e8dcc4',SL='#4a5058',SLD='#363b42';
-  const brick=(x,y,w,h,c)=>{f(x,y,w,h,c);for(let yy=y+3;yy<y+h;yy+=3){f(x,yy,w,1,shade(c,-0.16));for(let xx=x+((yy-y)/3%2)*3;xx<x+w;xx+=6)f(xx,yy-2,1,2,shade(c,-0.12));}};
-  const parch=(cx,top,w,h,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(cx-w/2,top+h);g.lineTo(cx-w/2,top+w*0.55);g.quadraticCurveTo(cx-w/2,top,cx,top-w*0.15);g.quadraticCurveTo(cx+w/2,top,cx+w/2,top+w*0.55);g.lineTo(cx+w/2,top+h);g.closePath();g.fill();};
+  const WL='#ecebe6',WD='#d2d0c8',OL='#9a968e',RF='#8a5a42',RFD='#6a4232',WOOD='#b4783c',WOODD='#7a4a22',DK='#3a3a42';
+  const parch=(cx,top,w,h,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(cx-w/2,top+h);g.lineTo(cx-w/2,top+w*0.5);g.quadraticCurveTo(cx-w/2,top+w*0.05,cx,top-w*0.25);g.quadraticCurveTo(cx+w/2,top+w*0.05,cx+w/2,top+w*0.5);g.lineTo(cx+w/2,top+h);g.closePath();g.fill();};
+  const rnd=(cx,cy,r,c)=>{g.fillStyle=OL;g.beginPath();g.arc(cx,cy,r+1.6,0,TAU);g.fill();g.fillStyle=WL;g.beginPath();g.arc(cx,cy,r+0.9,0,TAU);g.fill();g.fillStyle=c;g.beginPath();g.arc(cx,cy,r,0,TAU);g.fill();};
+  const cross=(cx,top,h)=>{f(cx-0.9,top,1.8,h,'#f4f4f0');f(cx-3.4,top+h*0.28,6.8,1.6,'#f4f4f0');};
   f(0,0,104,112,'#c8b494');
-  /* nave roof behind */f(24,30,56,50,'#5a4038');for(let xx=26;xx<80;xx+=5)f(xx,30,2,50,'#6a4c42');
-  /* center facade + gable */brick(24,60,56,52,BR);g.fillStyle=BRD;g.beginPath();g.moveTo(22,62);g.lineTo(52,38);g.lineTo(82,62);g.fill();g.fillStyle=BR;g.beginPath();g.moveTo(27,62);g.lineTo(52,42);g.lineTo(77,62);g.fill();
-  g.strokeStyle=TR;g.lineWidth=1.6;g.beginPath();g.moveTo(22,62);g.lineTo(52,38);g.lineTo(82,62);g.stroke();f(51,28,2,12,TR);f(47,32,10,2,TR);
-  g.fillStyle=TR;g.beginPath();g.arc(52,54,6,0,TAU);g.fill();g.fillStyle='#2a5ab8';g.beginPath();g.arc(52,54,4.6,0,TAU);g.fill();g.strokeStyle='#e8c040';g.lineWidth=0.7;for(let k=0;k<6;k++){const a=k/6*Math.PI;g.beginPath();g.moveTo(52-Math.cos(a)*4.6,54-Math.sin(a)*4.6);g.lineTo(52+Math.cos(a)*4.6,54+Math.sin(a)*4.6);g.stroke();}
-  f(24,66,56,2,TR);
-  /* doors */parch(52,80,18,32,TR);parch(52,83,14,29,'#4a2a16');f(52,88,1,24,'#2a160a');
-  for(const wx of[36,68]){parch(wx,74,8,22,TR);parch(wx,76,6,19,'#3a6ab8');f(wx-3,85,6,1,'#e8c040');}
-  /* bell towers with tall French spires */for(const tx of[2,74]){const tw=28,cx=tx+tw/2;
-    brick(tx,40,tw,72,BRL);f(tx+tw-3,40,3,72,shade(BRL,-0.18));f(tx-1,66,tw+2,2,TR);f(tx-1,40,tw+2,3,TR);
-    parch(cx,86,8,18,'#3a2418');parch(cx,48,10,14,'#2a1a10');for(let k=0;k<3;k++)f(cx-4,52+k*3,8,1,'#7a5a3a');
-    g.fillStyle=SLD;g.beginPath();g.moveTo(tx-1,40);g.lineTo(cx,6);g.lineTo(tx+tw+1,40);g.fill();g.fillStyle=SL;g.beginPath();g.moveTo(tx-1,40);g.lineTo(cx,6);g.lineTo(cx,40);g.fill();
-    g.strokeStyle='#2a2e34';g.lineWidth=0.6;for(let k=1;k<5;k++){const yy=40-k*7,hw=(tw/2+1)*(1-k*7/34);g.beginPath();g.moveTo(cx-hw,yy);g.lineTo(cx+hw,yy);g.stroke();}
-    f(cx-0.75,0,1.5,8,TR);f(cx-3,2.5,6,1.5,TR);}
+  /* steps */for(let k=0;k<4;k++){f(2,100+k*3,100,3,k%2?'#bdb9b0':'#cac6bd');f(2,100+k*3,100,1,'#a8a49c');}
+  /* center bay + gable */f(33,38,38,62,WL);g.fillStyle=OL;g.beginPath();g.moveTo(31,40);g.lineTo(52,22);g.lineTo(73,40);g.fill();g.fillStyle=WL;g.beginPath();g.moveTo(34,40);g.lineTo(52,25);g.lineTo(70,40);g.fill();cross(52,9,14);
+  rnd(52,34,3.6,DK);f(33,44,38,2,WD);f(33,46,38,1,OL);rnd(52,56,5.2,DK);
+  parch(52,72,16,28,OL);parch(52,73,14,27,WL);parch(52,75,12,25,'#4a3a32');for(let k=0;k<3;k++)f(47+k*4,77,1,8,'#7a6a58');f(46,84,12,1,WL);f(46,85,12,15,WOOD);f(51.6,85,0.8,15,WOODD);f(46,85,12,1,WOODD);
+  /* towers */for(const tx of[3,71]){const tw=30,cx=tx+tw/2;
+    f(tx,26,tw,74,WL);f(tx+tw-2.5,26,2.5,74,WD);f(tx,26,1,74,OL);f(tx-1,52,tw+2,2.4,WD);f(tx-1,54.4,tw+2,1,OL);f(tx-0.5,90,tw+1,1.5,WD);
+    for(const bx of[cx-7,cx+7]){parch(bx,32,9,16,OL);parch(bx,33,7.6,15,RFD);for(let k=0;k<5;k++)f(bx-3.6,36+k*2.6,7.2,1,'#a8784a');}
+    rnd(cx,64,3.8,DK);g.fillStyle=WD;g.beginPath();g.moveTo(cx-7,59);g.lineTo(cx,56);g.lineTo(cx+7,59);g.fill();
+    parch(cx,78,11,22,OL);parch(cx,79,9.4,21,WOOD);f(cx-4.7,88,9.4,0.8,WOODD);
+    /* low hipped brown roof with wide eaves */g.fillStyle=RFD;g.beginPath();g.moveTo(tx-4,27);g.lineTo(tx+6,17);g.lineTo(tx+tw-6,17);g.lineTo(tx+tw+4,27);g.closePath();g.fill();g.fillStyle=RF;g.beginPath();g.moveTo(tx-3,26);g.lineTo(tx+6.5,18);g.lineTo(cx,18);g.lineTo(cx,26);g.closePath();g.fill();f(tx-4,26,tw+8,1.5,'#5a3626');
+    cross(cx,4,14);}
   g.restore();}
 /* ---- Las Cruces bus shelter: shade on the ground, roof hides when you walk under ---- */
 const CR_MASS=[[[405, 224], [454, 108], [488, 124], [516, 112], [529, 139], [557, 100], [585, 124], [612, 100], [640, 116], [667, 108], [695, 93], [722, 116], [764, 100], [819, 85], [860, 147], [902, 224]],[[1067, 224], [1108, 131], [1163, 77], [1205, 116], [1246, 139], [1280, 116], [1315, 131], [1356, 116], [1398, 100], [1453, 77], [1494, 93], [1535, 147], [1563, 224]]],CR_TRAILS=[[[450, 224], [490, 180], [509, 131], [557, 158], [591, 150], [640, 147], [695, 178], [777, 158], [805, 150], [840, 224]],[[1122, 224], [1140, 180], [1163, 100], [1143, 178], [1184, 154], [1246, 193], [1315, 201], [1384, 178], [1453, 116], [1494, 147], [1556, 224]]],CR_SUM=[[509, 131], [1163, 100], [1453, 116]];
