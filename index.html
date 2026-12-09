@@ -4481,25 +4481,25 @@ function basilicaArt(g,W0,H0){g.save();g.scale(W0/168,H0/190);const f=(x,y,w,h,c
     g.fillStyle=BRD;g.beginPath();g.moveTo(tx+3,by+24);g.lineTo(tx+tw/2,by+6);g.lineTo(tx+tw-3,by+24);g.fill();g.fillStyle=BR;g.beginPath();g.moveTo(tx+3,by+24);g.lineTo(tx+tw/2,by+6);g.lineTo(tx+tw/2,by+24);g.fill();
     f(tx+tw/2-1,by,2,9,'#e8e0c8');f(tx+tw/2-4,by+3,8,2,'#e8e0c8');}
   g.restore();}
-/* owner: St. Genevieve's as it stood in 1967: white stucco, two square towers with low brown hipped roofs and crosses, louvered pointed belfry openings, round windows, gable with a cross, pointed wooden doors, wide steps */
-function stgenArt(g,W0,H0){g.save();g.scale(W0/104,H0/112);const f=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);};
-  const WL='#ecebe6',WD='#d2d0c8',OL='#9a968e',RF='#8a5a42',RFD='#6a4232',WOOD='#b4783c',WOODD='#7a4a22',DK='#3a3a42';
-  const parch=(cx,top,w,h,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(cx-w/2,top+h);g.lineTo(cx-w/2,top+w*0.5);g.quadraticCurveTo(cx-w/2,top+w*0.05,cx,top-w*0.25);g.quadraticCurveTo(cx+w/2,top+w*0.05,cx+w/2,top+w*0.5);g.lineTo(cx+w/2,top+h);g.closePath();g.fill();};
-  const rnd=(cx,cy,r,c)=>{g.fillStyle=OL;g.beginPath();g.arc(cx,cy,r+1.6,0,TAU);g.fill();g.fillStyle=WL;g.beginPath();g.arc(cx,cy,r+0.9,0,TAU);g.fill();g.fillStyle=c;g.beginPath();g.arc(cx,cy,r,0,TAU);g.fill();};
-  const cross=(cx,top,h)=>{f(cx-0.9,top,1.8,h,'#f4f4f0');f(cx-3.4,top+h*0.28,6.8,1.6,'#f4f4f0');};
-  f(0,0,104,112,'#c8b494');
-  /* steps */for(let k=0;k<4;k++){f(2,100+k*3,100,3,k%2?'#bdb9b0':'#cac6bd');f(2,100+k*3,100,1,'#a8a49c');}
-  /* center bay + gable */f(33,38,38,62,WL);g.fillStyle=OL;g.beginPath();g.moveTo(31,40);g.lineTo(52,22);g.lineTo(73,40);g.fill();g.fillStyle=WL;g.beginPath();g.moveTo(34,40);g.lineTo(52,25);g.lineTo(70,40);g.fill();cross(52,9,14);
-  rnd(52,34,3.6,DK);f(33,44,38,2,WD);f(33,46,38,1,OL);rnd(52,56,5.2,DK);
-  parch(52,72,16,28,OL);parch(52,73,14,27,WL);parch(52,75,12,25,'#4a3a32');for(let k=0;k<3;k++)f(47+k*4,77,1,8,'#7a6a58');f(46,84,12,1,WL);f(46,85,12,15,WOOD);f(51.6,85,0.8,15,WOODD);f(46,85,12,1,WOODD);
-  /* towers */for(const tx of[3,71]){const tw=30,cx=tx+tw/2;
-    f(tx,26,tw,74,WL);f(tx+tw-2.5,26,2.5,74,WD);f(tx,26,1,74,OL);f(tx-1,52,tw+2,2.4,WD);f(tx-1,54.4,tw+2,1,OL);f(tx-0.5,90,tw+1,1.5,WD);
-    for(const bx of[cx-7,cx+7]){parch(bx,32,9,16,OL);parch(bx,33,7.6,15,RFD);for(let k=0;k<5;k++)f(bx-3.6,36+k*2.6,7.2,1,'#a8784a');}
-    rnd(cx,64,3.8,DK);g.fillStyle=WD;g.beginPath();g.moveTo(cx-7,59);g.lineTo(cx,56);g.lineTo(cx+7,59);g.fill();
-    parch(cx,78,11,22,OL);parch(cx,79,9.4,21,WOOD);f(cx-4.7,88,9.4,0.8,WOODD);
-    /* low hipped brown roof with wide eaves */g.fillStyle=RFD;g.beginPath();g.moveTo(tx-4,27);g.lineTo(tx+6,17);g.lineTo(tx+tw-6,17);g.lineTo(tx+tw+4,27);g.closePath();g.fill();g.fillStyle=RF;g.beginPath();g.moveTo(tx-3,26);g.lineTo(tx+6.5,18);g.lineTo(cx,18);g.lineTo(cx,26);g.closePath();g.fill();f(tx-4,26,tw+8,1.5,'#5a3626');
-    cross(cx,4,14);}
-  g.restore();}
+/* owner: St. Genevieve's as it stood in 1967, in the game's forced perspective: roofs seen from above (nave + two hipped tower roofs with crosses),
+   the white stucco front below with louvered belfries, round windows, a gable with a cross and pointed wooden doors; steps on the facade strip */
+function stgenArt(g,W,H){const f=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);};const tri=(a,b,c,col)=>{g.fillStyle=col;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineTo(c[0],c[1]);g.closePath();g.fill();};
+  const WL='#eeede8',WD='#d0cec6',OL='#8e8a82',WOOD='#b4783c',WOODD='#6a4020',DK='#2e2e36';
+  f(0,0,W,H,'#5a9a44');for(let i=0;i<90;i++)f((i*37)%W,(i*23)%20,1,1,i%2?'#4a8a3a':'#6aaa50');/* lawn shows around the towers */
+  /* nave roof from above */const nx=13,nw=W-26;f(nx,0,nw,34,'#5a3a2a');f(nx+1,1,nw/2-1,32,'#9a6a4e');f(nx+nw/2,1,nw/2-1,32,'#7a4e38');f(nx+nw/2-0.5,1,1,32,'#c8946e');for(let yy=4;yy<33;yy+=4){f(nx+1,yy,nw-2,1,'rgba(0,0,0,0.12)');}
+  /* white front */const fy=32;f(0,fy,W,H-fy,WL);
+  /* center bay: gable + cross, round windows, main door */const cx=W/2;tri([nx-1,fy+6],[cx,fy-5],[nx+nw+1,fy+6],OL);tri([nx+1,fy+6],[cx,fy-3],[nx+nw-1,fy+6],WL);f(cx-0.5,fy-12,1,8,'#ffffff');f(cx-2,fy-10,4,1,'#ffffff');
+  f(cx-1,fy+1,2,2,DK);f(nx,fy+7,nw,1,WD);f(cx-2,fy+10,4,4,OL);f(cx-1.5,fy+10.5,3,3,DK);
+  f(cx-4,fy+16,8,H-fy-16,OL);f(cx-3,fy+17,6,H-fy-17,WOOD);f(cx-3,fy+17,6,3,'#4a3a30');f(cx-0.5,fy+20,1,H-fy-20,WOODD);f(cx-2,fy+15,4,1,OL);f(cx-1,fy+14,2,1,OL);
+  /* towers: hipped roofs from above + cross, white faces with louvered belfries, round window, pointed door */
+  for(const tx of[0,W-14]){const tw=14,tc=tx+tw/2,ry=fy-16;
+    f(tx,fy-1,tw,H-fy+1,WL);f(tx+tw-1,fy-1,1,H-fy+1,WD);f(tx,fy-1,1,H-fy+1,OL);
+    f(tx-1,ry-1,tw+2,17,'#4a2e22');tri([tx,ry],[tx+tw,ry],[tc,ry+8],'#a8735a');tri([tx,ry],[tx,ry+15],[tc,ry+8],'#8a5a42');tri([tx+tw,ry],[tx+tw,ry+15],[tc,ry+8],'#6e4432');tri([tx,ry+15],[tx+tw,ry+15],[tc,ry+8],'#7e5038');
+    f(tc-0.5,ry+1,1,8,'#ffffff');f(tc-2,ry+3,4,1,'#ffffff');
+    for(const bx of[tc-4,tc+1]){f(bx,fy+1,3,5,OL);f(bx+0.5,fy+1.5,2,4.5,'#7a5032');f(bx+0.5,fy+3,2,0.6,'#b0844e');f(bx+0.5,fy+4.6,2,0.6,'#b0844e');}
+    f(tx,fy+8,tw,1,WD);f(tc-1.5,fy+11,3,3,OL);f(tc-1,fy+11.5,2,2,DK);f(tc-3,fy+10,6,1,WD);
+    f(tc-2.5,H-7,5,7,OL);f(tc-2,H-6,4,6,WOOD);f(tc-1,H-8,2,1,OL);}
+}
 /* ---- Las Cruces bus shelter: shade on the ground, roof hides when you walk under ---- */
 const CR_MASS=[[[405, 224], [454, 108], [488, 124], [516, 112], [529, 139], [557, 100], [585, 124], [612, 100], [640, 116], [667, 108], [695, 93], [722, 116], [764, 100], [819, 85], [860, 147], [902, 224]],[[1067, 224], [1108, 131], [1163, 77], [1205, 116], [1246, 139], [1280, 116], [1315, 131], [1356, 116], [1398, 100], [1453, 77], [1494, 93], [1535, 147], [1563, 224]]],CR_TRAILS=[[[450, 224], [490, 180], [509, 131], [557, 158], [591, 150], [640, 147], [695, 178], [777, 158], [805, 150], [840, 224]],[[1122, 224], [1140, 180], [1163, 100], [1143, 178], [1184, 154], [1246, 193], [1315, 201], [1384, 178], [1453, 116], [1494, 147], [1556, 224]]],CR_SUM=[[509, 131], [1163, 100], [1453, 116]];
 function crFoothills(g,T,X,Y,f,e,solid,T2,r){const base=224;
@@ -4671,6 +4671,7 @@ function roofStyle(b,g){const st=b.style;if(!st)return;const w=b.w,h=b.h;const F
   else if(st==='pinkpop'){for(let x=0;x<w;x+=8)F(x,0,4,h,'#f070a8');F(0,0,w,3,'#ffffff');F(0,h-10,w,10,'#ffffff');for(let x=0;x<w;x+=10)F(x,h-10,5,10,'#ff3d9a');}}
 function facadeStyle(b,g,FH){const st=b.style;if(!st)return;const w=b.w;const F=(x,y,ww,hh,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),ww,hh);};if(st==='cannery'){F(0,0,w,FH,'#c8ccd4');for(let x=0;x<w;x+=4)F(x,0,1,FH,'#b4b8c0');F(0,0,w,1,'#e8ecf0');const n=6,gw=26;for(let k=0;k<n;k++){const gx=Math.round(18+k*((w-60)/(n-1)));F(gx-1,1,gw+2,FH-1,'#5a6068');F(gx,2,gw,FH-2,'#8a9098');for(let yy=3;yy<FH;yy+=2)F(gx,yy,gw,1,'#a8aeb6');F(gx,FH-2,gw,2,'#f2c230');F(gx-3,FH-4,2,4,'#f2c230');F(gx+gw+1,FH-4,2,4,'#f2c230');}F(w-24,2,10,FH-2,'#3a4048');F(w-23,3,8,FH-3,'#5a6a7a');F(w-17,FH/2,1,1,'#f2c230');F(w-26,1,14,1,'#14101a');return;}if(st==='bison'){F(0,0,w,FH,'#e8d8b0');for(let x=4;x<w-8;x+=16){F(x,3,10,FH-6,'#5a3a1a');F(x+1,4,8,FH-8,'#8ad0f2');}return;}if(st==='ghetto'){F(0,0,w,FH,'#7a6a58');for(let y=0;y<FH;y+=3)F(0,y,w,1,'#6a5a48');for(let x=6;x<w-12;x+=20){F(x,2,12,FH-4,'#b8925a');F(x,FH/2-1,12,1,'#8a6a3a');F(x+1,3,1,FH-6,'#9a7848');}F(w*0.7,2,10,4,'#d8202a');return;}if(st==='space'){F(0,0,w,FH,'#1e6a44');F(0,0,w,2,'#f4ecd8');F(0,FH-2,w,2,'#0e4a2e');for(let x=3;x<w-6;x+=10){F(x,3,7,FH-6,'#0e4a2e');F(x+1,4,5,FH-8,'#f4ecd8');}return;}if(st==='ling'){F(0,0,w,FH,'#d8c8a8');F(0,0,w,3,'#b8202a');for(let x=2;x<w;x+=12){F(x,3,8,3,'#ffc627');}F(0,FH-2,w,2,'#5a0e12');return;}if(st==='quiz'){F(0,0,w,FH,'#f4ecd8');for(let x=0;x<w;x+=8)F(x,0,4,3,'#d8202a');F(0,3,w,1,'#1e6a3a');F(0,FH-2,w,2,'#1e6a3a');return;}if(st==='dojo'){F(0,0,w,FH,'#d8c8a8');for(let x=0;x<w;x+=10)F(x,0,1,FH,'#5a4a3a');F(0,0,w,2,'#14101a');F(0,FH-2,w,2,'#14101a');return;}if(st==='icy'){F(0,0,w,FH,'#f4f4f0');for(let x=0;x<w;x+=8)F(x,0,8,3,(x/8)%2?'#14101a':'#f4f4f0');F(0,3,w,1,'#14101a');F(0,FH-2,w,2,'#14101a');return;}if(st==='fire'){F(0,0,w,FH,'#c8c0b4');for(let x=6;x<w-8;x+=20){F(x,2,16,FH-4,'#8a1a1a');F(x+1,3,14,FH-6,'#d8d8dc');for(let y=4;y<FH-4;y+=3)F(x+1,y,14,1,'#a8a8b0');}return;}if(st==='chili'){F(0,0,w,FH,'#c8a878');F(0,0,w,2,'#c8282a');for(let x=0;x<w;x+=8)F(x,2,4,2,'#2a6a2a');return;}if(st==='mill'){F(0,0,w,FH,'#7a7060');for(let x=4;x<w-6;x+=12){F(x,3,7,FH-6,'#5a4a38');F(x+1,4,5,FH-8,'#8a6a42');F(x,FH/2,7,1,'#5a4a38');}F(w*0.3,FH*0.3,14,5,'#ff3d9a');F(w*0.7,FH*0.5,10,4,'#4fc3f7');return;}if(st==='marquee'){F(0,0,w,FH,'#14101a');F(0,0,w,2,'#ffc627');for(let x=2;x<w;x+=6)F(x,3,2,2,'#fff6c8');F(0,FH-2,w,2,'#d8202a');return;}if(st==='gossip'){F(0,0,w,FH,'#141218');F(0,0,w,2,'#d8202a');F(0,FH-2,w,2,'#d8202a');for(let x=0;x<w;x+=12)F(x,2,6,1,'#d8202a');return;}if(st==='hnb'){F(0,0,w,FH,'#f6f4f0');for(let x=0;x<w;x+=4){F(x,(x/4)%2?0:3,4,3,'#d8282a');}F(0,FH-2,w,2,'#d8282a');return;}if(st.startsWith('fancy')){const T={fancy1:['#c8803a','#3a3e44'],fancy2:['#ffffff','#24365a'],fancy3:['#8a3a1a','#ffffff'],fancy4:['#3ad8d0','#ffffff'],fancy5:['#c87a3a','#2a4a3a'],fancy6:['#9a6a3a','#efe8dc'],fancy7:['#f4b8c8','#5a4a6a']}[st];F(0,0,w,2,T[0]);F(0,2,w,1,T[1]);F(0,FH-2,w,2,T[0]);for(let x=0;x<w;x+=6)F(x,3,3,1,T[0]);return;}if(voidFacade(st,g,w,FH))return;
   if(st==='modernsf'){F(0,0,w,FH,'#f2ebdc');for(let x=8;x<w-20;x+=26){F(x,2,20,FH-4,'#14101a');F(x+1,3,18,FH-6,'#3a5a7a');F(x+2,3,6,FH-6,'#6a8aa8');}F(w-14,1,10,FH-2,'#a8542a');F(0,0,w,1,'#ffffff');return;}
+  if(st==='stgen'){/* owner: St. Genevieve's wide front steps */for(let k=0;k<FH;k+=2){F(0,k,w,2,(k/2)%2?'#bdb9b0':'#cac6bd');F(0,k,w,1,'#a8a49c');}return;}
   if(st==='basilica'){F(0,0,w,FH,'#b8784e');for(let y=2;y<FH;y+=4)F(0,y,w,1,'#9a5e3a');F(0,0,w,2,'#e8d8b8');return;}
   if(st==='chapel'){F(0,0,w,FH,'#f0e4cc');F(0,0,w,2,'#ffffff');return;}
   if(st==='mesilla'){const C=b.fac||'#d89a68',T=b.trim||'#2ab0a0';F(0,0,w,FH,C);for(let x=0;x<w;x+=3)F(x,(x*7)%FH,2,1,shade(C,-0.08));F(0,0,w,2,T);for(let x=6;x<w-10;x+=16){F(x-1,1,9,7,'#f4ecd8');F(x,2,7,5,T);F(x+3,2,1,5,shade(T,-0.3));F(x,2,7,1,shade(T,0.4));}F(0,FH-1,w,1,shade(C,-0.3));F(w-5,1,3,FH-2,'#c0392b');F(3,1,3,FH-2,'#3e8a34');return;}
