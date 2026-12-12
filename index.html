@@ -3222,6 +3222,12 @@ function drawDJ(g,n){const x=Math.round(n.x),y=Math.round(n.y),t=matchT,c=n.dj;
   for(const dx of[-9,9]){g.fillStyle='#0a0810';g.beginPath();g.ellipse(x+dx,y-11,6,3,0,0,TAU);g.fill();const a=t*9+dx;g.fillStyle='#e8e2da';g.fillRect(x+dx+Math.cos(a)*4-0.5,y-11+Math.sin(a)*2-0.5,1,1);g.fillStyle=c;g.fillRect(x+dx-1,y-12,2,2);}
   if(Math.random()<0.05)part(x+rnd(-10,10),y-14,20,rnd(-8,8),0,rnd(14,24),1.2,'note',1);}
 function tripHome(T){const b=T.locs.bus||T.locs.gate||T.locs.entry||T.locs.portal;return{x:T.x0+b[0],y:T.y0+b[1],lbl:T.id==='psych'?'PORTAL HOME':'BUS HOME'};}
+/* owner: yellow and red caution tape around the Las Cruces skatepark, like it's closed (look only, doesn't block) */
+function crTapeDraw(g,inV){const T=TRIPS.cruces,x=T.x0-340+1180-9,y=T.y0+756-9,w=418,h=146;if(!inV(x+w/2,y+h/2,w))return;const F=(a,b,c,d,col)=>{g.fillStyle=col;g.fillRect(a,b,c,d);};
+  const posts=[];for(let k=0;k<=w;k+=w/10){posts.push([x+k,y]);posts.push([x+k,y+h]);}for(let k=h/3;k<h;k+=h/3){posts.push([x,y+k]);posts.push([x+w,y+k]);}
+  for(const[px,py]of posts){F(px-1,py-8,2,9,'#3a3a42');F(px-1,py+1,3,1,'rgba(0,0,0,0.3)');}
+  const seg=(x1,y1,x2,y2)=>{const L=Math.hypot(x2-x1,y2-y1);for(let t=0;t<L;t+=4){const i=Math.round(t/4),px=x1+(x2-x1)*t/L,py=y1+(y2-y1)*t/L;const hz=y1===y2;F(Math.round(px),Math.round(py)-6+(hz?0:0),hz?4:1.5,hz?1.5:4,i%2?'#d8281e':'#ffd21a');}};
+  seg(x,y,x+w,y);seg(x,y+h,x+w,y+h);seg(x,y,x,y+h);seg(x+w,y,x+w,y+h);}
 /* ===== owner: side job from St. Genevieve's Father: spice up San Albino with 12 chiles from the Chile Launcher ===== */
 const CRSP={n:12,splats:[]};
 function crSpiceSt(){return store.get('tsr_crSpice',0);}
@@ -3282,7 +3288,7 @@ function crtDraw(g,inV,phase){const T=TRIPS.cruces;if(!T)return;const G=crtGeo()
   else if(phase==='over'){if(CRT.under&&crtDeck(G,player.x,player.y-10)){/* owner: solid over you while you're under it */const O=crtOverlay(G);g.drawImage(O.c,O.x,O.y,O.w,O.h);}
     if(CRT.chute&&player){const x=Math.round(player.x),y=Math.round(player.y)-FH-26,sw=Math.sin(now/300)*1.5;drawSk(g,player);g.strokeStyle='#1d1d24';g.lineWidth=1;g.beginPath();g.moveTo(x-14+sw,y);g.lineTo(x-3,y+22);g.moveTo(x+14+sw,y);g.lineTo(x+3,y+22);g.moveTo(x+sw,y-2);g.lineTo(x,y+22);g.stroke();
       g.fillStyle='#1d1d24';g.beginPath();g.ellipse(x+sw,y,17,9,0,Math.PI,TAU);g.fill();const C=['#e8a82a','#c0392b','#f4f0e4','#2a7ab8','#7ac943'];for(let k=0;k<5;k++){g.fillStyle=C[k];g.beginPath();g.moveTo(x+sw,y);g.arc(x+sw,y,16,Math.PI+k*Math.PI/5,Math.PI+(k+1)*Math.PI/5);g.closePath();g.fill();}}}}
-function tripDyn(g,inV,tm,phase){const T=tripOf(camFocus());if(!T)return;if(T.id==='cruces')try{crtDraw(g,inV,phase);if(phase==='over')crSpiceDraw(g,inV);}catch(e){}
+function tripDyn(g,inV,tm,phase){const T=tripOf(camFocus());if(!T)return;if(T.id==='cruces')try{crtDraw(g,inV,phase);if(phase==='under')crTapeDraw(g,inV);if(phase==='over')crSpiceDraw(g,inV);}catch(e){}
   if(gameMode==='story'){const H2=tripHome(T);
     if(phase==='under'&&inV(H2.x,H2.y,60)){const pu=0.5+0.5*Math.sin(tm*4);g.fillStyle=`rgba(255,194,61,${0.16+0.1*pu})`;g.beginPath();g.ellipse(H2.x,H2.y,17,8,0,0,TAU);g.fill();
       g.strokeStyle='#14101a';g.lineWidth=3;g.beginPath();g.ellipse(H2.x,H2.y,13+pu*2,6+pu,0,0,TAU);g.stroke();g.strokeStyle='#ffc23d';g.lineWidth=1.3;g.stroke();
