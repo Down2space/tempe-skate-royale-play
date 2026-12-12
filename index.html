@@ -3222,7 +3222,52 @@ function drawDJ(g,n){const x=Math.round(n.x),y=Math.round(n.y),t=matchT,c=n.dj;
   for(const dx of[-9,9]){g.fillStyle='#0a0810';g.beginPath();g.ellipse(x+dx,y-11,6,3,0,0,TAU);g.fill();const a=t*9+dx;g.fillStyle='#e8e2da';g.fillRect(x+dx+Math.cos(a)*4-0.5,y-11+Math.sin(a)*2-0.5,1,1);g.fillStyle=c;g.fillRect(x+dx-1,y-12,2,2);}
   if(Math.random()<0.05)part(x+rnd(-10,10),y-14,20,rnd(-8,8),0,rnd(14,24),1.2,'note',1);}
 function tripHome(T){const b=T.locs.bus||T.locs.gate||T.locs.entry||T.locs.portal;return{x:T.x0+b[0],y:T.y0+b[1],lbl:T.id==='psych'?'PORTAL HOME':'BUS HOME'};}
-function tripDyn(g,inV,tm,phase){const T=tripOf(camFocus());if(!T)return;
+/* ===== owner: Las Cruces freight train. Runs east along the tracks under the I-10 bridge. Walk the tracks and under the bridge;
+   jump off the bridge onto a car and it carries you off the east edge, then tosses you into the air and you parachute down ===== */
+const CRT={under:false,ride:false,drop:false,chute:false,lx:0,ly:0,ox:0,ov:null,hornT:0};
+const CRT_SPD=110,CRT_CYC=26,CRT_CARS=[['eng',56],['box',46],['tank',46],['hop',46],['box',46],['flat',46]];
+const CRT_LEN=CRT_CARS.reduce((a,c)=>a+c[1]+3,0);
+function crtGeo(){const T=TRIPS.cruces,X=T.x0-CR_DX,Y=T.y0;return{T,X,Y,ry:Y+1120,b0:Y+1110,b1:Y+1150,ax:X,ay:Y+760,dx:660,dy:538,L:Math.hypot(660,538)};}
+function crtDeck(G,x,y){return Math.abs(((x-G.ax)*-G.dy+(y-G.ay)*G.dx)/G.L)<28;}
+function crtInBand(G,y){return y>G.b0&&y<G.b1;}
+/* train head x (front, moving east): starts off the west edge, leaves off the east edge, waits, repeats */
+function crtHead(G,now){const run=(G.T.w+CRT_LEN+240)/CRT_SPD,t=(now/1000)%CRT_CYC;return t<run?G.T.x0-120+t*CRT_SPD:null;}
+function crtCars(G,now){const h=crtHead(G,now);if(h==null)return null;const out=[];let x=h;for(const[k,w]of CRT_CARS){out.push({k,x0:x-w,x1:x});x-=w+3;}return out;}
+function crtOverlay(G){if(CRT.ov)return CRT.ov;const rx=Math.floor(G.ax+G.dx*(G.b0-G.ay)/G.dy-70),ry=G.ry-28,rw=180,rh=G.b1-G.ry+28,c=document.createElement('canvas');c.width=rw*2;c.height=rh*2;const g=c.getContext('2d');g.scale(2,2);g.translate(-rx,-ry);
+  const ang=Math.atan2(G.dy,G.dx),L=G.L;g.save();g.translate(G.ax,G.ay);g.rotate(ang);
+  g.fillStyle='#8a8a92';g.fillRect(0,-24,L,48);g.fillStyle='#c8c8d0';g.fillRect(0,-27,L,3);g.fillRect(0,24,L,3);for(let k=0;k<L;k+=10){g.fillStyle='#6a6a72';g.fillRect(k,-28,2,4);g.fillRect(k,24,2,4);}g.fillStyle='#4a4a52';g.fillRect(0,-20,L,40);g.fillStyle='#c0392b';g.fillRect(0,-24,L,4);g.fillRect(0,20,L,4);for(let k=0;k<L;k+=26){g.fillStyle='#e8d8a8';g.fillRect(k,-1,12,2);}g.restore();
+  CRT.ov={c,x:rx,y:ry,w:rw,h:rh};return CRT.ov;}
+function crtCarDraw(g,k,x0,x1,ry){const w=x1-x0,top=ry-22,bot=ry+12;const F=(x,y,ww,hh,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),ww,hh);};
+  F(x0+2,bot,w-4,4,'rgba(0,0,0,0.25)');
+  for(const wx of[x0+6,x0+16,x1-16,x1-6]){F(wx-3,bot-4,6,6,'#1a1a1e');F(wx-1,bot-2,2,2,'#6a6a72');}F(x0+2,bot-6,w-4,3,'#2a2a2e');
+  if(k==='eng'){F(x0,top+4,w,bot-top-10,'#e8a82a');F(x0,top+4,w,3,'#f8c84a');F(x0,bot-12,w,3,'#2a2a2e');F(x1-18,top-2,16,14,'#e8a82a');F(x1-16,top,12,6,'#5aa8c8');F(x1-16,top,12,1,'#a8e0f0');F(x0+8,top,6,5,'#3a3a42');for(let i=0;i<4;i++)F(x0+18+i*6,top+8,3,6,'#c8881a');F(x1-2,top+10,3,4,'#fff6c0');}
+  else if(k==='box'){F(x0,top,w,bot-top-6,'#8a3a2a');F(x0,top,w,2,'#a85a42');for(let i=6;i<w;i+=7)F(x0+i,top+2,1,bot-top-8,'#6a2a1e');F(x0+w/2-6,top+4,12,bot-top-12,'#7a3222');}
+  else if(k==='tank'){F(x0+2,top+5,w-4,bot-top-11,'#9aa0a8');F(x0+2,top+5,w-4,3,'#c8ccd2');F(x0,top+8,3,bot-top-16,'#7a8088');F(x1-3,top+8,3,bot-top-16,'#7a8088');F(x0+w/2-3,top+2,6,4,'#6a7078');}
+  else if(k==='hop'){F(x0,top+3,w,bot-top-9,'#5a6a4a');F(x0,top+3,w,2,'#7a8a6a');for(let i=0;i<3;i++)F(x0+4+i*(w-8)/3,top+6,(w-8)/3-3,bot-top-14,'#4a5a3a');}
+  else{F(x0,bot-12,w,5,'#6a4a2a');F(x0+4,bot-20,14,8,'#a8844a');F(x0+22,bot-20,14,8,'#a8844a');}}
+function crtTick(G,now){const p=player;if(!p||!p.alive){CRT.ride=false;CRT.chute=false;return;}if(!tripOf(p)||tripOf(p).id!=='cruces'){CRT.under=CRT.ride=CRT.drop=CRT.chute=false;return;}
+  const air=(p.z||0)>2,dt=Math.min(0.05,Math.max(0,(now-(CRT.lt||now))/1000));CRT.lt=now;const cars=crtCars(G,now);
+  if(CRT.chute){p.z=0;p.vz=0;p.vx=0;p.vy=0;p.y=Math.min(CRT.cy,p.y+dt*60);if(p.y>=CRT.cy-0.5){CRT.chute=false;const q=isFree(p.x,p.y)?{x:p.x,y:p.y}:freeNear(p.x,p.y);p.x=q.x;p.y=q.y;sfx('thud',0.35);}CRT.lx=p.x;CRT.ly=p.y;return;}
+  if(CRT.ride){if(!cars){CRT.ride=false;}else{if(now>CRT.rt+350&&(p.vz||0)>0){/* hop off to the north side of the tracks */CRT.ride=false;CRT.under=false;const q=freeNear(p.x,G.b0-8);p.x=q.x;p.y=q.y;CRT.lx=p.x;CRT.ly=p.y;return;}
+      const h=crtHead(G,now);CRT.ox=Math.max(-CRT_LEN+6,Math.min(-6,CRT.ox+(p.x-CRT.lx)));p.x=h+CRT.ox;p.y=G.ry-17;p.vx=p.vy=0;p.z=0;p.vz=0;p.skating=false;p.pushing=false;p.grind=null;CRT.under=crtDeck(G,p.x,p.y);
+      if(p.x>G.T.x0+G.T.w-14){/* off the east edge: tossed into the air, parachute down over the skatepark */CRT.ride=false;CRT.under=false;const L=G.T.locs.park,q=freeNear(G.T.x0+L[0]-40,G.T.y0+L[1]+30);CRT.chute=true;CRT.cy=q.y;p.x=q.x;p.y=q.y-170;sfx('pick',0.4);toast('The train tossed you off!');}
+      CRT.lx=p.x;CRT.ly=p.y;return;}}
+  const inB=crtInBand(G,p.y),inD=crtDeck(G,p.x,p.y),wasB=crtInBand(G,CRT.ly),wasD=crtDeck(G,CRT.lx,CRT.ly);
+  if(inB&&!inD){let stay=false;if(wasB&&wasD&&!CRT.under){/* leaving the bridge deck over the tracks: only by jumping off */if(air)CRT.drop=true;else{p.x=CRT.lx;p.y=CRT.ly;stay=true;}}if(!stay)CRT.under=true;}
+  else if(!inB&&inD&&CRT.under&&wasB){/* under the bridge: the embankment walls block you */p.x=CRT.lx;p.y=CRT.ly;}
+  else if(!inB)CRT.under=false;
+  if(CRT.drop&&cars&&(p.vz||0)<=0){const c=cars.find(c=>p.x>c.x0-2&&p.x<c.x1+2);if(c&&crtInBand(G,p.y)){CRT.ride=true;CRT.rt=now;p.z=0;p.vz=0;CRT.drop=false;CRT.ox=p.x-crtHead(G,now);CRT.lx=p.x;CRT.ly=p.y;sfx('pick',0.4);toast('Riding the train!');return;}}
+  if(CRT.drop&&!air)CRT.drop=false;
+  /* standing on the tracks when the train comes: it shoves you off */
+  if(cars&&!air&&CRT.under&&!CRT.drop&&p.y>G.ry-12&&p.y<G.ry+22){const c=cars.find(c=>p.x>c.x0-4&&p.x<c.x1+4);if(c){const up=p.y<G.ry+6,ny=up?G.ry-16:G.ry+26;const q=isFree(p.x,ny)?{x:p.x,y:ny}:freeNear(p.x,ny);p.x=q.x;p.y=q.y;if(now>CRT.hornT){CRT.hornT=now+1500;sfx('horn',0.5);}if(!crtInBand(G,p.y))CRT.under=false;}}
+  CRT.lx=p.x;CRT.ly=p.y;}
+function crtDraw(g,inV,phase){const T=TRIPS.cruces;if(!T)return;const G=crtGeo(),now=performance.now();
+  if(phase==='under'){crtTick(G,now);const cars=crtCars(G,now);if(cars&&inV((cars[0].x1+cars[cars.length-1].x0)/2,G.ry,CRT_LEN))for(const c of cars)crtCarDraw(g,c.k,c.x0,c.x1,G.ry);const O=crtOverlay(G);if(inV(O.x+O.w/2,O.y,O.w))g.drawImage(O.c,O.x,O.y,O.w,O.h);
+    if(cars&&now>CRT.hornT&&D(cars[0].x1,G.ry,player.x,player.y)<260&&cars[0].x1<player.x){CRT.hornT=now+9000;sfx('horn',0.35);}}
+  else if(phase==='over'){if(CRT.under){const O=crtOverlay(G);g.drawImage(O.c,O.x,O.y,O.w,O.h);}
+    if(CRT.chute&&player){const x=Math.round(player.x),y=Math.round(player.y)-FH-26,sw=Math.sin(now/300)*1.5;drawSk(g,player);g.strokeStyle='#1d1d24';g.lineWidth=1;g.beginPath();g.moveTo(x-14+sw,y);g.lineTo(x-3,y+22);g.moveTo(x+14+sw,y);g.lineTo(x+3,y+22);g.moveTo(x+sw,y-2);g.lineTo(x,y+22);g.stroke();
+      g.fillStyle='#1d1d24';g.beginPath();g.ellipse(x+sw,y,17,9,0,Math.PI,TAU);g.fill();const C=['#e8a82a','#c0392b','#f4f0e4','#2a7ab8','#7ac943'];for(let k=0;k<5;k++){g.fillStyle=C[k];g.beginPath();g.moveTo(x+sw,y);g.arc(x+sw,y,16,Math.PI+k*Math.PI/5,Math.PI+(k+1)*Math.PI/5);g.closePath();g.fill();}}}}
+function tripDyn(g,inV,tm,phase){const T=tripOf(camFocus());if(!T)return;if(T.id==='cruces')try{crtDraw(g,inV,phase);}catch(e){}
   if(gameMode==='story'){const H2=tripHome(T);
     if(phase==='under'&&inV(H2.x,H2.y,60)){const pu=0.5+0.5*Math.sin(tm*4);g.fillStyle=`rgba(255,194,61,${0.16+0.1*pu})`;g.beginPath();g.ellipse(H2.x,H2.y,17,8,0,0,TAU);g.fill();
       g.strokeStyle='#14101a';g.lineWidth=3;g.beginPath();g.ellipse(H2.x,H2.y,13+pu*2,6+pu,0,0,TAU);g.stroke();g.strokeStyle='#ffc23d';g.lineWidth=1.3;g.stroke();
