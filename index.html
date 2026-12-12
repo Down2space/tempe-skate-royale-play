@@ -3252,10 +3252,13 @@ function crtTick(G,now){const p=player;if(!p||!p.alive){CRT.ride=false;CRT.chute
       const h=crtHead(G,now);CRT.ox=Math.max(-CRT_LEN+6,Math.min(-6,CRT.ox+(p.x-CRT.lx)));p.x=h+CRT.ox;p.y=G.ry-17;p.vx=p.vy=0;p.z=0;p.vz=0;p.skating=false;p.pushing=false;p.grind=null;CRT.under=crtDeck(G,p.x,p.y);
       if(p.x>G.T.x0+G.T.w-14){/* off the east edge: tossed into the air, parachute down over the skatepark */CRT.ride=false;CRT.under=false;const L=G.T.locs.park,q=freeNear(G.T.x0+L[0]-40,G.T.y0+L[1]+30);CRT.chute=true;CRT.cy=q.y;p.x=q.x;p.y=q.y-170;sfx('pick',0.4);toast('The train tossed you off!');}
       CRT.lx=p.x;CRT.ly=p.y;return;}}
-  const inB=crtInBand(G,p.y),inD=crtDeck(G,p.x,p.y),wasB=crtInBand(G,CRT.ly),wasD=crtDeck(G,CRT.lx,CRT.ly);
-  if(inB&&!inD){let stay=false;if(wasB&&wasD&&!CRT.under){/* leaving the bridge deck over the tracks: only by jumping off */if(air)CRT.drop=true;else{p.x=CRT.lx;p.y=CRT.ly;stay=true;}}if(!stay)CRT.under=true;}
-  else if(!inB&&inD&&CRT.under&&wasB){/* under the bridge: the embankment walls block you */p.x=CRT.lx;p.y=CRT.ly;}
-  else if(!inB)CRT.under=false;
+  /* owner: two levels where the I-10 crosses the tracks. On the road (onB) you stay on the deck: its railings stop you, jump to go over the side.
+     Down on the tracks you walk under the deck; the embankments stop you from walking out its ends */
+  const sp=y=>y>G.b0-14&&y<G.b1,inS=sp(p.y),inD=crtDeck(G,p.x,p.y),wasS=sp(CRT.ly),wasD=crtDeck(G,CRT.lx,CRT.ly);
+  if(!inS&&wasS&&!CRT.onB&&inD){/* under the deck: the embankment blocks the ends */p.x=CRT.lx;p.y=CRT.ly;p.vx=0;p.vy=0;CRT.under=true;CRT.lx=p.x;CRT.ly=p.y;return;}
+  if(!inS){if(inD)CRT.onB=true;else if(!air)CRT.onB=false;CRT.under=false;}
+  else if(CRT.onB){if(!inD){if(air){CRT.onB=false;CRT.drop=true;CRT.under=true;}else{p.x=CRT.lx;p.y=CRT.ly;p.vx=0;p.vy=0;}}else CRT.under=false;}
+  else{if(inD&&!wasS&&wasD){/* came down from the road without jumping: stay on the deck */CRT.onB=true;CRT.under=false;}else CRT.under=true;}
   if(CRT.drop&&cars&&(p.vz||0)<=0){const c=cars.find(c=>p.x>c.x0-2&&p.x<c.x1+2);if(c&&crtInBand(G,p.y)){CRT.ride=true;CRT.rt=now;p.z=0;p.vz=0;CRT.drop=false;CRT.ox=p.x-crtHead(G,now);CRT.lx=p.x;CRT.ly=p.y;sfx('pick',0.4);toast('Riding the train!');return;}}
   if(CRT.drop&&!air)CRT.drop=false;
   /* standing on the tracks when the train comes: it shoves you off */
@@ -3264,7 +3267,7 @@ function crtTick(G,now){const p=player;if(!p||!p.alive){CRT.ride=false;CRT.chute
 function crtDraw(g,inV,phase){const T=TRIPS.cruces;if(!T)return;const G=crtGeo(),now=performance.now();
   if(phase==='under'){crtTick(G,now);const cars=crtCars(G,now);if(cars&&inV((cars[0].x1+cars[cars.length-1].x0)/2,G.ry,CRT_LEN))for(const c of cars)crtCarDraw(g,c.k,c.x0,c.x1,G.ry);const O=crtOverlay(G);if(inV(O.x+O.w/2,O.y,O.w))g.drawImage(O.c,O.x,O.y,O.w,O.h);
     if(cars&&now>CRT.hornT&&D(cars[0].x1,G.ry,player.x,player.y)<260&&cars[0].x1<player.x){CRT.hornT=now+9000;sfx('horn',0.35);}}
-  else if(phase==='over'){if(CRT.under){const O=crtOverlay(G);g.drawImage(O.c,O.x,O.y,O.w,O.h);}
+  else if(phase==='over'){if(CRT.under&&crtDeck(G,player.x,player.y-10)){/* owner: faded while you're under it, so you can see yourself */const O=crtOverlay(G);g.globalAlpha=0.4;g.drawImage(O.c,O.x,O.y,O.w,O.h);g.globalAlpha=1;}
     if(CRT.chute&&player){const x=Math.round(player.x),y=Math.round(player.y)-FH-26,sw=Math.sin(now/300)*1.5;drawSk(g,player);g.strokeStyle='#1d1d24';g.lineWidth=1;g.beginPath();g.moveTo(x-14+sw,y);g.lineTo(x-3,y+22);g.moveTo(x+14+sw,y);g.lineTo(x+3,y+22);g.moveTo(x+sw,y-2);g.lineTo(x,y+22);g.stroke();
       g.fillStyle='#1d1d24';g.beginPath();g.ellipse(x+sw,y,17,9,0,Math.PI,TAU);g.fill();const C=['#e8a82a','#c0392b','#f4f0e4','#2a7ab8','#7ac943'];for(let k=0;k<5;k++){g.fillStyle=C[k];g.beginPath();g.moveTo(x+sw,y);g.arc(x+sw,y,16,Math.PI+k*Math.PI/5,Math.PI+(k+1)*Math.PI/5);g.closePath();g.fill();}}}}
 function tripDyn(g,inV,tm,phase){const T=tripOf(camFocus());if(!T)return;if(T.id==='cruces')try{crtDraw(g,inV,phase);}catch(e){}
