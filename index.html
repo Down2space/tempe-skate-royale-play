@@ -3267,7 +3267,7 @@ function crtTick(G,now){const p=player;if(!p||!p.alive){CRT.ride=false;CRT.chute
 function crtDraw(g,inV,phase){const T=TRIPS.cruces;if(!T)return;const G=crtGeo(),now=performance.now();
   if(phase==='under'){crtTick(G,now);const cars=crtCars(G,now);if(cars&&inV((cars[0].x1+cars[cars.length-1].x0)/2,G.ry,CRT_LEN))for(const c of cars)crtCarDraw(g,c.k,c.x0,c.x1,G.ry);const O=crtOverlay(G);if(inV(O.x+O.w/2,O.y,O.w))g.drawImage(O.c,O.x,O.y,O.w,O.h);
     if(cars&&now>CRT.hornT&&D(cars[0].x1,G.ry,player.x,player.y)<260&&cars[0].x1<player.x){CRT.hornT=now+9000;sfx('horn',0.35);}}
-  else if(phase==='over'){if(CRT.under&&crtDeck(G,player.x,player.y-10)){/* owner: faded while you're under it, so you can see yourself */const O=crtOverlay(G);g.globalAlpha=0.4;g.drawImage(O.c,O.x,O.y,O.w,O.h);g.globalAlpha=1;}
+  else if(phase==='over'){if(CRT.under&&crtDeck(G,player.x,player.y-10)){/* owner: solid over you while you're under it */const O=crtOverlay(G);g.drawImage(O.c,O.x,O.y,O.w,O.h);}
     if(CRT.chute&&player){const x=Math.round(player.x),y=Math.round(player.y)-FH-26,sw=Math.sin(now/300)*1.5;drawSk(g,player);g.strokeStyle='#1d1d24';g.lineWidth=1;g.beginPath();g.moveTo(x-14+sw,y);g.lineTo(x-3,y+22);g.moveTo(x+14+sw,y);g.lineTo(x+3,y+22);g.moveTo(x+sw,y-2);g.lineTo(x,y+22);g.stroke();
       g.fillStyle='#1d1d24';g.beginPath();g.ellipse(x+sw,y,17,9,0,Math.PI,TAU);g.fill();const C=['#e8a82a','#c0392b','#f4f0e4','#2a7ab8','#7ac943'];for(let k=0;k<5;k++){g.fillStyle=C[k];g.beginPath();g.moveTo(x+sw,y);g.arc(x+sw,y,16,Math.PI+k*Math.PI/5,Math.PI+(k+1)*Math.PI/5);g.closePath();g.fill();}}}}
 function tripDyn(g,inV,tm,phase){const T=tripOf(camFocus());if(!T)return;if(T.id==='cruces')try{crtDraw(g,inV,phase);}catch(e){}
