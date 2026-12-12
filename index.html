@@ -2795,7 +2795,7 @@ function buildMap(){
   // tags (dynamic)
   TAGS.length=0;for(const b of shuffle(buildings.filter(b=>b.door!=='s'&&b.w>80)).slice(0,16))TAGS.push([b.x+20+mr()*(b.w-40),b.y+b.h+6]);
   buildUG(F,mr,g);
-  drawTrips(g);drawTripsExtra(g);tripBuildings(bld,g);tripDecor(g,plant,bush,agave,prickly);tripTexture(g);
+  drawTrips(g);drawTripsExtra(g);tripBuildings(bld,g);tripDecor(g,plant,bush,agave,prickly);tripTexture(g);crRoofs(g,TRIPS.cruces);
   for(const b of buildings){
     if(b.kind==='vet'){b.fac='#e8eef0';}
     if(['MEMORIAL UNION','OLD MAIN','CLASSROOMS','HAYDEN LIBRARY','DORMS','HISTORY MUSEUM','SCIENCE','ART MUSEUM','ART BLDG'].includes(b.name)){b.brick=true;b.fac='#a3563c';}
@@ -19984,6 +19984,16 @@ function apacheHousesGround(g,F,E,speck){
 }
 /* ===== Las Cruces / Old Mesilla: the original layout, bigger and prettier ===== */
 const CR_DX=340,CR_R=[[340,236,1260,40],[900,236,40,704],[1120,236,40,252],[1380,236,40,252],[900,448,700,40],[1340,448,40,292],[340,680,600,40],[900,700,700,40],[1120,700,40,240],[340,900,1260,40]];
+/* owner: Las Cruces rooftop rails (Hacienda, Garage, Fountain, Boots & Hats, Nambé) with a ladder up the side of each */
+function crRoofs(g,T){const L={'HACIENDA DE MESILLA':['w',[[.05,.07,.05,.93],[.05,.07,.6,.07],[.6,.07,.6,.93],[.6,.93,.97,.93]]],'GARAGE':['e',[[.08,.95,.95,.95],[.95,.06,.95,.95]]],
+  'FOUNTAIN THEATRE':['w',[[.03,.09,.9,.09],[.03,.09,.03,.91],[.03,.91,.9,.91]]],'BOOTS & HATS':['e',[[.04,.1,.94,.1],[.94,.1,.94,.86]]],'NAMBE':['e',[[.95,.07,.95,.93],[.06,.93,.95,.93]]]};
+  const F=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);};
+  for(const b of buildings){const q=L[b.name];if(!q||!(b.x>=T.x0&&b.x<T.x0+T.w&&b.y>=T.y0&&b.y<T.y0+T.h))continue;const[sd,R]=q;
+    for(const r of (b.roofRails||[])){const i=RAILS.indexOf(r);if(i>=0)RAILS.splice(i,1);}b.roofKick=[];b.roofRails=[];
+    const X=f=>Math.round(b.x+Math.max(6,Math.min(b.w-6,f*b.w))),Y=f=>Math.round(b.y+Math.max(6,Math.min(b.h-6,f*b.h)));
+    for(const r of R){const rr=[X(r[0]),Y(r[1]),X(r[2]),Y(r[3])];rr.roof=b;RAILS.push(rr);b.roofRails.push(rr);}
+    const wx=sd==='e'?b.x+b.w:b.x,wy=Math.round(b.y+b.h/2);b.ladder={side:sd,base:{x:sd==='e'?wx+10:wx-10,y:wy},top:{x:sd==='e'?wx-13:wx+13,y:wy}};
+    const lx=sd==='e'?wx:wx-2;F(lx,wy-14,2,28,'rgba(0,0,0,0.25)');for(let yy=wy-13;yy<wy+14;yy+=3){F(lx,yy,2,2,'#5a616b');F(lx,yy,2,1,'#c8ccd2');}}}
 function mesillaGround(g,T,F,E,T2,speck,solid,block){g.save();g.beginPath();g.rect(T.x0,T.y0,T.w,T.h);g.clip();const X=T.x0-CR_DX,Y=T.y0,r=rng0(5353);const f=(x,y,w,h,c)=>F(X+x,Y+y,w,h,c);const e=(x,y,rx,ry,c)=>E(X+x,Y+y,rx,ry,c);const W2=T.w+CR_DX;
   // sunset sky + Organ Mountains
   const sky=g.createLinearGradient(0,Y,0,Y+130);sky.addColorStop(0,'#e8704e');sky.addColorStop(0.5,'#f29a5e');sky.addColorStop(1,'#f6cc92');g.fillStyle=sky;g.fillRect(X,Y,W2,134);
