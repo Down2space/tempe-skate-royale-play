@@ -3251,7 +3251,7 @@ function crtInBand(G,y){return y>G.b0&&y<G.b1;}
 /* train head x (front, moving east): starts off the west edge, leaves off the east edge, waits, repeats */
 function crtHead(G,now){const run=(G.T.w+CRT_LEN+240)/CRT_SPD,t=(now/1000)%CRT_CYC;return t<run?G.T.x0-120+t*CRT_SPD:null;}
 function crtCars(G,now){const h=crtHead(G,now);if(h==null)return null;const out=[];let x=h;for(const[k,w]of CRT_CARS){out.push({k,x0:x-w,x1:x});x-=w+3;}return out;}
-function crtOverlay(G){if(CRT.ov)return CRT.ov;const rx=Math.floor(G.ax+G.dx*(G.b0-G.ay)/G.dy-70),ry=G.ry-28,rw=180,rh=G.b1-G.ry+28,c=document.createElement('canvas');c.width=rw*2;c.height=rh*2;const g=c.getContext('2d');g.scale(2,2);g.translate(-rx,-ry);
+function crtOverlay(G){if(CRT.ov)return CRT.ov;const rx=Math.floor(G.ax+G.dx*(G.b0-G.ay)/G.dy-140),ry=G.ry-80,rw=250,rh=G.b1-G.ry+80,c=document.createElement('canvas');c.width=rw*2;c.height=rh*2;const g=c.getContext('2d');g.scale(2,2);g.translate(-rx,-ry);
   const ang=Math.atan2(G.dy,G.dx),L=G.L;g.save();g.translate(G.ax,G.ay);g.rotate(ang);
   g.fillStyle='#8a8a92';g.fillRect(0,-24,L,48);g.fillStyle='#c8c8d0';g.fillRect(0,-27,L,3);g.fillRect(0,24,L,3);for(let k=0;k<L;k+=10){g.fillStyle='#6a6a72';g.fillRect(k,-28,2,4);g.fillRect(k,24,2,4);}g.fillStyle='#4a4a52';g.fillRect(0,-20,L,40);g.fillStyle='#c0392b';g.fillRect(0,-24,L,4);g.fillRect(0,20,L,4);for(let k=0;k<L;k+=26){g.fillStyle='#e8d8a8';g.fillRect(k,-1,12,2);}g.restore();
   CRT.ov={c,x:rx,y:ry,w:rw,h:rh};return CRT.ov;}
@@ -3285,7 +3285,7 @@ function crtTick(G,now){const p=player;if(!p||!p.alive){CRT.ride=false;CRT.chute
 function crtDraw(g,inV,phase){const T=TRIPS.cruces;if(!T)return;const G=crtGeo(),now=performance.now();
   if(phase==='under'){crtTick(G,now);const cars=crtCars(G,now);if(cars&&inV((cars[0].x1+cars[cars.length-1].x0)/2,G.ry,CRT_LEN))for(const c of cars)crtCarDraw(g,c.k,c.x0,c.x1,G.ry);const O=crtOverlay(G);if(inV(O.x+O.w/2,O.y,O.w))g.drawImage(O.c,O.x,O.y,O.w,O.h);
     if(cars&&now>CRT.hornT&&D(cars[0].x1,G.ry,player.x,player.y)<260&&cars[0].x1<player.x){CRT.hornT=now+9000;sfx('horn',0.35);}}
-  else if(phase==='over'){if(CRT.under&&crtDeck(G,player.x,player.y-10)){/* owner: solid over you while you're under it */const O=crtOverlay(G);g.drawImage(O.c,O.x,O.y,O.w,O.h);}
+  else if(phase==='over'){if(CRT.under){/* owner: solid over you while you're under it */const O=crtOverlay(G);g.drawImage(O.c,O.x,O.y,O.w,O.h);}
     if(CRT.chute&&player){const x=Math.round(player.x),y=Math.round(player.y)-FH-26,sw=Math.sin(now/300)*1.5;drawSk(g,player);g.strokeStyle='#1d1d24';g.lineWidth=1;g.beginPath();g.moveTo(x-14+sw,y);g.lineTo(x-3,y+22);g.moveTo(x+14+sw,y);g.lineTo(x+3,y+22);g.moveTo(x+sw,y-2);g.lineTo(x,y+22);g.stroke();
       g.fillStyle='#1d1d24';g.beginPath();g.ellipse(x+sw,y,17,9,0,Math.PI,TAU);g.fill();const C=['#e8a82a','#c0392b','#f4f0e4','#2a7ab8','#7ac943'];for(let k=0;k<5;k++){g.fillStyle=C[k];g.beginPath();g.moveTo(x+sw,y);g.arc(x+sw,y,16,Math.PI+k*Math.PI/5,Math.PI+(k+1)*Math.PI/5);g.closePath();g.fill();}}}}
 function tripDyn(g,inV,tm,phase){const T=tripOf(camFocus());if(!T)return;if(T.id==='cruces')try{crtDraw(g,inV,phase);if(phase==='under')crTapeDraw(g,inV);if(phase==='over')crSpiceDraw(g,inV);}catch(e){}
