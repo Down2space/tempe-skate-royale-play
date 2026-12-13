@@ -3255,14 +3255,21 @@ function crtOverlay(G){if(CRT.ov)return CRT.ov;const rx=Math.floor(G.ax+G.dx*(G.
   const ang=Math.atan2(G.dy,G.dx),L=G.L;g.save();g.translate(G.ax,G.ay);g.rotate(ang);
   g.fillStyle='#8a8a92';g.fillRect(0,-24,L,48);g.fillStyle='#c8c8d0';g.fillRect(0,-27,L,3);g.fillRect(0,24,L,3);for(let k=0;k<L;k+=10){g.fillStyle='#6a6a72';g.fillRect(k,-28,2,4);g.fillRect(k,24,2,4);}g.fillStyle='#4a4a52';g.fillRect(0,-20,L,40);g.fillStyle='#c0392b';g.fillRect(0,-24,L,4);g.fillRect(0,20,L,4);for(let k=0;k<L;k+=26){g.fillStyle='#e8d8a8';g.fillRect(k,-1,12,2);}g.restore();
   CRT.ov={c,x:rx,y:ry,w:rw,h:rh};return CRT.ov;}
-function crtCarDraw(g,k,x0,x1,ry){const w=x1-x0,top=ry-22,bot=ry+12;const F=(x,y,ww,hh,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),ww,hh);};
+function crtCarDraw(g,k,x0,x1,ry,tag){const w=x1-x0,top=ry-22,bot=ry+12;const F=(x,y,ww,hh,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),ww,hh);};
   F(x0+2,bot,w-4,4,'rgba(0,0,0,0.25)');
   for(const wx of[x0+6,x0+16,x1-16,x1-6]){F(wx-3,bot-4,6,6,'#1a1a1e');F(wx-1,bot-2,2,2,'#6a6a72');}F(x0+2,bot-6,w-4,3,'#2a2a2e');
   if(k==='eng'){F(x0,top+4,w,bot-top-10,'#e8a82a');F(x0,top+4,w,3,'#f8c84a');F(x0,bot-12,w,3,'#2a2a2e');F(x1-18,top-2,16,14,'#e8a82a');F(x1-16,top,12,6,'#5aa8c8');F(x1-16,top,12,1,'#a8e0f0');F(x0+8,top,6,5,'#3a3a42');for(let i=0;i<4;i++)F(x0+18+i*6,top+8,3,6,'#c8881a');F(x1-2,top+10,3,4,'#fff6c0');}
-  else if(k==='box'){F(x0,top,w,bot-top-6,'#8a3a2a');F(x0,top,w,2,'#a85a42');for(let i=6;i<w;i+=7)F(x0+i,top+2,1,bot-top-8,'#6a2a1e');F(x0+w/2-6,top+4,12,bot-top-12,'#7a3222');}
+  else if(k==='box'){F(x0,top,w,bot-top-6,'#8a3a2a');F(x0,top,w,2,'#a85a42');for(let i=6;i<w;i+=7)F(x0+i,top+2,1,bot-top-8,'#6a2a1e');F(x0+w/2-6,top+4,12,bot-top-12,'#7a3222');if(tag){const S=crtStar();g.drawImage(S,Math.round(x0+w/2-10),Math.round(top+3),20,20);}}
   else if(k==='tank'){F(x0+2,top+5,w-4,bot-top-11,'#9aa0a8');F(x0+2,top+5,w-4,3,'#c8ccd2');F(x0,top+8,3,bot-top-16,'#7a8088');F(x1-3,top+8,3,bot-top-16,'#7a8088');F(x0+w/2-3,top+2,6,4,'#6a7078');}
   else if(k==='hop'){F(x0,top+3,w,bot-top-9,'#5a6a4a');F(x0,top+3,w,2,'#7a8a6a');for(let i=0;i<3;i++)F(x0+4+i*(w-8)/3,top+6,(w-8)/3-3,bot-top-14,'#4a5a3a');}
   else{F(x0,bot-12,w,5,'#6a4a2a');F(x0+4,bot-20,14,8,'#a8844a');F(x0+22,bot-20,14,8,'#a8844a');}}
+/* owner: graffiti octagram {8/3} on the first boxcar: points up, white with a black 3D box extrusion */
+let CRT_STAR=null;function crtStar(){if(CRT_STAR)return CRT_STAR;const Z=88,c=document.createElement('canvas');c.width=c.height=Z;const g=c.getContext('2d'),m=Z/2,R=Z*0.4;
+  const path=(ox,oy)=>{g.beginPath();for(let i=0;i<=8;i++){const k=(i*3)%8,a=-Math.PI/2+k*Math.PI/4;const x=m+ox+Math.cos(a)*R,y=m+oy+Math.sin(a)*R;i?g.lineTo(x,y):g.moveTo(x,y);}g.closePath();};
+  g.lineJoin='miter';g.miterLimit=10;g.strokeStyle='#0a0a0e';g.lineWidth=11;for(let d=1;d<=7;d++){path(d,d);g.stroke();}
+  path(0,0);g.lineWidth=11;g.stroke();path(0,0);g.strokeStyle='#ffffff';g.lineWidth=6;g.stroke();
+  g.globalCompositeOperation='source-atop';g.fillStyle='rgba(200,210,230,0.35)';g.fillRect(0,m,Z,m);g.globalCompositeOperation='source-over';
+  CRT_STAR=c;return c;}
 function crtTick(G,now){const p=player;if(!p||!p.alive){CRT.ride=false;CRT.chute=false;return;}if(!tripOf(p)||tripOf(p).id!=='cruces'){CRT.under=CRT.ride=CRT.drop=CRT.chute=false;return;}
   const air=(p.z||0)>2,dt=Math.min(0.05,Math.max(0,(now-(CRT.lt||now))/1000));CRT.lt=now;const cars=crtCars(G,now);
   if(CRT.chute){p.z=0;p.vz=0;p.vx=0;p.vy=0;p.y=Math.min(CRT.cy,p.y+dt*60);if(p.y>=CRT.cy-0.5){CRT.chute=false;const q=isFree(p.x,p.y)?{x:p.x,y:p.y}:freeNear(p.x,p.y);p.x=q.x;p.y=q.y;sfx('thud',0.35);}CRT.lx=p.x;CRT.ly=p.y;return;}
@@ -3283,7 +3290,7 @@ function crtTick(G,now){const p=player;if(!p||!p.alive){CRT.ride=false;CRT.chute
   if(cars&&!air&&CRT.under&&!CRT.drop&&p.y>G.ry-12&&p.y<G.ry+22){const c=cars.find(c=>p.x>c.x0-4&&p.x<c.x1+4);if(c){const up=p.y<G.ry+6,ny=up?G.ry-16:G.ry+26;const q=isFree(p.x,ny)?{x:p.x,y:ny}:freeNear(p.x,ny);p.x=q.x;p.y=q.y;if(now>CRT.hornT){CRT.hornT=now+1500;sfx('horn',0.5);}if(!crtInBand(G,p.y))CRT.under=false;}}
   CRT.lx=p.x;CRT.ly=p.y;}
 function crtDraw(g,inV,phase){const T=TRIPS.cruces;if(!T)return;const G=crtGeo(),now=performance.now();
-  if(phase==='under'){crtTick(G,now);const cars=crtCars(G,now);if(cars&&inV((cars[0].x1+cars[cars.length-1].x0)/2,G.ry,CRT_LEN))for(const c of cars)crtCarDraw(g,c.k,c.x0,c.x1,G.ry);const O=crtOverlay(G);if(inV(O.x+O.w/2,O.y,O.w))g.drawImage(O.c,O.x,O.y,O.w,O.h);
+  if(phase==='under'){crtTick(G,now);const cars=crtCars(G,now);if(cars&&inV((cars[0].x1+cars[cars.length-1].x0)/2,G.ry,CRT_LEN))for(let ci=0;ci<cars.length;ci++){const c=cars[ci];crtCarDraw(g,c.k,c.x0,c.x1,G.ry,ci===1);}const O=crtOverlay(G);if(inV(O.x+O.w/2,O.y,O.w))g.drawImage(O.c,O.x,O.y,O.w,O.h);
     if(cars&&now>CRT.hornT&&D(cars[0].x1,G.ry,player.x,player.y)<260&&cars[0].x1<player.x){CRT.hornT=now+9000;sfx('horn',0.35);}}
   else if(phase==='over'){if(CRT.under){/* owner: solid over you while you're under it */const O=crtOverlay(G);g.drawImage(O.c,O.x,O.y,O.w,O.h);}
     if(CRT.chute&&player){const x=Math.round(player.x),y=Math.round(player.y)-FH-26,sw=Math.sin(now/300)*1.5;drawSk(g,player);g.strokeStyle='#1d1d24';g.lineWidth=1;g.beginPath();g.moveTo(x-14+sw,y);g.lineTo(x-3,y+22);g.moveTo(x+14+sw,y);g.lineTo(x+3,y+22);g.moveTo(x+sw,y-2);g.lineTo(x,y+22);g.stroke();
