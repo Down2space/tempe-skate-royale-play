@@ -3228,6 +3228,26 @@ function crTapeDraw(g,inV){const T=TRIPS.cruces,x=T.x0-340+1180-9,y=T.y0+756-9,w
   for(const[px,py]of posts){F(px-1,py-8,2,9,'#3a3a42');F(px-1,py+1,3,1,'rgba(0,0,0,0.3)');}
   const seg=(x1,y1,x2,y2)=>{const L=Math.hypot(x2-x1,y2-y1);for(let t=0;t<L;t+=4){const i=Math.round(t/4),px=x1+(x2-x1)*t/L,py=y1+(y2-y1)*t/L;const hz=y1===y2;F(Math.round(px),Math.round(py)-6+(hz?0:0),hz?4:1.5,hz?1.5:4,i%2?'#d8281e':'#ffd21a');}};
   seg(x,y,x+w,y);seg(x,y+h,x+w,y+h);seg(x,y,x,y+h);seg(x+w,y,x+w,y+h);}
+/* ===== owner: Las Cruces townspeople live their lives: sit on the plaza and patio benches, chat in pairs, wait in line at the chile stand,
+   look in shop windows, and stroll from one to the next (walking when the way is clear, otherwise moving while you're not looking) ===== */
+const CRL={ready:false,spots:[]};
+const CR_SPOTS=[[509,536,'sit',1],[521,536,'sit',-1],[629,536,'sit',1],[641,536,'sit',-1],[736,536,'sit',1],[748,536,'sit',-1],[856,536,'sit',1],[868,536,'sit',-1],
+  [996,432,'sit',1],[1008,432,'sit',-1],[1219,430,'sit',1],[1231,430,'sit',-1],[1478,432,'sit',1],[1490,432,'sit',-1],
+  [560,548,'chat',1],[574,548,'chat',-1],[790,548,'chat',1],[804,548,'chat',-1],[1064,804,'line',-1],[1052,808,'line',1],[380,604,'look',1],[1030,446,'look',-1],[1250,446,'look',1],[1510,446,'look',-1]];
+function crLifeInit(){const T=TRIPS.cruces,X=T.x0-CR_DX,Y=T.y0;CRL.spots=CR_SPOTS.map(([mx,my,act,face],i)=>{let x=X+mx,y=Y+my;if(act!=='sit'&&!isFree(x,y,3)){const q=freeNear(x,y);x=q.x;y=q.y;}return{i,x,y,act,face,who:null};});CRL.ready=true;
+  const L=npcs.filter(n=>n.crLife!=null&&n.alive);L.forEach((n,k)=>{const sp=CRL.spots[(k*5)%CRL.spots.length];const s2=sp.who?CRL.spots.find(q=>!q.who):sp;if(!s2)return;crLifeTake(n,s2);n.x=n.hx=s2.x;n.y=n.hy=s2.y;n.crT=8+((k*7)%25);});}
+function crLifeTake(n,sp){if(n.crSpot)n.crSpot.who=null;sp.who=n;n.crSpot=sp;n.sit=sp.act==='sit';n.face=sp.face;}
+function crLifeClear(x0,y0,x1,y1){const L=Math.hypot(x1-x0,y1-y0),N=Math.max(1,Math.floor((L-12)/7));for(let k=2;k<N;k++){const x=x0+(x1-x0)*k/(L/7),y=y0+(y1-y0)*k/(L/7);if(!isFree(x,y,3)&&!onRoad(x,y))return false;if(inWater(x,y))return false;}return true;}
+function crLifeUpdate(n,dt){if(gameMode!=='story'||!n.alive)return false;if(!CRL.ready)crLifeInit();const p=player;
+  if(n.crGo){const g=n.crGo,dx=g.x-n.x,dy=g.y-n.y,d=Math.hypot(dx,dy);if(d<1.5){n.x=n.hx=g.x;n.y=n.hy=g.y;n.vx=n.vy=0;n.crGo=null;n.sit=g.act==='sit';n.face=g.face;n.crT=rnd(14,40);return true;}
+    const sp=20;n.vx=dx/d*sp;n.vy=dy/d*sp;n.x+=n.vx*dt;n.y+=n.vy*dt;n.anim+=dt;if(Math.abs(n.vx)>3)n.face=n.vx<0?-1:1;return true;}
+  n.vx=n.vy=0;if(n.crT==null)n.crT=rnd(8,30);n.crT-=dt;
+  if(n.crT>0){if(!n.sit&&p&&D(n.x,n.y,p.x,p.y)<36)n.face=p.x<n.x?-1:1;return true;}
+  const free=CRL.spots.filter(q=>!q.who&&D(q.x,q.y,n.x,n.y)<520);if(!free.length){n.crT=rnd(6,12);return true;}
+  const tg=free[Math.floor(Math.random()*free.length)];const seen=q=>p&&D(q.x,q.y,p.x,p.y)<240;
+  if(crLifeClear(n.x,n.y,tg.x,tg.y)){crLifeTake(n,tg);n.sit=false;n.crGo=tg;return true;}
+  if(!seen(n)&&!seen(tg)){crLifeTake(n,tg);n.x=n.hx=tg.x;n.y=n.hy=tg.y;n.crT=rnd(14,40);return true;}
+  n.crT=rnd(4,9);return true;}
 /* ===== owner: side job from St. Genevieve's Father: spice up San Albino with 12 chiles from the Chile Launcher ===== */
 const CRSP={n:12,splats:[]};
 function crSpiceSt(){return store.get('tsr_crSpice',0);}
@@ -4893,11 +4913,11 @@ function tripBuildings(bld,g){for(const id in TRIP_BLD){const T=TRIPS[id];for(co
     for(let r2=0;r2<6;r2++){for(const sx of[x+20,x+w/2+10]){F(sx,y+40+r2*16,w/2-30,6,'#6a4224');F(sx,y+40+r2*16,w/2-30,2,'#8a5a32');addSolid(sx,y+40+r2*16,w/2-30,6,{low:1});}}
     for(const cx of[x+14,x+w-18])for(let k=0;k<4;k++){F(cx,y+30+k*28,4,6,'#f4ecd8');F(cx+1,y+27+k*28,2,3,'#ffc23d');}}
   if(q[4]==="MAX'S PARENTS"){/* owner: Max's frames on the left and bottom walls, clear of the door up top */
-    for(const[set,i,fx,fy,sx,sy]of[['max',0,x+4,y+8,x+34,y+16],['max',1,x+4,y+31,x+34,y+39],['max',2,x+4,y+54,x+34,y+62],['max',3,x+4,y+77,x+34,y+85],['maxp',0,x+110,y+h-20,x+121,y+h-34]]){artFrame(F,fx,fy,22,16,'max');ART_SPOTS.push({set,i,x:sx,y:sy,fx:fx+2,fy:fy+2,fw:18,fh:12});}
-    /* owner: the two canvases tucked in the top-right corner */for(const[ex,cc]of[[x+w-34,'#ff8a3a'],[x+w-14,'#4aa8ff']]){F(ex,y+16,2,20,'#8a5a32');F(ex-6,y+12,14,12,'#f4ecd8');F(ex-5,y+13,12,10,cc);addSolid(ex-6,y+20,14,8,{low:1});}
+    for(const[set,i,fx,fy,sx,sy]of[['max',0,x+4,y+8,x+34,y+16],['max',1,x+4,y+31,x+34,y+39],['max',2,x+4,y+54,x+34,y+62],['max',3,x+4,y+77,x+34,y+85]]){artFrame(F,fx,fy,22,16,'max');ART_SPOTS.push({set,i,x:sx,y:sy,fx:fx+2,fy:fy+2,fw:18,fh:12});}
+    /* owner: two big easels along the top-right wall; the mission 1 painting goes on the orange one */for(const[cx0,cc,k]of[[x+w-84,'#ff8a3a',0],[x+w-38,'#4aa8ff',1]]){F(cx0+5,y+26,2,14,'#8a5a32');F(cx0+19,y+26,2,14,'#8a5a32');F(cx0+12,y+24,2,10,'#6a4224');F(cx0,y+6,26,20,'#f4ecd8');F(cx0+1,y+7,24,18,cc);F(cx0-1,y+25,28,2,'#8a5a32');addSolid(cx0,y+20,26,10,{low:1});if(k===0)ART_SPOTS.push({set:'maxp',i:0,x:cx0+13,y:y+40,fx:cx0+1,fy:y+7,fw:24,fh:18});}
     F(x+w-70,y+42,50,16,'#e8e2da');F(x+w-70,y+42,50,3,'#ffffff');addSolid(x+w-70,y+42,50,16,{low:1});F(x+w-60,y+70,40,14,'#5a6a7a');F(x+w-60,y+70,40,4,'#7a8a9a');addSolid(x+w-60,y+70,40,14,{low:1});}
   if(q[4]==='ORCHARD HOUSE'){/* owner: counter off the door, south wall */F(x+10,y+h-32,30,14,'#6a4a2a');addSolid(x+10,y+h-32,30,14,{low:1});for(let k=0;k<4;k++)F(x+50+k*8,y+h-30,6,8,['#c0392b','#e8a03a','#7a4a2a','#3e7a2c'][k]);F(x+12,y+30,20,8,'#8a5a32');addSolid(x+12,y+30,20,8,{low:1});}
-  if(q[4]==='ST. GENEVIEVE'){for(let r2=0;r2<2;r2++){F(x+8,y+20+r2*12,w-16,4,'#6a4224');addSolid(x+8,y+20+r2*12,w-16,4,{low:1});}F(x+w/2-6,y+6,12,6,'#c8a040');}
+  if(q[4]==='ST. GENEVIEVE'){/* owner: pews lower, podium lower, Father stands just below it */for(let r2=0;r2<2;r2++){F(x+8,y+38+r2*14,w-16,4,'#6a4224');addSolid(x+8,y+38+r2*14,w-16,4,{low:1});}F(x+w/2-6,y+14,12,6,'#c8a040');}
   if(q[4]==='BOOTS & HATS'){for(let k=0;k<2;k++)shelf(x+16+k*30,y+14,8,h-40,'#6a4a2a');/* owner: counter moved off the door, against the south wall with room behind */F(x+w-46,y+h-27,30,8,'#3a2418');addSolid(x+w-46,y+h-27,30,8,{low:1});b.ctrClerk={x:x+w-31,y:y+h-12};}
   if(q[4]==='SKI SHOP'){shelf(x+12,y+14,8,h-40,'#3a6ab8');shelf(x+w-20,y+14,8,h-40,'#3a6ab8');F(x+28,y+18,30,8,'#14101a');addSolid(x+28,y+18,30,8,{low:1});}
   if(q[4]==='STREAMCON'){const sp=Math.min(52,(w-28)/4),bw=Math.min(40,sp-4);for(let k=0;k<4;k++){const bx=x+14+k*sp;F(bx,y+12,bw,16,'#14101a');F(bx+1,y+13,bw-2,10,['#ff3d9a','#4fc3f7','#7dff6a','#ffc23d'][k]);F(bx+4,y+24,bw-8,3,'#e8e2da');addSolid(bx,y+12,bw,16,{low:1});}streamconStations(b);}
@@ -5020,7 +5040,7 @@ function spawnTripPeople0(){const T=TRIPS;const mkN=(x,y,P,o)=>{const n=Object.a
   /* owner: no Party Favors or Fest Food clerks at Bloom Fest */
   quest(T.fest,308,238,weird(600,0),'Glitter Gary');/* owner: the raver who used to share Gary's look now hangs by the porta potties */{const q=freeNear(T.fest.x0+736,T.fest.y0+156);mkN(q.x,q.y,festRaver(2662),{civ:true,raved:true});}quest(T.fest,480,262,weird(600,1),'Moonbeam');quest(T.fest,160,410,weird(600,2),'Totem Tom');
   /* cruces */
-  civs(T.cruces,[[100,450],[280,450],[660,450],[910,450],[1120,450],[690,700],[360,700],[910,700],[1140,660],[620,620],[120,980]]);vendor(T.cruces,724,776,'CHILE STAND');
+  {const n0=npcs.length;civs(T.cruces,[[100,450],[280,450],[660,450],[910,450],[1120,450],[690,700],[360,700],[910,700],[1140,660],[620,620],[120,980]]);for(let i=n0;i<npcs.length;i++)npcs[i].crLife=i-n0;}vendor(T.cruces,724,776,'CHILE STAND');
   quest(T.cruces,760,790,REG_NPC.cruces(1),'Abuela Rosa');quest(T.cruces,960,860,REG_NPC.cruces(4),'Park Local');
   /* premiere */
   civs(T.premiere,[[150,270],[600,280],[300,280],[500,330],[260,480],[620,420]]);
@@ -6314,6 +6334,7 @@ function updateNpcs(dtAll){try{sk8Setup();}catch(e){}PED.budget=0;PSG=null;NPC_T
   if(n.festWalk){festWalkUpdate(n,dt);continue;}
   if(n.sk8r&&sk8Update(n,dt))continue;
   if(n.hipSl&&hipRotate(n,dt))continue;
+  if(n.crLife!=null&&crLifeUpdate(n,dt))continue;
   if(n.fixed){if(n.fsG||n.escG||n.escRav)continue;n.vx=n.vy=0;if(player&&D(n.x,n.y,player.x,player.y)<40&&!n.tatClient&&!n.tatArt&&!n.fan&&!n.band&&!n.perf&&!n.lie&&!n.talk&&!n.cards&&!n.painter)n.face=player.x<n.x?-1:1;continue;}
   if(socUpdate(n,dt))continue;
   if(n.civ&&pedUpdate(n,dt))continue;
@@ -6537,7 +6558,7 @@ const TOPICS={
  football:['We run drills till the lights go off.','Helmet hair is a real medical condition.','Coach says I\'m one sack away from greatness.','Don\'t touch my jersey, it\'s game-worn.'],
  rave:['The bass is going THROUGH me right now.','I lost my friends at the main stage, again.','Kandi trade? I made these myself.','Sunrise set is gonna be a religious experience.','My feet hurt but my soul is dancing.','I\'ve been here since the gates opened.'],
  dill:['The salmon run is coming. Whole town goes crazy.','It got dark at three yesterday.','My uncle fishes Bristol Bay every summer.','A moose walked through my yard this morning.','Cannery shifts are brutal but the money is good.','Coffee at High Tide is the only thing warming me up.'],
- crChurch:['Ask any kid in town. They don\'t like either church.','St. Genevieve or San Albino? Pick wrong and my tía stops talking to you.'],
+ crChurch:['The kids in this town stopped going to church a long time ago. Their parents stopped making them, too.','St. Genevieve or San Albino? Pick wrong and my tía stops talking to you.'],
  cruces:['The chile roasting smell means fall is here.','Organ Mountains look purple at sunset.','Aggies all day, every day.','My abuela makes the best enchiladas in New Mexico.','The roadrunners here are faster than the cars.','Green or red? Christmas, obviously.','San Albino kept its old towers. St. Genevieve went modern. Mesilla never lets us forget it.','St. Genevieve or San Albino? Pick wrong and my tía stops talking to you.','Mesilla says their church is older. We say ours has better parking.','They tore down the old St. Genevieve in 1967. My grandpa still brings it up at San Albino.','My tía swears San Albino called the old St. Genevieve a safety hazard just so it would get torn down.','Rumor is the Basilica sent a building inspector over in the sixties. Now St. Genevieve looks like a bank.','St. Genevieve folks say San Albino rigs the bingo. San Albino folks say St. Genevieve started that rumor.','Somebody keeps leaving anonymous notes about who stole the tamales from the San Albino bake sale.','Heard the Mesilla choir has dirt on the St. Genevieve choir. Nobody will say what it is.','Every Christmas somebody spreads a fake scandal about the other church. Last year it was the luminarias.'],
  slc:['The canyon hikes up here are unreal in summer.','I ski all winter and hike all summer.','Dirty soda is a food group in Utah.','Utah Lake looks pretty from far away.','The Capitol at sunset is gorgeous.','Everyone here is so nice it\'s suspicious.'],
  premiere:['I\'m only here for the free popcorn.','That kickflip in the trailer was insane.','I heard the director is in the crowd tonight.','I\'ve seen this skate film four times already.'],
@@ -9349,7 +9370,7 @@ Object.assign(SIGNS,{'THE WILLOW TREE':billSign('THE WILLOW TREE',{bg:'#22301e',
    const fx=cx-bw/2+22,fy=cy-2;g.fillStyle='#c8dcec';g.beginPath();g.ellipse(fx,fy,11,5,0,0,TAU);g.fill();g.beginPath();g.moveTo(fx+9,fy);g.lineTo(fx+17,fy-6);g.lineTo(fx+17,fy+6);g.fill();g.fillStyle='#e86a6a';g.fillRect(fx-8,fy-1,12,1.5);g.fillStyle='#0e2a5a';g.fillRect(fx-7,fy-2,2,2);
    g.textAlign='center';g.textBaseline='middle';g.font='bold 15px Georgia, serif';g.fillStyle='#0e2a5a';g.fillText('SILVER BAY',cx+14,cy-7);g.fillStyle='#ffffff';g.fillText('SILVER BAY',cx+13,cy-8);g.font='bold 8px Georgia, serif';g.fillStyle='#bfe0f8';g.fillText('S E A F O O D S',cx+13,cy+8);}});
 function spawnStaff0(){let i=0;for(const b of buildings){const S=SHOPS[b.name];if(!S||(TW_NAMES.includes(b.name)&&b.name!=='TACOS')||npcs.some(n=>n.clerk===b.name))continue;const sg=b.name==='ST. GENEVIEVE';if(!sg)i++;/* owner: St. Genevieve's Father doesn't shift other clerks' looks */
-    let cx=b.x+b.w/2-(b.dn?b.dn.x:0)*b.w*0.25,cy=b.y+b.h/2-(b.dn?b.dn.y:0)*b.h*0.22;if(b.name==='YUCK-A TAP ROOM'){cx=b.x+b.w*0.62;cy=b.y+14;}if(b.name==='HEADQUARTERS'){cx=b.x+72;cy=b.y+50;}if(b.name==='ARCADE'){cx=b.x+26;cy=b.y+b.h/2+2;}if(b.name==='QUIKDIP'){cx=b.x+34;cy=b.y+32;}if(b.name==='URGENT CARE'){cx=b.x+62;cy=b.y+b.h-46;}if(b.kind==='bank'){cx=b.x+b.w/2-30;cy=b.y+b.h-16;}if(b.name==='MODERN ANTISOCIAL'){cx=b.x+b.w/2-40;cy=b.y+b.h-38;}if(b.kind==='venue'&&b.name!=='YUCK-A TAP ROOM'){cx=b.x+b.w-30;cy=b.y+12;}if(b.ctrClerk){cx=b.ctrClerk.x;cy=b.ctrClerk.y;}
+    let cx=b.x+b.w/2-(b.dn?b.dn.x:0)*b.w*0.25,cy=b.y+b.h/2-(b.dn?b.dn.y:0)*b.h*0.22;if(b.name==='YUCK-A TAP ROOM'){cx=b.x+b.w*0.62;cy=b.y+14;}if(b.name==='HEADQUARTERS'){cx=b.x+72;cy=b.y+50;}if(b.name==='ARCADE'){cx=b.x+26;cy=b.y+b.h/2+2;}if(b.name==='QUIKDIP'){cx=b.x+34;cy=b.y+32;}if(b.name==='URGENT CARE'){cx=b.x+62;cy=b.y+b.h-46;}if(b.kind==='bank'){cx=b.x+b.w/2-30;cy=b.y+b.h-16;}if(b.name==='MODERN ANTISOCIAL'){cx=b.x+b.w/2-40;cy=b.y+b.h-38;}if(b.kind==='venue'&&b.name!=='YUCK-A TAP ROOM'){cx=b.x+b.w-30;cy=b.y+12;}if(b.ctrClerk){cx=b.ctrClerk.x;cy=b.ctrClerk.y;}if(sg){cx=b.x+b.w/2;cy=b.y+27;}
     const inB=q=>q.x>b.x+6&&q.x<b.x+b.w-6&&q.y>b.y+6&&q.y<b.y+b.h-6;let q={x:cx,y:cy};if(!isFree(q.x,q.y,3)){const f=freeNear(cx,cy);if(inB(f))q=f;}
     npcs.push({x:q.x,y:q.y,hx:q.x,hy:q.y,P:clerkP(b.name,sg?97:i),name:S.who,offer:null,given:true,done:false,anim:rnd(5),face:1,t:0,dir:0,vx:0,vy:0,hp:60,alive:true,fleeT:0,fx:0,fy:0,flash:0,deadT:0,civ:false,fixed:true,clerk:b.name,shopB:b});
     if(b.kind==='venue'){const sy=(b.name==='YUCK-A TAP ROOM'&&b.door==='s')?b.y+34:b.y+b.h-13,n0=b.name==='YUCK-A TAP ROOM'?4:3;for(let k=0;k<n0;k++){const bx=b.x+b.w/2+(k-(n0-1)/2)*18;npcs.push({x:bx,y:sy,hx:bx,hy:sy,P:npcCfg(50+i*7+k),name:'Band',offer:null,given:true,done:false,anim:rnd(5),face:1,t:0,dir:0,vx:0,vy:0,hp:60,alive:true,fleeT:0,fx:0,fy:0,flash:0,deadT:0,civ:false,fixed:true,band:BAND_KIT[k%4],hidden:false});}
@@ -10387,7 +10408,7 @@ function artCanvas(set,i){const it=ART_SETS[set][i];if(it.c)return it.c;let W=48
   const c=mk(W,H),g=c.getContext('2d');try{it.draw(g,W,H);}catch(e){g.fillStyle='#333';g.fillRect(0,0,W,H);}it.c=c;return c;}
 let artCur=null,artPrevState=null;
 let MAXP_C=null;ART_SETS.maxp=[{t:'The Organ Mountains',s:'Max & friends · Las Cruces',p:'Painted together in Max\'s old room.'}];
-{const _ac=artCanvas;artCanvas=function(set,i){if(set!=='maxp')return _ac(set,i);if(MAXP_C)return MAXP_C;const src=store.get('tsr_maxpaint',null);const c=mk(180,180),g=c.getContext('2d');g.fillStyle='#f4efe4';g.fillRect(0,0,180,180);if(src){const im=new Image();im.onload=()=>{g.drawImage(im,0,0,180,180);};im.src=src;MAXP_C=c;}return c;};}
+{const _ac=artCanvas;artCanvas=function(set,i){if(set!=='maxp')return _ac(set,i);if(MAXP_C)return MAXP_C;const src=store.get('tsr_maxpaint',null);const c=mk(180,180),g=c.getContext('2d');g.fillStyle='#ff8a3a';g.fillRect(0,0,180,180);if(src){const im=new Image();im.onload=()=>{g.drawImage(im,0,0,180,180);};im.src=src;MAXP_C=c;}return c;};}
 function artShow(){const{set,i}=artCur;const L=ART_SETS[set];const it=L[i];const src=artCanvas(set,i);const c=$('artc');c.width=src.width;c.height=src.height;c.getContext('2d').drawImage(src,0,0);
   c.className=/^max/.test(set)?'mat':set==='hist'?'plaq':'gold';$('artK').textContent=ART_TITLE[set];$('artT').textContent=it.t;$('artS').textContent=it.s;$('artP').textContent=it.p;$('artN').textContent=(i+1)+' / '+L.length;}
 function artOpen(set,i){if(!ART_SETS[set])return;artCur={set,i};artShow();$('artv').hidden=false;if(state==='play'){artPrevState=state;state='art';}sfx('pick',0.5);}
@@ -20013,7 +20034,7 @@ function apacheHousesGround(g,F,E,speck){
 /* ===== Las Cruces / Old Mesilla: the original layout, bigger and prettier ===== */
 const CR_DX=340,CR_R=[[340,236,1260,40],[900,236,40,704],[1120,236,40,252],[1380,236,40,252],[900,448,700,40],[1340,448,40,292],[340,680,600,40],[900,700,700,40],[1120,700,40,240],[340,900,1260,40]];
 /* owner: Las Cruces rooftop rails (Hacienda, Garage, Fountain, Boots & Hats, Nambé) with a ladder up the side of each */
-function crRoofs(g,T){const L={'HACIENDA DE MESILLA':['w',[[.05,.07,.05,.93],[.05,.07,.6,.07],[.6,.07,.6,.93],[.6,.93,.97,.93]]],'GARAGE':['e',[[.08,.95,.95,.95],[.95,.06,.95,.95]]],
+function crRoofs(g,T){/* owner: the railroad's two steel rails are grindable */RAILS.push([T.x0+4,T.y0+1123,T.x0+T.w-4,T.y0+1123],[T.x0+4,T.y0+1135,T.x0+T.w-4,T.y0+1135]);const L={'HACIENDA DE MESILLA':['w',[[.05,.07,.05,.93],[.05,.07,.6,.07],[.6,.07,.6,.93],[.6,.93,.97,.93]]],'GARAGE':['e',[[.08,.95,.95,.95],[.95,.06,.95,.95]]],
   'FOUNTAIN THEATRE':['w',[[.03,.09,.9,.09],[.03,.09,.03,.91],[.03,.91,.9,.91]]],'BOOTS & HATS':['e',[[.04,.1,.94,.1],[.94,.1,.94,.86]]],'NAMBE':['e',[[.95,.07,.95,.93],[.06,.93,.95,.93]]]};
   const F=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);};
   for(const b of buildings){const q=L[b.name];if(!q||!(b.x>=T.x0&&b.x<T.x0+T.w&&b.y>=T.y0&&b.y<T.y0+T.h))continue;const[sd,R]=q;
