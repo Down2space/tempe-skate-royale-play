@@ -10250,8 +10250,8 @@ function mgRival(){if(typeof CREW==='undefined')return null;const a=CREW.find(b=
 const MAX_IMG=[1,2,3,4].map(i=>{const im=new Image();im.onload=()=>{for(const it of ART_SETS.max)if(it.img===im)it.c=null;};im.src='art/max'+i+'.jpg';return im;});
 function stroke(g,x,y,a,len,w,col){g.strokeStyle=col;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(x-Math.cos(a)*len/2,y-Math.sin(a)*len/2);g.lineTo(x+Math.cos(a)*len/2,y+Math.sin(a)*len/2);g.stroke();}
 /* owner: museum masterpieces (public domain) repainted offline from the originals as brush-stroke pixel paintings */
-const CLASSIC_IMG=['starry','wave','scream','lilies','mondrian','sunflowers'].map(n=>{const im=new Image();im.onload=()=>{for(const it of ART_SETS.art)if(it.img===im)it.c=null;};im.src='art/classic_'+n+'.jpg';return im;});
-const WEST_IMG=['holdup','smoke45','knocking'].map(n=>{const im=new Image();im.onload=()=>{for(const it of WEST_ART)if(it.img===im)it.c=null;};im.src='art/west_'+n+'.jpg';return im;});
+const CLASSIC_IMG=['starry','wave','scream','lilies','mondrian','sunflowers'].map(n=>{const im=new Image();im.onload=()=>{for(const it of ART_SETS.art)if(it.img===im)it.c=null;};im.src='art/classic_'+n+'.png';return im;});
+const WEST_IMG=['holdup','smoke45','knocking'].map(n=>{const im=new Image();im.onload=()=>{for(const it of WEST_ART)if(it.img===im)it.c=null;};im.src='art/west_'+n+'.png';return im;});
 
 /* museum cards + relics */
 function wrapTxt(g,t,x,y,mw,lh){const ws=t.split(' ');let ln='',yy=y;for(const w of ws){const tt=ln?ln+' '+w:w;if(g.measureText(tt).width>mw&&ln){g.fillText(ln,x,yy);ln=w;yy+=lh;}else ln=tt;}if(ln)g.fillText(ln,x,yy);return yy;}
